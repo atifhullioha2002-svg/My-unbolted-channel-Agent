@@ -41,7 +41,7 @@ def b_ct():
         floor('cf', HALLF()); noshadow(box((0, 11, 3), (60, .3, 6), 'dfe3e6', 0)); G.ct = CT(); G.cb = Bag(col='c9402f'); G.cg = Bag(ghostly=True); G.cgi = items(False, G.cg.root)
 BUILD['ct'] = b_ct
 def ct(t, x=None, cut=True, g=False):
-    use('ct'); x = -.25+.1*math.sin(t) if x is None else x; G.ct.cut(cut); hide(G.cb.root, g); hide(G.cg.root, not g); (G.cg if g else G.cb).at((x, 0, .835)); G.ct.bagx(x); G.ct.belt.roll(x)
+    use('ct'); x = -.25+.1*math.sin(t) if x is None else x; hide(G.ct.ends, False); [hide(e, False) for _, e in G.ct.cur]; G.cb.root.scale = (1, 1, 1); G.ct.cut(cut); hide(G.cb.root, g); hide(G.cg.root, not g); (G.cg if g else G.cb).at((x, 0, .835)); G.ct.bagx(x); G.ct.belt.roll(x)
 @sh(39.35)
 def a(t, a, b):
     use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'], False); G.ob.open(1-sm(t, a+.5, b)); shot(t, a, b, [0, .04, .02, -30, 34, 1.35, 34], [0, .02, .02, -20, 30, 1.25, 34]); label(t, 'Laptop stays in', G.ob.it['laptop'].matrix_world @ Vector((.05, -.03, .01)), 330, -170, a+.1, b-.7)

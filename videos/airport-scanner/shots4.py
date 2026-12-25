@@ -14,9 +14,9 @@ BUILD['hosp'] = b_hosp
 @sh(291.4)
 def a(t, a, b): use('hosp'); G.hb.location.y = lerp(-.35, .35, lin(t, a, b)); G.hr.rotation_euler.y = t*3; shot(t, a, b, [0, 0, 1.05, -42, 14, 5.4, 36], [0, .1, 1.05, -30, 13, 4.8, 36]); tag(t, 'HOSPITAL CT', a+.2, b)
 @sh(294.55)
-def a(t, a, b): ct(t, 9); hide(G.ct.ends, True); [hide(e, True) for x, e in G.ct.cur if x < 0]; G.ct.spin(.0+.25*(t-a)); shot(t, a, b, [0, 0, 1.0, -74, 9, 2.6, 36], [0, 0, 1.0, -62, 9, 2.4, 36]); r = G.ct.ring; label(t, 'X-ray tube', wpos(r, (-.14, 0, .5)), -260, -100, wt('tube', a)-.2, b); label(t, 'Detectors', wpos(r, (-.12, -.2, -.38)), -330, 80, wt('detectors', a)-.1, b)
+def a(t, a, b): ct(t, 9); hide(G.ct.ends, True); [hide(e, True) for x, e in G.ct.cur if x < 0]; hide(G.cb.root, True); G.ct.spin(.0+.25*(t-a)); shot(t, a, b, [0, 0, 1.0, -74, 9, 2.6, 36], [0, 0, 1.0, -62, 9, 2.4, 36]); r = G.ct.ring; label(t, 'X-ray tube', wpos(r, (-.14, 0, .5)), -260, -100, wt('tube', a)-.2, b); label(t, 'Detectors', wpos(r, (-.12, -.2, -.38)), -330, 80, wt('detectors', a)-.1, b)
 @sh(300.05)
-def a(t, a, b): ct(t, lerp(-.75, .55, lin(t, a, b)), g=True); G.ct.spin(t*4.2); shot(t, a, b, [0, 0, .98, -44, 16, 3.4, 36], [0, 0, .98, -10, 10, 2.6, 36]); card(t, 'Hundreds', 'of views', 'from every direction', wt('hundreds', a), b)
+def a(t, a, b): ct(t, lerp(-.75, .55, lin(t, a, b)), g=True); G.ct.spin(t*4.2); shot(t, a, b, [0, 0, .98, -44, 16, 3.4, 36], [0, 0, .98, -26, 11, 2.7, 36]); card(t, 'Hundreds', 'of views', 'from every direction', wt('hundreds', a), b)
 @sh(306.95)
 def a(t, a, b):
     ct3(t, (t-a)*.55-.5, 0); k = sm(t, a, a+2.4)
