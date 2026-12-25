@@ -1,6 +1,8 @@
 # Production method: the Roller Coaster video
 
-STATUS: NOT COMPLETE. The engine, scene code and render steps are not recorded here yet. Do not guess them.
+STATUS: engine confirmed by comparing frames: Blender (EEVEE) with skill `3d-animation-latest`. Never use `3d-fast-animation`: the owner said its result is not good (26 Dec 2026).
+
+Look, measured from the finished file: 1920x1080, 30 fps, 8:49, -14 LUFS; 124 cuts, median shot 3.8 s. Clean stylised 3D, side sun, soft shadows, motion blur on fast things, low hills and trees, rounded people, separate worlds for history and side stories. Navy title card, navy chapter tags with orange underline, labels with leader lines, stat cards top right. The part being explained turns orange or red. STEP 1/2/3 tags. Moments of danger go darker.
 
 Reference: "How a Roller Coaster Actually Works (3D Animation)", Zernio post `6b2d1a0521c4e0f3e90c631c`, file `Roller_Coaster_Full.mp4`.
 
