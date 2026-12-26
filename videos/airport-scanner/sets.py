@@ -143,9 +143,9 @@ class CT:
         for x in (-1.06, 1.06):
             box((x, 0, 1.4), (.05, 1.3, .42), pw, .02, parent=s.ends)
             for q in (-1, 1): box((x, q*.49, .92), (.05, .32, .6), pw, .02, parent=s.ends)
-        s.belt = Belt(-3.2, 3.2, .72, .6, r); s.ring = empty((0, 0, .98), r); rg = s.ring; ax = (0, math.pi/2, 0)
-        lathe([(.565, -.16), (.6, -.16), (.6, .16), (.565, .16), (.565, -.16)], M('c5ccd4', .3, .6), rot=ax, parent=rg, n=64)
-        lathe([(.44, .13), (.59, .13), (.59, .155), (.44, .155), (.44, .13)], M('5a6676', .35, .5), rot=ax, parent=rg, n=64)
+        s.belt = Belt(-3.2, 3.2, .72, .6, r); s.ring = empty((0, 0, .98), r); rg = s.ring; ax = (0, math.pi/2, 0); rim = empty((0, 0, .98), r)       # the round drum stays still: only what sits in it is seen turning, so its shine does not shimmer
+        lathe([(.565, -.16), (.6, -.16), (.6, .16), (.565, .16), (.565, -.16)], M('c5ccd4', .3, .6), rot=ax, parent=rim, n=64)
+        lathe([(.44, .13), (.59, .13), (.59, .155), (.44, .155), (.44, .13)], M('5a6676', .35, .5), rot=ax, parent=rim, n=64)
         s.tube = box((0, 0, .47), (.26, .22, .16), M(OR, .4), .02, parent=rg); box((0, .0, .385), (.05, .06, .03), DK, .005, parent=rg)
         s.det = [box((0, .43*math.sin(a), -.43*math.cos(a)), (.24, .036, .05), M('1f9f7f', .4), .004, (a, 0, 0), rg) for a in [(-24+i)*.0375*1.12 for i in range(49)]]
         s.fan = noshadow(poly([(0, 0, .37)]+[(0, .4*math.sin(a), -.4*math.cos(a)) for a in [(-12+i)*.075*1.1 for i in range(25)]], M('ff7a2f', .5, emi=2., a=.3), rg))
