@@ -43,7 +43,7 @@ def a(t, a, b): use('town'); use('air'); nightl(); hide(G.tj, False); G.tj.locat
 @sh(469.6)
 def a(t, a, b): use('town'); nightl(1.7); shot(t, a, b, [0, 0, 8, -20, 18, 220, 40], [0, 0, 10, -10, 12, 175, 40]); tag(t, 'LOCKERBIE, SCOTLAND', a+.1, b)
 @sh(473.0)
-def a(t, a, b): use('mem'); nightl(1.); flick(t, 259); shot(t, a, b, [-2.2, .4, .2, -30, 10, 3.2, 40], [1.0, .8, .2, -22, 12, 4.0, 40]); card(t, '259', 'people on board', '', wt('all', a)+.4, b)
+def a(t, a, b): use('mem'); nightl(1.); flick(t, 259); shot(t, a, b, [-2.2, .4, .2, -30, 14, 3.2, 40], [1.0, .8, .2, -22, 15, 4.0, 40]); card(t, '259', 'people on board', '', wt('all', a)+.4, b)
 @sh(477.35)
 def a(t, a, b): use('town'); nightl(1.7); shot(t, a, b, [20, -20, 6, 26, 9, 120, 40], [30, -10, 6, 18, 8, 100, 40]); card(t, '11', 'people on the ground', '', wt('eleven', a)-.2, b)
 @sh(481.25)
@@ -51,7 +51,7 @@ def a(t, a, b): use('mem'); nightl(1.); flick(t, 270); shot(t, a, b, [0, 2.2, .1
 @sh(488.05)
 def a(t, a, b): bhs(t); hide(G.xs[0].front, False); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; shot(t, a, b, [-.6, .6, .9, -36, 20, 7.6, 38], [-.4, .6, .9, -26, 18, 6.4, 38]); tag(t, 'NEW RULES', a+.2, b); label(t, 'Every checked bag', (-1.2, 0, 1.0), -140, 300, wt('every', a)-.2, b) if 0 else None
 @sh(495.7)
-def a(t, a, b): mat(t, None, lin(t, a, a+2)); hide(G.mp[2].root, False); shot(t, a, b, [0, .6, .9, 14, 15, 5.6, 38], [0, .6, .9, 2, 13, 5.0, 38]); tag(t, 'NO BAG WITHOUT ITS PASSENGER', wt('belonged', a)-.4, b)
+def a(t, a, b): mat(t, None, lin(t, a, a+2)); hide(G.mp[2].root, False); shot(t, a, b, [0, .6, 1.16, 14, 15, 5.9, 38], [0, .6, 1.2, 2, 13, 5.5, 38]); tag(t, 'NO BAG WITHOUT ITS PASSENGER', wt('belonged', a)-.4, b)
 @sh(499.6)
 def a(t, a, b): use('law'); nl(); hide(G.ink1, t < a+1.55); hide(G.ink2, t < a+1.55); k = sm(t, a+1.0, a+1.5)*(1-sm(t, a+1.7, a+2.4)); G.st.location.z = lerp(1.05, .765, k); G.st.location.x = lerp(.55, -.09, sm(t, a, a+.9))+.75*sm(t, a+1.9, a+2.7); shot(t, a, b, [-.1, 0, .8, -20, 46, 2.3, 36], [-.15, -.03, .78, -8, 52, 1.8, 36]); tag(t, '1990: NEW SECURITY LAW', a+.2, b)
 @sh(504.1)
