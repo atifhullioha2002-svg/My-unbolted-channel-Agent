@@ -207,10 +207,11 @@ def _xy(p): q = world_to_camera_view(sc, cam, Vector(p)); return q.x*1920, (1-q.
 def wpos(o, p=(0, 0, 0)): bpy.context.view_layer.update(); return o.matrix_world @ Vector(p)
 def label(t, s, p, dx, dy, a, b, hold=None):
     """hold: a still point the text box stays with while the dot at p rides on something that moves"""
+    a = min(a, b-1.5)            # never so short that it cannot be read
     OV.append(dict(k='label', s=s, p=tuple(p), dx=dx, dy=dy, a=_al2(t, a, b)))
     if hold: OV[-1]['hold'] = tuple(hold)
 def card(t, n, sub, note, a, b, x=None, y=70): OV.append(dict(k='card', n=n, sub=sub, note=note, x=x, y=y, a=_al2(t, a, b)))
-def tag(t, s, a, b): OV.append(dict(k='tag', s=s, a=_al2(t, a, b)))
+def tag(t, s, a, b): OV.append(dict(k='tag', s=s, a=_al2(t, min(a, b-1.5), b)))
 def note(t, s, a, b): OV.append(dict(k='note', s=s, a=_al2(t, a, b)))
 SHOTS = []
 def sh(t0):

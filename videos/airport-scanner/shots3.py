@@ -11,7 +11,7 @@ def a(t, a, b): use('desk'); hide(G.ds.root, True); [hide(o, True) for o in G.rb
 @sh(177.0)
 def a(t, a, b): use('pic'); nl(); G.wipe(0); shot(t, a, b, [0, 0, .1, -14, 4, 4.8, 42], [0, 0, .1, -4, 3, 4.2, 42]); tag(t, 'HOW IT READS MATERIAL', a+.1, b)
 @sh(181.65)
-def a(t, a, b): use('pair'); nl(); shot(t, a, b, [0, .6, 1.75, -14, 8, 8.0, 38], [0, .6, 1.8, 2, 7, 7.4, 38]); label(t, 'Pile of clothes', (-1.05, -.4, 1.3), -330, 40, wt('clothes', a)-.2, wt('look', a)); label(t, 'Thin metal', (1.05, -.4, .92), 300, 60, wt('metal', a), wt('look', a)); label(t, 'Same shadow', (-.6, 1.55, 2.5), 330, -260, wt('look', a)+.1, b)
+def a(t, a, b): use('pair'); nl(); shot(t, a, b, [0, .6, 1.75, -14, 8, 8.0, 38], [0, .6, 1.8, 2, 7, 7.4, 38]); label(t, 'Pile of clothes', (-1.05, -.4, 1.3), -410, 60, wt('clothes', a)-.2, wt('look', a)); label(t, 'Thin metal', (1.05, -.4, .92), 300, 60, wt('metal', a), wt('look', a)); label(t, 'Same shadow', (-.6, 1.55, 2.5), 330, -260, wt('look', a)+.1, b)
 @sh(188.1)
 def a(t, a, b): dual(t, None, 3, 3, sm(t, a, a+2)); shot(t, a, b, [-.4, 0, 1.35, -26, 8, 6.4, 38], [0, 0, 1.35, -14, 7, 6.0, 38]); label(t, 'High energy', (.4, -.45, 1.86), 260, -190, wt('high', a), b); label(t, 'Low energy', (.4, -.45, 1.0), 260, 190, wt('low', a), b)
 @sh(193.0)
@@ -51,7 +51,7 @@ def a(t, a, b): tab(t, ('blk',)); G.tb['blk'].location.x = 0; tab(t, ('blk',), t
 @sh(251.75)
 def a(t, a, b):
     tab(t, ('blk', 'chz', 'pnb', 'cho')); tb0(); shot(t, a, b, [0, 0, .85, -22, 18, 5.2, 36], [0, 0, .85, -6, 16, 4.8, 36])
-    for n, s, w in [('chz', 'Cheese', 'cheese'), ('pnb', 'Peanut butter', 'peanut'), ('cho', 'Chocolate', 'chocolate')]: label(t, s, G.tb[n].location+Vector((0, 0, .2)), 0, -190, wt(w, a)-.1, b)
+    for n, s, w in [('chz', 'Cheese', 'cheese'), ('pnb', 'Peanut butter', 'peanut'), ('cho', 'Chocolate', 'chocolate')]: label(t, s, G.tb[n].location+Vector((0, 0, .08 if n == 'cho' else .2)), 0, -190, wt(w, a)-.1, b)
 @sh(260.65)
 def a(t, a, b): tab(t, ('blk', 'chz', 'pnb', 'cho'), 1); tb0(); shot(t, a, b, [0, 0, .85, -8, 16, 5.0, 36], [0, 0, .85, 8, 20, 4.7, 36]); card(t, 'Same shade', 'of orange', 'similar density, similar atoms', a+.3, b)
 @sh(264.8)

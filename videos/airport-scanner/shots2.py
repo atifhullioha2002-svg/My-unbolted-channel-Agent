@@ -81,7 +81,7 @@ def a(t, a, b): tubeset(t, sm(t, wt('throws', a)-.2, b-.2), 0); shot(t, a, b, [-
 @sh(118.75)
 def a(t, a, b): tubeset(t, 1, 0); electrons(t, 1, 1.7); shot(t, a, b, [-.2, 0, 1.45, -8, 5, 3.0, 38], [.15, 0, 1.45, 4, 5, 2.4, 38]); label(t, 'Metal target', (.6, -.2, 1.6), 260, -220, wt('metal', a)-.7, b)
 @sh(122.15)
-def a(t, a, b): k = sm(t, wt('bursts', a)-.5, wt('bursts', a)+.6); tubeset(t, 1, k); electrons(t, 1, 1.7); shot(t, a, b, [.4, 0, 1.4, 12, 4, 2.0, 38], [.4, 0, 1.1, 0, 5, 3.4, 38]); label(t, 'X-rays', (.55, -.1, .55), 330, 60, wt('bursts', a)+.6, b)
+def a(t, a, b): k = sm(t, wt('bursts', a)-.5, wt('bursts', a)+.6); tubeset(t, 1, k); electrons(t, 1, 1.7); shot(t, a, b, [.4, 0, 1.4, 12, 4, 2.0, 38], [.4, 0, 1.1, 0, 5, 3.4, 38]); label(t, 'X-rays', (.28, -.1, .85), 640, 40, wt('bursts', a)+.6, b)
 @sh(129.1)
 def a(t, a, b):
     mach(t, -1.9, beam=0); hide(G.m.belt.root, True); k = sm(t, wt('thin', a)-.2, wt('thin', a)+.5); G.m.beam(1 if k > .3 else 0); paint(G.m.slit, M(OR, .4, emi=2)); shot(t, a, b, [0, -.28, .6, -34, 30, 1.0, 36], [0, -.2, .75, -26, 20, 1.35, 36]); tag(t, 'STEP 3: THE FAN BEAM', a+.1, b); label(t, 'Narrow slot', (0, -.285, .63), 300, -150, wt('slot', a)-.3, b)
