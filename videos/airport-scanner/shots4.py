@@ -84,7 +84,7 @@ def a(t, a, b):
 @sh(392.4)
 def a(t, a, b): bod(t, False); shot(t, a, b, [2.3, -1.3, 1.35, 96, 10, 2.4, 38], [2.2, -1.2, 1.4, 84, 8, 2.1, 38])
 @sh(397.8)
-def a(t, a, b): bod(t, False); hide(G.bof.root, True); on = t > wt('box', a)-.2 and (int(t*4) % 2 or t > wt('box', a)+1.2); hide(G.bbx, not on); shot(t, a, b, [2.0, -1.0, 1.35, 44, 4, 1.75, 38], [2.0, -1.0, 1.35, 36, 3, 1.5, 38]); label(t, 'Same outline for everyone', (2.0+.17*.788, -1.0+.17*.616-.03, 1.12), 520, 190, wt('same', a)-.2, b); label(t, 'Look here', (2.0-.08*.788, -1.0-.08*.616-.02, 1.31), -330, 130, wt('spot', a)-.1, b)
+def a(t, a, b): bod(t, False); hide(G.bof.root, True); on = t > wt('box', a)-.2; hide(G.bbx, not on); shot(t, a, b, [2.0, -1.0, 1.35, 44, 4, 1.75, 38], [2.0, -1.0, 1.35, 36, 3, 1.5, 38]); label(t, 'Same outline for everyone', (2.0+.17*.788, -1.0+.17*.616-.03, 1.12), 520, 190, wt('same', a)-.2, b); label(t, 'Look here', (2.0-.08*.788, -1.0-.08*.616-.02, 1.31), -330, 130, wt('spot', a)-.1, b)
 @sh(404.2)
 def a(t, a, b): mach(t, 0, False, False, beam=0); hide(G.mb.root, False); G.mb.at((-1.7+(t-a)*.2, 0, .835)); shot(t, a, b, [0, 0, .9, 26, 14, 5.4, 38], [0, 0, .9, 14, 13, 4.8, 38]); tag(t, 'ARE THEY SAFE?', a+.2, b)
 @sh(407.6)
