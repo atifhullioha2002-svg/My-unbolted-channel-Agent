@@ -6,7 +6,7 @@ from real import _mats, _n1, BG2, ENV, _hs, _mx, _lp, BG
 PHA = HERE+'/assets_ph'; STG = {}; WS = {}; CUR = {'s': None}
 NV = dict(w=('wave', 'event', dict(h=2.2, rot=150, at=(0, -4))), s=('slab', 'event', dict(h=2.2, rot=40, at=(0, -4))), d=('dual', 'dance', dict(h=1.8, rot=0, at=(0, -4))), r=('rad', 'shop', dict(h=1.9, rot=-27, at=(.5, -4))),
  h=('hand', 'surgery', dict(h=2.6, rot=-72, at=(0, -2.6))), t=('tube', 'lab', dict(h=2.4, rot=-80, at=(0, -2))), sl=('slice', 'dance', dict(h=1.8, rot=-60, at=(0, -3))), tw=('two', 'dance', dict(h=1.8, rot=128, at=(0, -3))), us=('us', 'dance', dict(h=1.8, rot=60, at=(0, -2))),
- p=('pair', 'event', dict(h=2.2, rot=66, at=(0, -4))), m=('match', 'event', dict(h=2.2, rot=70, at=(0, -4))), tb=('tab', 'kitchen', dict(h=2.0, rot=-108, at=(0, -1.6))), sf=('safe', 'kitchen', dict(h=2.0, rot=70, at=(0, -1.6))), cs=('case', 'old', dict(h=2.0, rot=140, at=(0, -1.5), z=-.86)), lw=('law', 'old', dict(h=2.0, rot=-60, at=(0, -1.5))))
+ p=('pair', 'event', dict(h=2.2, rot=66, at=(0, -4))), m=('match', 'event', dict(h=2.2, rot=70, at=(0, -4))), tb=('tab', 'kitchen', dict(h=2.0, rot=-108, at=(0, -1.6))), sf=('safe', 'kitchen', dict(h=2.0, rot=70, at=(0, -1.6))), cs=('case', 'old', dict(exp=.3, h=2.0, rot=140, at=(0, -1.5), z=-.86)), lw=('law', 'old', dict(h=2.0, rot=-60, at=(0, -1.5))))
 def pbr(name, size=1., tint=None, rough=1., bump=1., obj=False, dark=1., metal=0., rot=0.):
     """scanned surface laid on from all sides (box projection), size = metres one picture covers; tint recolours it, keeping its light and dark"""
     k = ('pbr', name, size, tint, rough, bump, obj, dark, rot)
@@ -63,7 +63,7 @@ from real import np_interp as np_i
 sc.eevee.shadow_pool_size = '256'; sc.eevee.fast_gi_method = 'GLOBAL_ILLUMINATION'; sc.eevee.fast_gi_resolution = '4'; sc.eevee.fast_gi_distance = 8; sc.eevee.fast_gi_thickness_near = .25
 _hs.inputs['Saturation'].default_value = .85
 _em = _n1(W.node_tree, 'Mapping'); _tc0 = _n1(W.node_tree, 'TexCoord'); W.node_tree.links.new(_tc0.outputs['Generated'], _em.inputs[0]); W.node_tree.links.new(_em.outputs[0], ENV.inputs[0])
-def stage(world, name, h=1.6, R=60., rot=0., at=(0, 0), k=1., rough=.24, sun=1., floor=None, z=0., tone=1., blur=0):
+def stage(world, name, h=1.6, R=60., rot=0., at=(0, 0), k=1., rough=.24, sun=1., floor=None, z=0., tone=1., blur=0, exp=0.):
     """rot: degrees; which way of the photo faces +y (0 = photo centre). at: where the photo camera stood. h: its height (bigger = bigger room)"""
     f = f'{PHA}/st/{PL[name]}'; im = bpy.data.images.load(f+'.jpg', check_existing=True); im.colorspace_settings.name = 'Non-Color'; lt = bpy.data.images.load(f+'_l.hdr', check_existing=True)
     a = math.radians(90+rot)                                       # photo centre looks along +x
@@ -93,12 +93,12 @@ def stage(world, name, h=1.6, R=60., rot=0., at=(0, 0), k=1., rough=.24, sun=1.,
         for p, q in zip(V, V[1:]):
             for i in range(N): bm.faces.new([p[i], q[i], q[(i+1) % N], p[(i+1) % N]])
     fl = ob(mesh(('disc', world), disc), floor or fm, (at[0], at[1], z)); fl.visible_shadow = False
-    STG[world] = dict(img=lt, rot=a, sun=sun, tone=tone, wall=w, floor=fl); return STG[world]
+    STG[world] = dict(img=lt, rot=a, sun=sun, tone=tone, exp=exp, wall=w, floor=fl); return STG[world]
 _light1 = kit.light; _last = [()]
 def light(*a, **k):
     """in a photo place: soft key from above on top of the photo's own light; elsewhere the older light"""
     _last[0] = (a, k); s = CUR['s']; _light1(*a, **k)
-    if s: SUN.data.energy = 2.1*s['sun']; SUN.data.color = (1, .965, .92); SUN.data.angle = math.radians(14); BG2.inputs[1].default_value = 1.25*s['tone']; sc.view_settings.exposure = .28+k.get('exp', 0.)
+    if s: SUN.data.energy = 2.1*s['sun']; SUN.data.color = (1, .965, .92); SUN.data.angle = math.radians(14); BG2.inputs[1].default_value = 1.25*s['tone']; sc.view_settings.exposure = .5+s['exp']+k.get('exp', 0.)
 kit.light = light
 _use0 = kit.use
 def use(*n):

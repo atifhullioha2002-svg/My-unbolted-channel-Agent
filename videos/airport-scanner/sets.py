@@ -66,7 +66,7 @@ class Bag:
             s.lid = empty((0, .185, 0), s.root)
             for p, z in [((0, -.185, .106), (.55, .37, .008)), ((-.271, -.185, .055), (.008, .37, .11)), ((.271, -.185, .055), (.008, .37, .11)), ((0, -.366, .055), (.55, .008, .11)), ((0, -.004, .055), (.55, .008, .11))]: s.sh.append(box(p, z, mt, .004, parent=s.lid))
             for i in range(5): box((0, -.305+i*.06, .112), (.44, .02, .006), mt, .003, parent=s.lid)
-            box((0, -.185, .0995), (.53, .35, .003), M('3a3f49', .9), 0, parent=s.lid); s.it = items(False, s.root)
+            box((0, -.185, .0995), (.53, .35, .003), M('6a6660', .9), 0, parent=s.lid); s.it = items(False, s.root)
         else:
             shell(0, .22, s.base, 1)
             if not ghostly: box((0, 0, 0), (.556, .376, .012), DK, .003, parent=s.base)

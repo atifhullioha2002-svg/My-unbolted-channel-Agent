@@ -42,11 +42,11 @@ BUILD['hall'] = b_hall
 # ---- machine alone on the hall floor, all cut views
 def b_mach():
     with world('mach'):
-        stage('mach', 'airport', h=2.0, rot=70, at=(0, -3)); G.m = Scanner(); G.mb = Bag(); G.gb = Bag(ghostly=True); G.gi = items(False, G.gb.root); G.ray = []
+        stage('mach', 'airport', exp=.1, h=2.0, rot=70, at=(0, -3)); G.m = Scanner(); G.mb = Bag(); G.gb = Bag(ghostly=True); G.gi = items(False, G.gb.root); G.ray = []
         for i in range(12): G.ray.append(noshadow(tube([(0, 0, 0), (0, 0, 1)], .004, M('ff8a3c', .5, emi=3))))
 BUILD['mach'] = b_mach
 def b_open():
-    with world('open'): stage('open', 'airport', h=2.0, rot=-100, at=(0, -2), z=-1.03); box((0, 0, -.14), (2.6, 1.3, .06), M('b9bec3', .34, .9), .012); [box((q*1.2, r*.55, -.6), (.05, .05, .86), M('8f959b', .35, .9), .006) for q in (-1, 1) for r in (-1, 1)]; G.ob = Bag(full=True)
+    with world('open'): stage('open', 'airport', exp=.4, h=2.0, rot=-100, at=(0, -2), z=-1.03); box((0, 0, -.14), (2.6, 1.3, .06), M('b9bec3', .34, .9), .012); [box((q*1.2, r*.55, -.6), (.05, .05, .86), M('8f959b', .35, .9), .006) for q in (-1, 1) for r in (-1, 1)]; G.ob = Bag(full=True)
 BUILD['open'] = b_open
 # ---- big picture wall
 def b_pic():
