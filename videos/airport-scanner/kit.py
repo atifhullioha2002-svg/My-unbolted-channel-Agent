@@ -205,7 +205,10 @@ OV = []
 def _al2(t, a, b): return sm(t, a, a+.32)*(1-sm(t, b-.32, b))
 def _xy(p): q = world_to_camera_view(sc, cam, Vector(p)); return q.x*1920, (1-q.y)*1080, q.z
 def wpos(o, p=(0, 0, 0)): bpy.context.view_layer.update(); return o.matrix_world @ Vector(p)
-def label(t, s, p, dx, dy, a, b): OV.append(dict(k='label', s=s, p=tuple(p), dx=dx, dy=dy, a=_al2(t, a, b)))
+def label(t, s, p, dx, dy, a, b, hold=None):
+    """hold: a still point the text box stays with while the dot at p rides on something that moves"""
+    OV.append(dict(k='label', s=s, p=tuple(p), dx=dx, dy=dy, a=_al2(t, a, b)))
+    if hold: OV[-1]['hold'] = tuple(hold)
 def card(t, n, sub, note, a, b, x=None, y=70): OV.append(dict(k='card', n=n, sub=sub, note=note, x=x, y=y, a=_al2(t, a, b)))
 def tag(t, s, a, b): OV.append(dict(k='tag', s=s, a=_al2(t, a, b)))
 def note(t, s, a, b): OV.append(dict(k='note', s=s, a=_al2(t, a, b)))
@@ -218,5 +221,6 @@ def finish_overlays():
     for o in OV:
         if o['a'] <= .01: continue
         if o['k'] == 'label': x, y, z = _xy(o.pop('p')); o['x'], o['y'], o['z'] = round(x, 1), round(y, 1), round(z, 2)
+        if 'hold' in o: hx, hy, _ = _xy(o.pop('hold')); o['dx'] = round(o['dx']+hx-x, 1); o['dy'] = round(o['dy']+hy-y, 1)
         out.append(o)
     OV.clear(); return out

@@ -2,13 +2,15 @@ from shots1 import *
 def wv(t, vis=1, xr=1, k1=1., k2=1.):
     if 'wave' in COL: paint(G.w1, M('ffd76a', .5, emi=2.6)); hide(G.lamp, False)
     use('wave'); nl(); hide(G.lamp, not vis); hide(G.w1, not vis); hide(G.w2, not xr); wave(G.w1, -2.4, lerp(-2.35, 2.3, k1), 0, 1.2, 1.15, .24, t*5); wave(G.w2, -2.28, lerp(-2.25, 2.3, k2), 0, 2.15, .2, .13, t*9)
+def onw(t, x, z, lam, amp, w): return (x, 0, z+amp*math.sin(2*math.pi*x/lam-t*w))   # a point that stays on the moving wave
+L1 = lambda t, x: onw(t, x, 1.2, 1.15, .24, 5); L2 = lambda t, x: onw(t, x, 2.15, .2, .13, 9)
 def pp(on): hide(G.pp.root, not on)
 @sh(53.0)
 def a(t, a, b): wv(t, 0, 1, 1, sm(t, a, a+1.5)); pp(0); shot(t, a, b, [-.6, 0, 1.9, -22, 6, 5.6, 40], [-.3, 0, 1.9, -12, 5, 5.0, 40]); tag(t, 'WHAT IS AN X-RAY?', a+.2, b)
 @sh(55.6)
-def a(t, a, b): wv(t, 1, 0, sm(t, a, a+1.8)); pp(0); shot(t, a, b, [-1.2, 0, 1.1, -26, 9, 4.4, 40], [-.4, 0, 1.15, -12, 7, 4.8, 40]); label(t, 'Visible light', (0, 0, 1.4), 120, -190, wt('light', a)+.2, b)
+def a(t, a, b): wv(t, 1, 0, sm(t, a, a+1.8)); pp(0); shot(t, a, b, [-1.2, 0, 1.1, -26, 9, 4.4, 40], [-.4, 0, 1.15, -12, 7, 4.8, 40]); label(t, 'Visible light', L1(t, 0), 120, -190, wt('light', a)+.2, b, (0, 0, 1.4))
 @sh(60.2)
-def a(t, a, b): wv(t); pp(0); shot(t, a, b, [-.5, 0, 1.65, -8, 5, 5.6, 40], [.1, 0, 1.7, 4, 5, 5.0, 40]); label(t, 'Light: long waves', (.8, 0, 1.0), 200, 190, a+.4, b); label(t, 'X-rays: short waves', (.8, 0, 2.28), 200, -170, wt('shorter', a), b)
+def a(t, a, b): wv(t); pp(0); shot(t, a, b, [-.5, 0, 1.65, -8, 5, 5.6, 40], [.1, 0, 1.7, 4, 5, 5.0, 40]); label(t, 'Light: long waves', L1(t, .8), 200, 190, a+.4, b, (.8, 0, 1.0)); label(t, 'X-rays: short waves', L2(t, .8), 200, -170, wt('shorter', a), b, (.8, 0, 2.28))
 @sh(63.95)
 def a(t, a, b): wv(t, 0, 1); pp(1); wave(G.w2, -2.28, 2.3, 0, 1.66, .2, .13, t*9); G.pp.at((2.7, 0, 0), math.pi).pose(look=.35*math.sin(t*3)); shot(t, a, b, [2.1, 0, 1.55, -32, 5, 2.4, 36], [2.2, 0, 1.6, -24, 5, 2.0, 36])
 def slabs(t, which, xr=1, vis=0, thru=lambda i: 1, front=None):

@@ -324,7 +324,7 @@ class Bag(_BagR):
         r = _BagR.open(s, k)
         if hasattr(s, 'it'):          # every frame sets its own state, so any frame can be rendered alone
             for n_, v_ in s.it.items():
-                if k < .14: hide(v_, True)
+                if k < .02: hide(v_, True)
                 elif n_ in ('clothes', 'shoes', 'bottle', 'cheese', 'phone'): hide(v_, False)
         return r
 sets.Bag = Bag
