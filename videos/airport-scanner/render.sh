@@ -1,6 +1,6 @@
 #!/bin/bash
 # render.sh PART_A PART_B [STEP]  (parts of 300 frames; two processes per part; resumable; writes out/pNN.mp4, and out/pNN.ok when the in-between frames are checked too)
-cd "$(dirname "$0")"; mkdir -p out/raw; N=17298; D=out/raw
+cd "$(dirname "$0")"; mkdir -p out/raw; exec 9>out/.lock; flock -n 9 || { echo "another render.sh is running"; exit 1; }; N=17298; D=out/raw
 for p in $(seq $1 ${3:-1} $2); do a=$((p*300)); b=$((a+300)); [ $b -gt $N ] && b=$N; m=$(((a+b)/2)); q=$(printf p%02d $p); [ -f out/$q.ok ] && continue
   have() { n=0; for f in $(seq $a $((b-1))); do [ -f $D/$(printf f%05d $f).jpg ] && n=$((n+1)); done; [ $n -eq $((b-a)) ]; }
   for k in 1 2 3 4; do have && break; find $D -name '*.tmp.*' -delete; python3.11 scene.py range $D $a $m > out/$q.a.log 2>&1 & python3.11 scene.py range $D $m $b > out/$q.b.log 2>&1 & wait
