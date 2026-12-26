@@ -29,6 +29,8 @@ The 3D scenes are simplified to show the idea. Real machines differ by maker and
 CREDITS
 Photo backgrounds, surfaces and props: Poly Haven (CC0). People: Microsoft Rocketbox (MIT License).
 
+Like and subscribe to UNBOLTED for more things taken apart in 3D.
+
 #howitworks #airport #3danimation
 
 # Tags

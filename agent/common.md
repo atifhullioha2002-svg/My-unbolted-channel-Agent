@@ -20,4 +20,6 @@ Artifact slug `2665651b-0fcb-42ab-828c-f9eaa09e6df3`, tools `mcp__claude-artifac
 
 Writing: read the document right before every write; op `update`, only your own fields, with `ifVersion`; if refused, read again and retry. If `locks.<field>` is true, never write that field: put your version in `suggest.<field>` (send the whole suggest map). Never write go, approvedAt, startRequested, stop, locks or note (the uploader may set go only as written in dispatcher.md). Always read `note`: it is the owner's instruction for that video.
 
+Live calendar (owner, 27 Dec 2026): the calendar must always show what is true right now. Write each change (stage, issue, script, voice, renderPct, thumbnail, video link, description, tags) the moment it happens, before you tell the owner about it. While a video is in work, refresh renderPct at least every 30 minutes. `ready` is set in the same write as thumbId, videoLink, zernioDraftId, description and tags, never without them: otherwise the owner's Go ahead button stays off.
+
 `airplane-toilet` belongs to another chat. Do not work on it.
