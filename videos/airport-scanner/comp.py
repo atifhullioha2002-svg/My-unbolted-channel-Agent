@@ -39,7 +39,15 @@ def overlay(im, ovs, t, warn=None):
     if t < 2.2: im = Image.blend(im, title(), 1-sm((t-1.8)/.4))
     if t > END: im = Image.blend(im, title(), sm((t-END)/.9))
     return im
-def frame(p, t, warn=None): return overlay(Image.open(p).convert('RGB').resize((1920, 1080), Image.LANCZOS), json.load(open(p[:-4]+'.json')), t, warn)
+import numpy as np
+_vg = []
+def grade(im, t):
+    """lens finish: soft glow on highlights, gentle vignette, fine grain"""
+    if not _vg:
+        y, x = np.mgrid[-1:1:1080j, -1:1:1920j]; _vg.append((1-.20*np.clip((x*x*.75+y*y*.6), 0, 1.4)**1.5)[..., None].astype('f4')); g = np.random.default_rng(1).normal(0, 1, (1200, 2040)).astype('f4'); _vg.append(g)
+    a = np.asarray(im, 'f4'); s = im.resize((480, 270), Image.BILINEAR).point(lambda v: max(0, v-205)*3).filter(ImageFilter.GaussianBlur(7)).resize((1920, 1080), Image.BILINEAR); a = a+np.asarray(s, 'f4')*.10; f = int(t*30); ox, oy = (f*37) % 120, (f*53) % 120
+    return Image.fromarray(np.clip(a*_vg[0]+_vg[1][oy:oy+1080, ox:ox+1920, None]*1.6, 0, 255).astype('u1'))
+def frame(p, t, warn=None): return overlay(grade(Image.open(p).convert('RGB').resize((1920, 1080), Image.LANCZOS), t), json.load(open(p[:-4]+'.json')), t, warn)
 if __name__ == '__main__':
     if sys.argv[1] == 'sheet':
         d, c, out = sys.argv[2], int(sys.argv[3]), sys.argv[4]; fs = sorted(glob.glob(d+'/*.jpg')); W = int(os.environ.get('W', 640)); H = W*9//16; S = Image.new('RGB', (c*W, -(-len(fs)//c)*H)); wn = []

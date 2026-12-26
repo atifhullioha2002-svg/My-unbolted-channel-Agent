@@ -1,4 +1,6 @@
 from sets import *
+from real import *
+from human import *
 class G: pass
 def floor(n, mt, size=30, z=0): return ob(mesh(n+str(size), lambda bm: bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=size)), mt, (0, 0, z))
 HALLF = lambda: TILE('c4c8cb', '9ba2a8', 1.2, .28)
@@ -42,7 +44,7 @@ def b_mach():
         for y in (7,): noshadow(box((0, y+4, 3), (60, .3, 6), 'dfe3e6', 0))
 BUILD['mach'] = b_mach
 def b_open():
-    with world('open'): box((0, 0, -.14), (7, 7, .06), 'c9d1d8', 0); G.ob = Bag(full=True)
+    with world('open'): box((0, 0, -.14), (7, 7, .06), M('6f7479', .4), 0); G.ob = Bag(full=True)
 BUILD['open'] = b_open
 # ---- big picture wall
 def b_pic():
