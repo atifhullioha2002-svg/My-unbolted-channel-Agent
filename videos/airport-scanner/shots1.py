@@ -33,7 +33,7 @@ def tubeset(t, e, x, hot=1):
 def a(t, a, b): use('pic'); nl(); G.wipe(1.1); shot(t, a, b, [-.55, 0, .1, -5, 0, 2.4, 42], [.7, 0, .35, 5, 0, 2.0, 42])
 @sh(33.75)
 def a(t, a, b):
-    use('open'); G.ob.open(1); hide(G.ob.it['laptop'], True); hide(G.ob.it['book'], True); shot(t, a, b, [.05, .05, 0, -22, 44, 1.2, 34], [.13, .1, -.02, -12, 48, .55, 34]); label(t, 'Cheese', G.ob.it['cheese'].matrix_world @ Vector((0, 0, .03)), -230, -130, wt('cheese', a)-.1, b)
+    use('open'); G.ob.open(1); hide(G.ob.it['laptop'], True); hide(G.ob.it['book'], True); [hide(G.ob.it[n], True) for n in ('keys', 'cable')]; shot(t, a, b, [.05, .05, 0, -22, 44, 1.2, 34], [.13, .1, -.02, -12, 48, .55, 34]); label(t, 'Cheese', G.ob.it['cheese'].matrix_world @ Vector((0, 0, .03)), -230, -130, wt('cheese', a)-.1, b)
 @sh(36.05)
 def a(t, a, b): ct(t); G.ct.spin(t*2.6); shot(t, a, b, [0, 0, 1, -46, 14, 5.2, 34], [0, 0, 1, -30, 12, 4.2, 34])
 def b_ct():
@@ -44,4 +44,4 @@ def ct(t, x=None, cut=True, g=False):
     use('ct'); x = -.25+.1*math.sin(t) if x is None else x; hide(G.ct.ends, False); [hide(e, False) for _, e in G.ct.cur]; G.cb.root.scale = (1, 1, 1); G.ct.cut(cut); hide(G.cb.root, g); hide(G.cg.root, not g); (G.cg if g else G.cb).at((x, 0, .835)); G.ct.bagx(x); G.ct.belt.roll(x)
 @sh(39.35)
 def a(t, a, b):
-    use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'], False); G.ob.open(1-sm(t, a+.5, b)); shot(t, a, b, [0, .04, .02, -30, 34, 1.35, 34], [0, .02, .02, -20, 30, 1.25, 34]); label(t, 'Laptop stays in', G.ob.it['laptop'].matrix_world @ Vector((.05, -.03, .01)), 330, -170, a+.1, b-.7)
+    use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'], False); [hide(G.ob.it[n], True) for n in ('keys', 'cable')]; G.ob.open(1-sm(t, a+.5, b)); shot(t, a, b, [0, .04, .02, -30, 34, 1.35, 34], [0, .02, .02, -20, 30, 1.25, 34]); label(t, 'Laptop stays in', G.ob.it['laptop'].matrix_world @ Vector((.05, -.03, .01)), 330, -170, a+.1, b-.7)
