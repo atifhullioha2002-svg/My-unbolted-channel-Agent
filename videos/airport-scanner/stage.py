@@ -4,7 +4,7 @@ import kit, sets, real
 from props import *
 from real import _mats, _n1, BG2, ENV, _hs, _mx, _lp, BG
 PHA = HERE+'/assets_ph'; STG = {}; WS = {}; CUR = {'s': None}
-NV = dict(w=('wave', 'event', dict(h=2.2, rot=150, at=(0, -4))), s=('slab', 'event', dict(h=2.2, rot=40, at=(0, -4))), d=('dual', 'dance', dict(h=1.8, rot=0, at=(0, -4))), r=('rad', 'shop', dict(h=1.9, rot=-27, at=(.5, -4))),
+NV = dict(w=('wave', 'event', dict(h=2.2, rot=90, at=(0, -4))), s=('slab', 'event', dict(h=2.2, rot=40, at=(0, -4))), d=('dual', 'dance', dict(h=1.8, rot=0, at=(0, -4))), r=('rad', 'shop', dict(h=1.9, rot=-27, at=(.5, -4))),
  h=('hand', 'surgery', dict(h=2.6, rot=-72, at=(0, -2.6))), t=('tube', 'lab', dict(h=2.4, rot=-80, at=(0, -2))), sl=('slice', 'dance', dict(h=1.8, rot=-60, at=(0, -3))), tw=('two', 'dance', dict(h=1.8, rot=128, at=(0, -3))), us=('us', 'dance', dict(h=1.8, rot=60, at=(0, -2))),
  p=('pair', 'event', dict(h=2.2, rot=66, at=(0, -4))), m=('match', 'event', dict(h=2.2, rot=70, at=(0, -4))), tb=('tab', 'kitchen', dict(h=2.0, rot=-108, at=(0, -1.6))), sf=('safe', 'kitchen', dict(h=2.0, rot=70, at=(0, -1.6))), cs=('case', 'old', dict(exp=.3, h=2.0, rot=140, at=(0, -1.5), z=-.86)), lw=('law', 'old', dict(h=2.0, rot=-60, at=(0, -1.5))))
 def pbr(name, size=1., tint=None, rough=1., bump=1., obj=False, dark=1., metal=0., rot=0.):

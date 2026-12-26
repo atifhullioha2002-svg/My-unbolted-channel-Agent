@@ -64,9 +64,9 @@ def bwaves(t, s, on=1):
     for i, o in enumerate(G.arc):
         q = i % 2; j = i//2; p = (t*1.1+(j % 3)/3) % 1; ang = s+q*math.pi; c = (.9*math.cos(ang), .9*math.sin(ang)); hide(o, not on); r = .08+.55*p; arc(o, c, r, ang+math.pi-.55, ang+math.pi+.55, 1.55 if j < 3 else .95)
 @sh(368.6)
-def a(t, a, b): bod(t, False); shot(t, a, b, [0, 0, 1.2, 34, 9, 5.4, 38], [0, 0, 1.2, 22, 8, 4.8, 38]); tag(t, 'NOW IT SCANS YOU', a+.2, b)
+def a(t, a, b): bod(t, False); shot(t, a, b, [0, 0, 1.3, 34, 7, 6.6, 38], [0, 0, 1.3, 22, 6, 6.0, 38]); tag(t, 'NOW IT SCANS YOU', a+.2, b)
 @sh(372.5)
-def a(t, a, b): s = bod(t); bwaves(t, s); shot(t, a, b, [0, 0, 1.25, 12, 14, 4.4, 38], [0, 0, 1.25, -4, 12, 3.8, 38]); label(t, 'Millimeter waves', (.35, -.25, 1.55), 330, -190, wt('millimeter', a)-.2, b)
+def a(t, a, b): s = bod(t); bwaves(t, s); shot(t, a, b, [0, 0, 1.38, 12, 9, 5.7, 38], [0, 0, 1.38, -4, 7, 5.2, 38]); label(t, 'Millimeter waves', (.35, -.25, 1.55), 330, -190, wt('millimeter', a)-.2, b)
 @sh(378.0)
 def a(t, a, b):
     use('rad'); nl()
@@ -74,12 +74,12 @@ def a(t, a, b):
         p = (t*.8+(i % 4)/4) % 1; c, ang = ((-1.7, 0), -.25) if i < 4 else ((.86, -.28), math.pi+.45); arc(o, c, .45+.75*p, ang-.5, ang+.5, 1.1 if i < 4 else .42)
     shot(t, a, b, [.25, 0, .85, -12, 15, 7.8, 38], [.35, 0, .85, 4, 13, 7.6, 38]); label(t, 'Some phones', (-1.7, -.05, 1.6), -120, -120, wt('phones', a)-.2, b); label(t, 'Car radar', (.9, -.3, .42), 100, 210, wt('car', a)-.1, b)
 @sh(382.75)
-def a(t, a, b): s = bod(t, scr=False); hide(G.cap, True); bwaves(t, s); shot(t, a, b, [0, 0, 1.2, -20, 50, 5.4, 38], [0, 0, 1.2, -8, 38, 5.0, 38]); label(t, 'Sweeping panels', (.95*math.cos(G.bp[0].rotation_euler.z), .95*math.sin(G.bp[0].rotation_euler.z), 1.9), 260, -140, a+.3, b)
+def a(t, a, b): s = bod(t, scr=False); hide(G.cap, True); bwaves(t, s); shot(t, a, b, [0, 0, 1.25, -20, 44, 7.4, 38], [0, 0, 1.25, -8, 34, 6.8, 38]); label(t, 'Sweeping panels', (.95*math.cos(G.bp[0].rotation_euler.z), .95*math.sin(G.bp[0].rotation_euler.z), 1.9), 260, -60, a+.3, b)
 @sh(387.6)
 def a(t, a, b):
     bod(t, False, False); [hide(o, i > 3) for i, o in enumerate(G.arc)]
-    for i, o in enumerate(G.arc[:4]): p = (t*1.3+i/4) % 1; arc(o, (.15, -.1), .03+.4*p, -.5, .5, .86)
-    G.bp[0].rotation_euler.z = 1.35; G.bp[1].rotation_euler.z = 1.35; shot(t, a, b, [.08, -.05, .95, 70, 20, 2.3, 34], [.08, -.08, .88, 58, 22, 1.8, 34]); label(t, 'Phone in a pocket', (.095, -.112, .86), -330, 130, wt('phone', a)-.1, b)
+    for i, o in enumerate(G.arc[:4]): p = (t*1.3+i/4) % 1; arc(o, (.13, -.1), .03+.4*p, -.5, .5, .78)
+    G.bp[0].rotation_euler.z = 1.35; G.bp[1].rotation_euler.z = 1.35; shot(t, a, b, [.08, -.05, .95, 70, 20, 2.3, 34], [.08, -.08, .88, 58, 22, 1.8, 34]); label(t, 'Phone in a pocket', (.105, -.1, .8), -330, 130, wt('phone', a)-.1, b)
 @sh(392.4)
 def a(t, a, b): bod(t, False); shot(t, a, b, [2.3, -1.3, 1.35, 96, 10, 2.4, 38], [2.2, -1.2, 1.4, 84, 8, 2.1, 38])
 @sh(397.8)

@@ -153,7 +153,7 @@ def quad(pts, mt, parent=None):
 def badge(p, w, y, parent, col='f2f5f8'):
     """channel mark on a machine: dark plate with the three nuts, name beside it. p = left edge, middle height; faces -y"""
     x, z = p; box((x+w/2, y, z), (w, .004, w), M('0d1422', .3), .0015, parent=parent); quad([[(x+w*(.04+.92*i), y-.0032, z-w*.46+w*.92*k_) for i in (0, 1)] for k_ in (0, 1)], decal('logo.png', .25), parent)
-    noshadow(text('UNBOLTED', (x+w*1.28, y, z), w*.62, M(col, .4), parent=parent, align='LEFT', ext=.0008))
+    h = w*.92; L_ = h*1946/400; x0 = x+w*1.16; quad([[(x0+L_*i, y-.0032, z-h/2+h*k_) for i in (0, 1)] for k_ in (0, 1)], decal('logo_word_w.png'), parent)
 class Scanner(_Sc0):
     def __init__(s, parent=None, accent='2c6fb5'):
         _Sc0.__init__(s, parent, accent); r = s.root; gap = M('14161a', .7); al = M('b0b4b9', .3, .9); f = s.front; y = -.5025

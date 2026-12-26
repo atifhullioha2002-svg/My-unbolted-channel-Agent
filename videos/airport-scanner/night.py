@@ -12,7 +12,7 @@ def _sky(R=3000):
     m = bpy.data.materials.get('nsky')
     if not m:
         m = bpy.data.materials.new('nsky'); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); L = t.links.new; g = _n1(t, 'NewGeometry'); n = _n1(t, 'VectorMath', operation='SCALE'); n.inputs[3].default_value = -1; L(g.outputs['Incoming'], n.inputs[0]); e = _n1(t, 'TexEnvironment'); e.image = bpy.data.images.load(HERE+'/assets_ph/hdri/qwantani_night_puresky.hdr', check_existing=True); L(n.outputs[0], e.inputs[0])
-        gm = _n1(t, 'Gamma'); gm.inputs[1].default_value = 1.15; L(e.outputs[0], gm.inputs[0]); em = _n1(t, 'Emission'); em.inputs[1].default_value = .15; L(gm.outputs[0], em.inputs[0]); o = _n1(t, 'OutputMaterial'); L(em.outputs[0], o.inputs[0])
+        gm = _n1(t, 'Gamma'); gm.inputs[1].default_value = 1.15; L(e.outputs[0], gm.inputs[0]); bw = _n1(t, 'RGBToBW'); L(gm.outputs[0], bw.inputs[0]); tn = _n1(t, 'Mix', data_type='RGBA', blend_type='MULTIPLY'); tn.inputs['Factor'].default_value = 1; L(bw.outputs[0], tn.inputs['A']); tn.inputs['B'].default_value = (.5, .72, 1.25, 1); em = _n1(t, 'Emission'); em.inputs[1].default_value = .15; L(tn.outputs['Result'], em.inputs[0]); o = _n1(t, 'OutputMaterial'); L(em.outputs[0], o.inputs[0])
     o = noshadow(ob(mesh('nsk', lambda bm: _b.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=R)), m)); [setattr(o, k, False) for k in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter')]; return o
 _nl0 = nightl
 def nightl(k=1.):
@@ -82,9 +82,20 @@ def plane(p, s=1., parent=None, livery='1f3550', body=None, nose=True, gear=Fals
         x0, y0, z0 = 4.4, q*5.7, -2.05; lathe([(.82, -1.9), (1.02, -1.0), (1.14, .2), (1.13, 1.3), (1.05, 1.72), (.98, 1.78), (.93, 1.7), (.95, 1.2), (.96, .6)], lv, (x0, y0, z0), ax, e, 48); lathe([(1.06, 1.68), (1.0, 1.8), (.93, 1.7), (.94, 1.45)], al, (x0+.01, y0, z0), ax, e, 48); lathe([(0, .55), (.96, .55)], M('111317', .6), (x0, y0, z0), ax, e, 40); lathe([(.24, .6), (.18, .85), (0, 1.02)], M('5b6066', .3, .8), (x0, y0, z0), ax, e, 24)
         for i in range(22): a = i*2*math.pi/22; b_ = box((x0+.62, y0+.58*math.cos(a), z0+.58*math.sin(a)), (.05, .72, .13), M('3b3f45', .35, .8), .01, (a, 0, 0), e)
         lathe([(.62, -2.9), (.7, -1.9), (.6, -1.8)], M('6b6259', .4, .9), (x0, y0, z0), ax, e, 32); lathe([(0, -3.5), (.3, -2.8), (.34, -1.9)], M('54504b', .4, .9), (x0, y0, z0), ax, e, 24); foil([(x0+.9, y0, z0+.95, 4.4, .07, 0), (x0-.2, y0, z0+1.45, 3.4, .07, 0)], wg, e) if 0 else box((x0-1.1, y0, z0+1.2), (3.2, .22, .7), wg, .1, parent=e)
-        for i in range(44): box((11.6-i*.53, q*1.955, .52), (.2, .06, .31), g, .06, parent=e, seg=3)
-        for x_, y_, z_, a_ in ((17.35, .56, .98, -1.05), (16.95, .98, .9, -.72), (16.4, 1.3, .86, -.42)): box((x_, q*y_, z_), (.62, .05, .42), g, .05, (0, .4, q*a_), e, seg=3)
-        for x_ in (13.4, -10.2): box((x_, q*(1.965 if x_ > 0 else 1.86), .05), (.95, .03, 1.9), M('a7acb1', .4), .1, parent=e); box((x_, q*(1.972 if x_ > 0 else 1.868), .05), (.9, .03, 1.85), H_, .1, parent=e)
+        for i in range(40): box((11.6-i*.53, q*1.955, .52), (.2, .06, .31), g, .06, parent=e, seg=3)
+        rx = lambda x: 2*max(0, 1-((x-12.6)/6.6)**2)**.56                                  # cockpit glass follows the nose: three panes a side, corners as (x, degrees from the top)
+        for A_, B_, C_, D_ in (((17.98, 3), (17.72, 35), (16.98, 31), (17.2, 3)), ((17.66, 39), (17.2, 63), (16.56, 55), (16.92, 34)), ((17.12, 67), (16.5, 83), (16.05, 73), (16.48, 59))):
+            for gr_, mt_, up_ in ((.0, g, 1.012), (.10, M('3a4048', .5), 1.006)):
+                R_ = []
+                for j in range(9):
+                    v_ = -gr_+(1+2*gr_)*j/8; row = []
+                    for i in range(9): u = -gr_*.7+(1+1.4*gr_)*i/8; p0 = [lerp(A_[n_], B_[n_], u) for n_ in (0, 1)]; p1 = [lerp(D_[n_], C_[n_], u) for n_ in (0, 1)]; x_ = lerp(p0[0], p1[0], v_); f_ = math.radians(max(.6, lerp(p0[1], p1[1], v_))); row.append((x_, q*rx(x_)*up_*math.sin(f_), rx(x_)*up_*math.cos(f_)))
+                    R_.append(row)
+                quad(R_, mt_, e)
+        rb = lambda x: rx(x) if x > 12.6 else 2. if x > -8 else 2*(1-((-8-x)/11.4)**1.75*.93)
+        for x_ in (13.35, -10.35):                                                          # doors lie in the skin: a thin dark joint, then the door itself, and its small window
+            for hw, a0, a1, up_, mt_ in ((.50, 62, 119, 1.0012, M('6b7076', .5)), (.475, 63.2, 117.8, 1.0022, M('dfe1e3', .3)), (.1, 72, 82, 1.0032, g)):
+                quad([[(x_+q*-hw+q*2*hw*i/6, q*rb(x_+q*-hw+q*2*hw*i/6)*up_*math.sin(math.radians(f_)), rb(x_+q*-hw+q*2*hw*i/6)*up_*math.cos(math.radians(f_))) for i in range(7)] for f_ in [a1+(a0-a1)*k_/12 for k_ in range(13)]], mt_, e)
     foil([(-10.4, 0, 1.55, 6.6, .09, 1), (-13.2, 0, 3.2, 4.9, .085, 1), (-17.2, 0, 8.3, 2.3, .08, 1)], lv, e); lathe([(0, -5.5), (.9, -4.8), (1.5, -3), (1.55, 1.5), (1.0, 4.5), (0, 5.4)], H_, (.6, 0, -1.02), ax, e, 40, (.8, 1.25, 1))
     if gear:
         r = M('15161a', .8); st = M('9aa0a6', .3, .9)
@@ -103,7 +114,7 @@ def brand(e):
 def lights_(e):
     w = M('ffd9a0', .5, emi=3.4)
     for q in (-1, 1):
-        for i in range(44):
+        for i in range(40):
             if (i*7+q) % 9: noshadow(box((11.6-i*.53, q*1.975, .52), (.17, .05, .27), w, .05, parent=e))
         noshadow(ball((-4.6, q*17.95, 1.2), .11, M('ff2a1f' if q > 0 else '35e07a', .5, emi=30), e, n=8))
     noshadow(ball((-.5, 0, 2.08), .12, M('ff2a1f', .5, emi=30), e, n=8)); noshadow(ball((-19.4, 0, .1), .1, M('ffffff', .5, emi=30), e, n=8))
@@ -111,7 +122,7 @@ def lights_(e):
 def clouds(z, S=2600, n=420):
     N_ = noise
     def h(x, y):
-        P = Vector((x*.0017, y*.0024, 3.)); w_ = N_.noise(P*.45+Vector((5, 1, 0))); a = sum(abs(N_.noise(P*2**k_+Vector((k_*3.7, 0, w_*.6))))*.52**k_ for k_ in range(5)); return 210*a*(.55+.9*max(0, w_+.45))
+        P = Vector((x*.0017, y*.0024, 3.)); w_ = N_.noise(P*.45+Vector((5, 1, 0))); a = sum(abs(N_.noise(P*2**k_+Vector((k_*3.7, 0, w_*.6))))*.52**k_ for k_ in range(5)); return 135*a*(.7+.6*max(0, w_+.45))
     m = bpy.data.materials.new('cloud'); m.use_nodes = True; t = m.node_tree; L = t.links.new; t.nodes.clear(); d = _n1(t, 'BsdfDiffuse'); d.inputs[0].default_value = (.62, .66, .74, 1); g = _n1(t, 'NewGeometry'); ns = _n1(t, 'TexNoise'); ns.inputs['Scale'].default_value = .035; ns.inputs['Detail'].default_value = 8; ns.inputs['Roughness'].default_value = .6; L(g.outputs['Position'], ns.inputs['Vector']); bu = _n1(t, 'Bump'); bu.inputs['Strength'].default_value = .3; bu.inputs['Distance'].default_value = 7; L(ns.outputs[0], bu.inputs['Height']); L(bu.outputs[0], d.inputs['Normal'])
     cd_ = _n1(t, 'CameraData'); mr = _n1(t, 'MapRange', interpolation_type='SMOOTHSTEP'); mr.inputs['From Min'].default_value = 500; mr.inputs['From Max'].default_value = 2300; L(cd_.outputs['View Distance'], mr.inputs[0]); em = _n1(t, 'Emission'); em.inputs[0].default_value = (.006, .0075, .011, 1); em.inputs[1].default_value = 1; mx = _n1(t, 'MixShader'); L(mr.outputs[0], mx.inputs[0]); L(d.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); o = _n1(t, 'OutputMaterial'); L(mx.outputs[0], o.inputs[0])
     return noshadow(ob(mesh('cldm', grid(n, S, h)), m, (0, 0, z)))
