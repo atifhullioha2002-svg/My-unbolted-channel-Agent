@@ -77,6 +77,19 @@ def b_bhs():
         G.bs_ = []; rnd = random.Random(3); C = ['c9402f', '3b9d8f', '4a4f59', '2f6fb5', 'e0a63a', '7a5bb0', '27303c', 'c85d8a']
         for i in range(22): b = Bag(col=C[i % 8]); b.root.scale = (1, 1, 1.25); G.bs_.append(b)
 BUILD['bhs'] = b_bhs
+KP = {}
+def pushed(p):
+    """how far a curtain (hinge .2 above the bag) must curl so that a bag front p past it does not cut it"""
+    if p <= 0: return 0.
+    q = round(p, 3)
+    if q not in KP:
+        KP[q] = 1.16
+        for n in range(1, 59):
+            k = n*.02; x = z = 0; ok = True
+            for A in (14, 28, 46, 66, 82, 88):
+                for _ in range(8): x += .46/48*math.sin(math.radians(A)*k); z += .46/48*math.cos(math.radians(A)*k); ok = ok and (z < .197 or x >= p)
+            if ok: KP[q] = k; break
+    return KP[q]
 def bhs(t):
     use('bhs'); [(hide(c.root, False), c.cut(False)) for c in G.xs]
     for j in range(2): G.bl[j].roll(t*.7)
@@ -84,7 +97,8 @@ def bhs(t):
         xs = []
         for i in range(11): x = -9+((t*.7+i*1.63+j*.8) % 17.93); hide(G.bs_[j*11+i].root, x > 8.6 or x < -8.7); G.bs_[j*11+i].at((x, j*2.9, .86)); xs.append(x)
         G.xs[j].spin(t*4); 
-        for cx, e in G.xs[j].cur: d = min(abs(x-cx) if x > cx-.36 else 9 for x in xs); curl(e, max(0, 1-d/.36))
+        for cx, e in G.xs[j].cur:                                                            # up as long as any of the bag is under it
+            k = max(pushed(x+.29-cx) if x-.29-cx < .42 else 1.16*max(0., 1-(x-.71-cx)/.18) for x in xs); curl(e, k*(1 if abs(e.location.y) < .26 else .1))
 def b_lab():
     with world('lab'):
         stage('lab', 'old', h=2.5, rot=30, at=(0, -3))
