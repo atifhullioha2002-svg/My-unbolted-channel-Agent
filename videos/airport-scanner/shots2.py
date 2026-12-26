@@ -25,7 +25,7 @@ def a(t, a, b):
     for n, x in [('cloth', -.9), ('plastic', 0), ('skin', .9)]: 
         if 'slab' in COL: G.sl[n].location.x = x
     slabs(t, ('cloth', 'plastic', 'skin'), 1, 0, front=sm(t, a+.2, a+2.4)); shot(t, a, b, [-.2, 0, 1.2, -38, 14, 6.0, 38], [0, 0, 1.2, -52, 13, 5.2, 38])
-    for n, s, w, dx in [('cloth', 'Cloth', 'cloth', -70), ('plastic', 'Plastic', 'plastic', 0), ('skin', 'Skin', 'skin', 90)]: label(t, s, G.sl[n].location+Vector((0, 0, .72)), dx, -110, wt(w, a)-.1, b)
+    for n, s, w, dx in [('cloth', 'Cloth', 'cloth', -70), ('plastic', 'Plastic', 'plastic', 0)]: label(t, s, G.sl[n].location+Vector((0, 0, .72)), dx, -110, wt(w, a)-.1, b)
 @sh(72.8)
 def a(t, a, b):
     k = 1 if 'slab' not in COL else 0
@@ -42,7 +42,7 @@ def a(t, a, b):
 @sh(81.3)
 def a(t, a, b): use('hand'); nl(); shot(t, a, b, [0, 0, 1.75, -16, 3, 7.0, 34], [0, 0, 1.95, -4, 3, 5.6, 34])
 @sh(84.45)
-def a(t, a, b): use('hand'); nl(); shot(t, a, b, [-.1, 0, 2.0, 20, 4, 3.4, 34], [.05, 0, 2.2, 8, 4, 3.0, 34]); label(t, 'Bone', (-.03, 0, 1.85), -300, 60, a+.1, b); label(t, 'Skin and muscle', (.42, -.05, 1.75), 300, 170, wt('skin', a), b)
+def a(t, a, b): use('hand'); nl(); shot(t, a, b, [-.1, 0, 2.0, 20, 4, 3.4, 34], [.05, 0, 2.2, 8, 4, 3.0, 34]); label(t, 'Bone', (-.125, 0, 2.0), -330, -150, a+.1, b); label(t, 'Skin and muscle', (.42, -.05, 1.75), 300, 170, wt('skin', a), b)
 def wl(t, sheet, book):
     use('wall'); light(d=(-.5, -.75, .9), e=2.6, amb=.6, col='ffe2b8'); hide(G.sheet, not sheet); hide(G.bk, not book)
     for i in range(3): hide(G.__dict__[f'sa{i}'], i > 0 or not sheet)
@@ -54,7 +54,7 @@ def a(t, a, b): wl(t, 1, 1); shot(t, a, b, [.6, 1, 1.05, -22, 9, 4.6, 38], [.8, 
 @sh(92.95)
 def a(t, a, b): ghost(t); G.m.beam(1); G.gb.at((lerp(-.6, .3, lin(t, a, b)), 0, .835)); shot(t, a, b, [0, 0, 1.0, 30, 20, 3.0, 34], [0, 0, 1.0, 10, 15, 2.2, 34])
 @sh(97.3)
-def a(t, a, b): use('pic'); nl(); G.wipe(0); shot(t, a, b, [0, 0, .1, -8, 0, 4.0, 42], [0, 0, .1, 2, 0, 3.4, 42]); label(t, 'Laptop', (-.45, -.01, .55), -330, -170, a+.2, b-.1); label(t, 'Shoes', (.75, -.01, -.1), 330, 150, a+.6, b-.1)
+def a(t, a, b): use('pic'); nl(); G.wipe(0); shot(t, a, b, [0, 0, .1, -8, 0, 4.0, 42], [0, 0, .1, 2, 0, 3.4, 42]); label(t, 'Laptop', (-.45, -.01, .55), -330, -170, a+.2, b-.1); label(t, 'Shoes', (.8, -.01, -.27), 280, 130, a+.6, b-.1)
 # ---- the machine, step by step
 @sh(100.1)
 def a(t, a, b): hall(t, -2.4+(t-a)*.3); hide(G.op.root, True); hide(G.of2.root, True); shot(t, a, b, [-1.5, 0, 1, -34, 14, 3.6, 38], [-1.3, 0, 1, -26, 14, 3.3, 38])

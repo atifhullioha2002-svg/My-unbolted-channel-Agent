@@ -47,6 +47,7 @@ def _normals(v, F):
     for a in range(4): np.add.at(r, F[:, a], n)
     return r/np.maximum(np.linalg.norm(r, axis=1, keepdims=True), 1e-9)
 def _nz(v, f, s=0): return np.array([MN.noise(Vector((p[0]*f, p[1]*f, p[2]*f+s))) for p in v], 'f4')
+HAIRS = []           # (fine hair, light hair for people far from the camera, person)
 class Part:
     """one skinned mesh: rest verts, weights, faces"""
     def __init__(s, v, w, F, mt, parent, uv=None, attrs=(), mi=None, sub=0):
@@ -118,6 +119,7 @@ class Person(kit.Person):
         else:
             side = np.clip(1-n[:, 2:3]*1.3, 0, 1); fl = np.array([[-.75, .25*(1 if k % 2 else -1), 0]])*(1-side)+np.array([[-.45, 0, -.9]])*side; d = n*(.42-.2*side)+fl*.75+jit; d /= np.linalg.norm(d, axis=1, keepdims=True); L = ((.012+.026*(1-side[:, 0]))*(.35+.65*de)*rg.uniform(.75, 1.2, N))[:, None, None]; pt = p[:, None]+n[:, None]*.002+d[:, None]*t*L+np.array([0, 0, -1])*(t*L)**2*7+fl[:, None]*(t*L)**2*8
         w = np.cross(d, n); w /= np.maximum(np.linalg.norm(w, axis=1, keepdims=True), 1e-6); hw = (.0007*np.array([1, 1, .9, .7, .15]))[None, :, None]; v = np.stack([pt-w[:, None]*hw, pt+w[:, None]*hw], 2).reshape(-1, 3); i = (np.arange(N)[:, None]*10+np.arange(4)[None]*2).reshape(-1, 1); s.raw(v, (i+np.array([[0, 1, 3, 2]])).tolist(), _strandm(k % 6), 'head')
+        hi = s.parts[-1]; m = min(N, 3400); q = pt[:m, [0, 2, 4]]; hw = (.0013*np.array([1, .95, .35]))[None, :, None]; v = np.stack([q-w[:m, None]*hw, q+w[:m, None]*hw], 2).reshape(-1, 3); i = (np.arange(m)[:, None]*6+np.arange(2)[None]*2).reshape(-1, 1); s.raw(v, (i+np.array([[0, 1, 3, 2]])).tolist(), _strandm(k % 6), 'head'); HAIRS.append((hi.o, s.parts[-1].o, s))
     def blob(s, c, r, mt, j, seed):
         bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1); v = [np.array(x.co)*r*(1+(.08*MN.noise(x.co*3+Vector((seed, 0, 0))) if seed else 0))+c for x in bm.verts]; F = [[x.index for x in f.verts] for f in bm.faces]; F = [f if len(f) == 4 else f+[f[-1]] for f in F]; bm.free(); s.raw(v, F, mt, j)
     def shoe(s, V, dom, q, mt, sole):

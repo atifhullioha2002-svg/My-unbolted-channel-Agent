@@ -1,11 +1,11 @@
 from shots4 import *
 from worlds3 import *
 def zoomc(t, op, glow=0, lift=0):
-    use('case'); light(d=(-.4, -.6, .8), e=2.4, amb=.42); G.clid.rotation_euler.x = -1.9*op; G.rad.location.z = .1+lift; hide(G.glow, not glow)
+    use('case'); light(d=(-.4, -.6, .8), e=5.0, amb=.95); G.clid.rotation_euler.x = -1.9*op; G.rad.location.z = .1+lift; hide(G.glow, not glow)
 @sh(41.95)
 def a(t, a, b): zoomc(t, sm(t, a+.4, a+2.4)); shot(t, a, b, [0, .05, .08, -28, 26, 2.0, 34], [0, 0, .1, -16, 36, 1.3, 34])
 @sh(46.0)
-def a(t, a, b): use('town'); nightl(); G.tj.location = (-110+(t-a)*30, 0, 1500); hide(G.tj, False); shot(t, a, b, [G.tj.location.x, 0, 1497, -30, 8, 95, 40], [G.tj.location.x, 0, 1497, -20, 4, 80, 40])
+def a(t, a, b): use('town'); nightl(); G.tj.location = (-110+(t-a)*30, 0, 1500); hide(G.tj, False); shot(t, a, b, [G.tj.location.x, 0, 1500, -48, 20, 92, 40], [G.tj.location.x, 0, 1500, -38, 15, 80, 40])
 @sh(48.0)
 def a(t, a, b): use('mem'); nightl(1.); flick(t, 270); shot(t, a, b, [0, 1.6, .1, -14, 24, 9.4, 40], [0, 1.8, .1, -6, 20, 8.2, 40]); card(t, '270', 'people killed', '21 December 1988', wt('270', a)-.2, wt('changed', a)-.1)
 def flick(t, n):
@@ -17,20 +17,20 @@ def a(t, a, b): use('rwy'); nightl(1.1); G.jet.location = (-60+(t-a)*22, 0, 4.0)
 @sh(435.0)
 def a(t, a, b): use('rwy'); nightl(1.1); k = lin(t, a, b); G.jet.location = (-20+k*95, 0, 5+38*k*k); G.jet.rotation_euler.y = -.2*sm(t, a, a+2); shot(t, a, b, [-10+k*85, 0, 8+36*k*k, 28, 5, 80, 40], [-10+k*85, 0, 8+36*k*k, 42, 2, 88, 40]); tag(t, 'LONDON TO NEW YORK', wt('london', a)-.2, b)
 @sh(439.35)
-def a(t, a, b): use('hold'); light(d=(-.3, -.8, .7), e=2.2, amb=.4); shot(t, a, b, [0, 0, .7, -16, 14, 5.2, 38], [0, -.4, .35, -8, 11, 2.0, 38]); label(t, 'Brown suitcase', (0, -.68, .36), 300, -230, wt('brown', a)-.1, b)
+def a(t, a, b): use('hold'); light(d=(-.3, -.8, .7), e=5.2, amb=.9); shot(t, a, b, [0, 0, .7, -16, 14, 5.2, 38], [0, -.4, .35, -8, 11, 2.0, 38]); label(t, 'Brown suitcase', (0, -.68, .36), 300, -230, wt('brown', a)-.1, b)
 @sh(442.5)
 def a(t, a, b): zoomc(t, sm(t, a, a+1.0)); shot(t, a, b, [0, 0, .1, 18, 40, 1.5, 34], [0, 0, .12, 6, 48, .95, 34]); label(t, 'Radio cassette player', (.1, -.07, .15), 330, 170, wt('radio', a)-.1, b)
 @sh(445.85)
-def a(t, a, b): zoomc(t, 1, 1, .0); xm = M('3a4048', .4, a=.3); G.rad.children[0].material_slots[0].material = xm; G.rad.location.z = .1+.1*sm(t, a, a+1.2); shot(t, a, b, [0, 0, .18, -20, 30, 1.0, 34], [0, 0, .2, -6, 26, .8, 34]); card(t, '1 lb', '(0.5 kg)', 'of plastic explosive', wt('one', a)-.1, b)
+def a(t, a, b): zoomc(t, 1, 1, .0); xm = M('8b9299', .3, a=.32); G.rad.children[0].material_slots[0].material = xm; G.rad.location.z = .1+.1*sm(t, a, a+1.2); shot(t, a, b, [0, 0, .18, -20, 30, 1.0, 34], [0, 0, .2, -6, 26, .8, 34]); card(t, '1 lb', '(0.5 kg)', 'of plastic explosive', wt('one', a)-.1, b)
 @sh(452.75)
 def a(t, a, b): mat(t, 2, 1.); shot(t, a, b, [0, .6, .9, -18, 16, 5.6, 38], [0, .6, .9, -4, 13, 4.6, 38]); label(t, 'No passenger', (0, 0, .78), 300, 200, wt('no', a)-.1, b)
 def mat(t, bad, lines=1.):
-    use('match'); light(e=3.2, amb=.5); G.mb_.roll(0)
+    use('match'); light(e=5.2, amb=.95); G.mb_.roll(0)
     for i in range(5):
         hide(G.mp[i].root, i == bad); hide(G.ml[i], i == bad or lines <= i/5); G.mp[i].pose(look=.2*math.sin(t+i*2)); b = G.mc[i]; b.at((-2.4+i*1.2, 0, .615), math.pi/2)
     hide(G.mq, bad is None); hide(G.mx, bad is None)
 @sh(457.1)
-def a(t, a, b): use('bhs'); bhs(t); light(d=(-.4, -.6, .8), e=1.8, amb=.36, col='ffe0b8'); [hide(c.root, True) for c in G.xs]; hide(G.bs_[4].root, True); oldcase(t, a); shot(t, a, b, [G.oc.location.x+.3, 0, .9, -30, 18, 5.2, 38], [G.oc.location.x+.2, 0, .95, -18, 14, 3.6, 38])
+def a(t, a, b): use('bhs'); bhs(t); light(d=(-.4, -.6, .8), e=4.6, amb=.8, col='ffe0b8'); [hide(c.root, True) for c in G.xs]; hide(G.bs_[4].root, True); oldcase(t, a); shot(t, a, b, [G.oc.location.x+.3, 0, .9, -30, 18, 5.2, 38], [G.oc.location.x+.2, 0, .95, -18, 14, 3.6, 38])
 def oldcase(t, a):
     if not hasattr(G, 'oc'):
         with world('ocw'): G.oc = case((0, 0, 0))
@@ -47,13 +47,13 @@ def a(t, a, b): use('town'); nightl(2.3); hide(G.tj, True); shot(t, a, b, [20, -
 @sh(481.25)
 def a(t, a, b): use('mem'); nightl(1.); flick(t, 270); shot(t, a, b, [0, 2.2, .1, 4, 34, 9.2, 40], [0, 2.2, .1, -4, 26, 10.6, 40]); card(t, '270', 'lives lost', '', wt('270', a)-.1, b)
 @sh(488.05)
-def a(t, a, b): bhs(t); hide(G.xs[0].front, False); light(d=(-.4, -.6, .8), e=3.4, amb=.55); [hide(c.root, False) for c in G.xs]; shot(t, a, b, [-.6, .6, .9, -36, 20, 7.6, 38], [-.4, .6, .9, -26, 18, 6.4, 38]); tag(t, 'NEW RULES', a+.2, b); label(t, 'Every checked bag', (-1.2, 0, 1.0), -140, 300, wt('every', a)-.2, b) if 0 else None
+def a(t, a, b): bhs(t); hide(G.xs[0].front, False); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; shot(t, a, b, [-.6, .6, .9, -36, 20, 7.6, 38], [-.4, .6, .9, -26, 18, 6.4, 38]); tag(t, 'NEW RULES', a+.2, b); label(t, 'Every checked bag', (-1.2, 0, 1.0), -140, 300, wt('every', a)-.2, b) if 0 else None
 @sh(495.7)
 def a(t, a, b): mat(t, None, lin(t, a, a+2)); hide(G.mp[2].root, False); shot(t, a, b, [0, .6, .9, 14, 15, 5.6, 38], [0, .6, .9, 2, 13, 5.0, 38]); tag(t, 'NO BAG WITHOUT ITS PASSENGER', wt('belonged', a)-.4, b)
 @sh(499.6)
 def a(t, a, b): use('law'); nl(); hide(G.ink1, t < a+1.55); hide(G.ink2, t < a+1.55); k = sm(t, a+1.0, a+1.5)*(1-sm(t, a+1.7, a+2.4)); G.st.location.z = lerp(1.05, .765, k); G.st.location.x = lerp(.55, -.09, sm(t, a, a+.9))+.75*sm(t, a+1.9, a+2.7); shot(t, a, b, [-.1, 0, .8, -20, 46, 2.3, 36], [-.15, -.03, .78, -8, 52, 1.8, 36]); tag(t, '1990: NEW SECURITY LAW', a+.2, b)
 @sh(504.1)
-def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=3.4, amb=.55); [hide(c.root, False) for c in G.xs]; [c.cut(True) for c in G.xs]; shot(t, a, b, [0, 0, 1.0, -34, 12, 4.8, 38], [.1, 0, 1.0, -16, 11, 4.0, 38]); tag(t, 'AUTOMATIC EXPLOSIVE DETECTION', a+.2, b)
+def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; [c.cut(True) for c in G.xs]; shot(t, a, b, [0, 0, 1.0, -34, 12, 4.8, 38], [.1, 0, 1.0, -16, 11, 4.0, 38]); tag(t, 'AUTOMATIC EXPLOSIVE DETECTION', a+.2, b)
 @sh(511.4)
 def a(t, a, b): hall(t, -2.3+(t-a)*.3); shot(t, a, b, [.4, .6, 1.2, 40, 12, 5.2, 38], [.4, .7, 1.2, 28, 11, 4.4, 38]); hide(G.gate, True); hide(G.of2.root, True)
 @sh(515.95)
@@ -80,7 +80,7 @@ def a(t, a, b): y73(t); shot(t, a, b, [-.3, 1.6, 1.0, -58, 16, 4.4, 38], [-.2, 1
 @sh(555.2)
 def a(t, a, b): y73(t); shot(t, a, b, [0, 0, 1.2, -58, 10, 6.0, 38], [0, 0, 1.2, -48, 10, 5.4, 38]); label(t, 'Metal detector', (-.1, -.55, 2.0), -200, -100, wt('metal', a)-.2, b)
 @sh(557.75)
-def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=3.4, amb=.55); [hide(c.root, False) for c in G.xs]; [c.cut(False) for c in G.xs]; shot(t, a, b, [0, 1.4, .8, 44, 32, 10.5, 42], [0, 1.4, .8, 30, 26, 9.0, 42]); card(t, 'Millions', 'of bags', 'every day', wt('millions', a)-.1, b)
+def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; [c.cut(False) for c in G.xs]; shot(t, a, b, [0, 1.4, .8, 44, 32, 10.5, 42], [0, 1.4, .8, 30, 26, 9.0, 42]); card(t, 'Millions', 'of bags', 'every day', wt('millions', a)-.1, b)
 @sh(563.55)
 def a(t, a, b): hall(t, -2.3+(t-a)*.27); shot(t, a, b, [-1.7, 0, 1.0, -30, 16, 4.0, 36], [-.9, 0, 1.0, -20, 14, 3.2, 36])
 @sh(567.35)

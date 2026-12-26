@@ -53,9 +53,9 @@ def a(t, a, b):
 @sh(260.65)
 def a(t, a, b): tab(t, ('blk', 'chz', 'pnb', 'cho'), 1); tb0(); shot(t, a, b, [0, 0, .85, -8, 16, 5.0, 36], [0, 0, .85, 8, 20, 4.7, 36]); card(t, 'Same shade', 'of orange', 'similar density, similar atoms', a+.3, b)
 @sh(264.8)
-def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit'); on = t > a+.5 and int(t*4) % 2 == 0 or t > a+2; [hide(o, not on) for o in G.rb]; shot(t, a, b, [-.3, .1, 1.15, -10, 10, 1.0, 40], [-.29, .1, 1.17, -2, 6, .72, 40]); label(t, 'Flagged', (-.191, .098, 1.228), 260, 190, a+.7, b)
+def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit'); on = t > a+.5 and int(t*4) % 2 == 0 or t > a+2; [hide(o, not on) for o in G.rb]; shot(t, a, b, [-.3, .1, 1.15, -10, 10, 1.0, 40], [-.29, .1, 1.17, -2, 6, .72, 40]); label(t, 'Flagged', (-.341, .098, 1.2), -230, 190, a+.7, b)
 @sh(267.55)
-def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit', look=.12*math.sin(t)); [hide(o, False) for o in G.rb]; shot(t, a, b, [.05, -.4, 1.15, 138, 8, 2.1, 38], [0, -.45, 1.15, 128, 8, 1.9, 38])
+def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit', look=.12*math.sin(t)); [hide(o, False) for o in G.rb]; shot(t, a, b, [.1, -.3, 1.17, 114, 9, 2.1, 38], [.1, -.32, 1.17, 104, 9, 1.85, 38])
 def swab(t, close=0):
     use('insp'); [hide(p, True) for p in G.pt]; ph = t*5; G.io.pose('wipe', ph); hide(G.sw, False); G.io.at((-.34, .62, 0)); G.ip.pose(); h = wpos(G.io.el[1], (0, 0, -.3)); G.sw.location = (h.x, h.y, 1.118); G.ib.at((-.3, .0, 1.0))
 @sh(269.6)

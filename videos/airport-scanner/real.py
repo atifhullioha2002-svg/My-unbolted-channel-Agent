@@ -4,7 +4,7 @@ from kit import *
 from sets import *
 from mathutils import noise
 v = sc.eevee; v.use_raytracing = True; v.ray_tracing_method = 'SCREEN'; v.ray_tracing_options.resolution_scale = os.environ.get('RTS', '4'); v.fast_gi_method = 'GLOBAL_ILLUMINATION'
-v.shadow_ray_count = 2; v.shadow_step_count = 6; v.shadow_resolution_scale = 1.; v.taa_render_samples = int(os.environ.get('SPP', 12)); SUN.data.use_shadow_jitter = True
+v.shadow_ray_count = 2; v.shadow_step_count = 6; v.shadow_resolution_scale = 1.; v.taa_render_samples = int(os.environ.get('SPP', 8)); SUN.data.use_shadow_jitter = False
 sc.view_settings.look = 'AgX - High Contrast'
 # ---- light: indoor photo for reflections and fill, the old gradient only where the camera looks straight at the sky
 def _n1(t, k, **kw):
@@ -31,7 +31,17 @@ def _tex(m, kind, rough, bump, scale):
     else:
         mp.inputs['Scale'].default_value = (3, scale, scale) if kind == 'brush' else (scale,)*3; q = _n1(t, 'TexNoise'); q.inputs['Scale'].default_value = 1; q.inputs['Detail'].default_value = 2; L(mp.outputs[0], q.inputs['Vector']); L(q.outputs[0], b.inputs['Height'])
     L(b.outputs[0], p.inputs['Normal']); return n, p, t
+WOODC = {'7a4b2a', '5e3a20', '5a3a22', '6b4327', 'a9764a', 'b98650'}
+def WOOD(c):
+    """varnished wood: long wavy grain, darker streaks, fine pores"""
+    k = ('wood', c)
+    if k in _mats: return _mats[k]
+    m = bpy.data.materials.new(str(k)); m.use_nodes = True; t = m.node_tree; L = t.links.new; p = t.nodes['Principled BSDF']; tc = _n1(t, 'TexCoord'); mp = _n1(t, 'Mapping'); mp.inputs['Scale'].default_value = (.55, 7, 7) if c != 'b98650' else (7, 7, .55); L(tc.outputs['Object'], mp.inputs[0])
+    n = _n1(t, 'TexNoise'); n.inputs['Scale'].default_value = 2.2; n.inputs['Detail'].default_value = 9; n.inputs['Roughness'].default_value = .65; n.inputs['Distortion'].default_value = 1.1; L(mp.outputs[0], n.inputs['Vector']); cr = _n1(t, 'ValToRGB'); e = cr.color_ramp; b = srgb({'b98650': 'a98660', 'a9764a': '8f6b4c', '6b4327': '6b4a33', '7a4b2a': '6f4c34'}.get(c, c)); e.elements[0].position = .32; e.elements[0].color = (*[x*.38 for x in b], 1); e.elements[1].position = .66; e.elements[1].color = (*[min(.5, x*1.15) for x in b], 1); q = e.elements.new(.5); q.color = (*[x*.8 for x in b], 1); L(n.outputs[0], cr.inputs[0]); L(cr.outputs[0], p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = .42; bu = _n1(t, 'Bump'); bu.inputs['Strength'].default_value = .12; bu.inputs['Distance'].default_value = .004; L(n.outputs[0], bu.inputs['Height']); L(bu.outputs[0], p.inputs['Normal']); _mats[k] = m; return m
 def M(c, rough=.5, metal=0., emi=0., a=1., spec=.4):
+    c = {'33486f': '34383e'}.get(c, c)
+    if c in WOODC and not emi and a >= 1 and metal == 0: return WOOD(c)
     k = ('real', c, rough, metal, emi, a, spec)
     if k in _mats: return _mats[k]
     if emi or a < 1: return _M0(c, rough, metal, emi, a, spec)
@@ -235,6 +245,20 @@ def GLASSY(c, a=.35, rough=.05):
     k = ('glassy', c, a)
     if k in _mats: return _mats[k]
     m = bpy.data.materials.new(str(k)); m.use_nodes = True; p = m.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (*srgb(c), 1); p.inputs['Roughness'].default_value = rough; p.inputs['Alpha'].default_value = a; p.inputs['Coat Weight'].default_value = 1; p.inputs['Coat Roughness'].default_value = .03; m.surface_render_method = 'BLENDED'; m.show_transparent_back = False; _mats[k] = m; return m
+def wedge_cheese(parent=None):
+    e = empty((0, 0, 0), parent); cm = M('d8b45a', .42); cm = cm.copy(); q = cm.node_tree.nodes['Principled BSDF']; q.inputs['Subsurface Weight'].default_value = .35; q.inputs['Subsurface Radius'].default_value = (.012, .007, .002); q.inputs['Subsurface Scale'].default_value = 1
+    def wedge(bm):
+        P = [(-.058, -.047), (.068, 0), (-.058, .047)]; lo = [bm.verts.new((*a, -.03)) for a in P]; hi = [bm.verts.new((*a, .03)) for a in P]; bm.faces.new(lo[::-1]); bm.faces.new(hi); [bm.faces.new([lo[i], lo[(i+1) % 3], hi[(i+1) % 3], hi[i]]) for i in range(3)]; bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.0025, segments=3, affect='EDGES', profile=.5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    w = ob(mesh('wedge', wedge), cm, parent=e); hole = bpy.data.collections.new('holes')
+    for i, (x, y, z, rr) in enumerate([(-.034, -.022, .031, .0085), (.008, .003, .033, .0075), (-.036, .024, .032, .0065), (-.012, -.006, .034, .006), (.034, -.002, .031, .005), (.0, -.029, .008, .0095), (-.03, -.040, -.008, .008), (.03, -.016, -.012, .0065), (-.045, -.043, .016, .0055), (.012, -.023, -.018, .005), (.0, .03, .0, .009), (-.03, .04, .012, .007)]):
+        h_ = bpy.data.objects.new('h', mesh(('ball', 20), lambda bm: None)) if ('ball', 20) in kit._me else ball((0, 0, 0), 1, cm); 
+        if h_.name not in hole.objects: hole.objects.link(h_)
+        for c_ in list(h_.users_collection):
+            if c_ != hole: c_.objects.unlink(h_)
+        h_.parent = e; h_.location = (x, y, z); h_.scale = (rr,)*3; h_.hide_render = True
+    b_ = w.modifiers.new('b', 'BOOLEAN'); b_.operand_type = 'COLLECTION'; b_.collection = hole; b_.solver = 'EXACT'; b_.operation = 'DIFFERENCE'; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(w.evaluated_get(bpy.context.evaluated_depsgraph_get())); w.modifiers.clear(); w.data = me; me.materials.clear(); me.materials.append(cm); me.set_sharp_from_angle(angle=math.radians(38)); [bpy.data.objects.remove(h_) for h_ in list(hole.objects)]; w.material_slots[0].link = 'DATA'
+    box((-.0605, 0, 0), (.003, .093, .06), M('a8702c', .5), .001, parent=e)
+    return e
 def items(xr=False, parent=None):
     if xr: return _items0(True, parent)
     D = {}
@@ -247,18 +271,7 @@ def items(xr=False, parent=None):
     e = g('bottle', (-.135, -.112, -.02)); r = (0, math.pi/2, 0); pr = [(0, -.1), (.024, -.1), (.031, -.094), (.033, -.085), (.033, -.06), (.0315, -.055), (.033, -.05), (.033, .02), (.0315, .025), (.033, .03), (.031, .048), (.022, .066), (.0135, .076), (.0125, .09)]
     lathe(pr, GLASSY('cfe6f2', .30), rot=r, parent=e, n=48); lathe([(0, -.097), (.030, -.092), (.0315, -.06), (.0315, .03), (.0295, .046), (.012, .07), (0, .07)], GLASSY('9fc6dc', .35), rot=r, parent=e, n=48); lathe([(.0336, -.045), (.0336, .015)], M('2f6f9f', .45), rot=r, parent=e, n=48); lathe([(.0338, -.02), (.0338, -.006)], M('e9ecee', .45), rot=r, parent=e, n=48)
     cyl((.098, 0, 0), .0155, .018, M('e8eaec', .4), r, e, bev=.002); [box((.098, .0156*math.cos(a), .0156*math.sin(a)), (.015, .0012, .0012), M('d5d8db', .4), 0, parent=e) for a in [i*2*math.pi/28 for i in range(28)]]
-    e = g('cheese', (.135, .115, -.05), -.12); cm = M('d8b45a', .42); cm = cm.copy(); q = cm.node_tree.nodes['Principled BSDF']; q.inputs['Subsurface Weight'].default_value = .35; q.inputs['Subsurface Radius'].default_value = (.012, .007, .002); q.inputs['Subsurface Scale'].default_value = 1
-    def wedge(bm):
-        P = [(-.058, -.047), (.068, 0), (-.058, .047)]; lo = [bm.verts.new((*a, -.03)) for a in P]; hi = [bm.verts.new((*a, .03)) for a in P]; bm.faces.new(lo[::-1]); bm.faces.new(hi); [bm.faces.new([lo[i], lo[(i+1) % 3], hi[(i+1) % 3], hi[i]]) for i in range(3)]; bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.0025, segments=3, affect='EDGES', profile=.5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    w = ob(mesh('wedge', wedge), cm, parent=e); hole = bpy.data.collections.new('holes')
-    for i, (x, y, z, rr) in enumerate([(-.034, -.022, .031, .0085), (.008, .003, .033, .0075), (-.036, .024, .032, .0065), (-.012, -.006, .034, .006), (.034, -.002, .031, .005), (.0, -.029, .008, .0095), (-.03, -.040, -.008, .008), (.03, -.016, -.012, .0065), (-.045, -.043, .016, .0055), (.012, -.023, -.018, .005), (.0, .03, .0, .009), (-.03, .04, .012, .007)]):
-        h_ = bpy.data.objects.new('h', mesh(('ball', 20), lambda bm: None)) if ('ball', 20) in kit._me else ball((0, 0, 0), 1, cm); 
-        if h_.name not in hole.objects: hole.objects.link(h_)
-        for c_ in list(h_.users_collection):
-            if c_ != hole: c_.objects.unlink(h_)
-        h_.parent = e; h_.location = (x, y, z); h_.scale = (rr,)*3; h_.hide_render = True
-    b_ = w.modifiers.new('b', 'BOOLEAN'); b_.operand_type = 'COLLECTION'; b_.collection = hole; b_.solver = 'EXACT'; b_.operation = 'DIFFERENCE'; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(w.evaluated_get(bpy.context.evaluated_depsgraph_get())); w.modifiers.clear(); w.data = me; me.materials.clear(); me.materials.append(cm); me.set_sharp_from_angle(angle=math.radians(38)); [bpy.data.objects.remove(h_) for h_ in list(hole.objects)]; w.material_slots[0].link = 'DATA'
-    box((-.0605, 0, 0), (.003, .093, .06), M('a8702c', .5), .001, parent=e)
+    e = g('cheese', (.135, .115, -.05), -.12); wedge_cheese(e)
     e = g('keys', (.215, .128, .05)); st = M('b9bdc2', .28, .9); br = M('b08d45', .3, .9); tube([(.017*math.cos(a*.4), .017*math.sin(a*.4), 0) for a in range(16)], .0016, st, e, True)
     for i, a in enumerate((.2, 1.0, -.7)):
         k = empty((0, 0, 0), e); k.rotation_euler.z = a; mt = br if i == 1 else st; lathe([(.005, -.0012), (.0125, -.0012), (.0125, .0012), (.005, .0012)], mt, (-.03, 0, 0), parent=k, n=28); box((-.062, 0, 0), (.042, .0075, .0022), mt, .0006, parent=k)

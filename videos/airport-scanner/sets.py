@@ -121,6 +121,7 @@ class Scanner:
     def lit(s, f):
         for i, d in enumerate(s.det): paint(d, M(OR, .4, emi=1.4) if f(i/32) else M('2a8f74', .4))
 # ---------------------------------------------------------------- CT scanner: round gantry
+CTD = lambda *a: None
 class CT:
     def __init__(s, parent=None):
         s.root = empty((0, 0, 0), parent); r = s.root; pw = M('f1f3f5', .3); s.front = empty((0, 0, 0), r); s.back = empty((0, 0, 0), r)
@@ -128,7 +129,7 @@ class CT:
         for q, e in ((-1, s.front), (1, s.back)):
             box((0, q*.655, .98), (2.1, .06, 1.1), pw, .03, parent=e)
         box((0, 0, 1.62), (2.1, 1.37, .2), pw, .08, parent=s.front, seg=4); box((0, -.69, 1.25), (2.1, .01, .1), M('1ea0a8', .4), 0, parent=s.front)
-        s.ends = empty((0, 0, 0), r)
+        CTD(r, s.front); s.ends = empty((0, 0, 0), r)
         for x in (-1.06, 1.06):
             box((x, 0, 1.4), (.05, 1.3, .42), pw, .02, parent=s.ends)
             for q in (-1, 1): box((x, q*.49, .92), (.05, .32, .6), pw, .02, parent=s.ends)
@@ -155,6 +156,7 @@ def _scr(bm, w, h):
     v = [bm.verts.new(p) for p in [(-w/2, 0, -h/2), (w/2, 0, -h/2), (w/2, 0, h/2), (-w/2, 0, h/2)]]; f = bm.faces.new(v); u = bm.loops.layers.uv.new()
     for l, c in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]): l[u].uv = c
 # ---------------------------------------------------------------- airport hall. scanners' belt along x; windows at +y
+GLOSSP = lambda: M('0c1016', .08)
 def plane(p, s=1., parent=None, livery='2c6fb5', body='f4f6f8', nose=True):
     """airliner about 38 m long at s=1, nose to +x"""
     e = empty(p, parent); e.scale = (s, s, s); b = M(body, .3); ax = (0, math.pi/2, 0); lv = M(livery, .35)
@@ -163,7 +165,7 @@ def plane(p, s=1., parent=None, livery='2c6fb5', body='f4f6f8', nose=True):
         o = poly([(4, q*1.6, -.7), (-2.5, q*1.6, -.7), (-6.2, q*17, .7), (-4.3, q*17, .7)], b, e, .28); o = poly([(-14.5, q*.6, .8), (-17.4, q*.6, .8), (-19, q*6.3, 1.2), (-17.6, q*6.3, 1.2)], b, e, .16)
         lathe([(.75, -1.7), (1.0, -1.2), (1.05, 1.2), (.95, 1.6), (.8, 1.5), (.75, -1.7)], lv, (1.6, q*5.6, -1.75), ax, e, 24); cyl((2.6, q*5.6, -1.75), .8, .1, DK, ax, e); box((.6, q*5.6, -.75), (2.2, .2, 1), b, .05, parent=e)
         for i in range(34): box((12.4-i*.68, q*1.93, .5), (.26, .12, .38), '1c2733', .05, parent=e)
-        box((15.9, q*.85, 1.05), (.8, .9, .5), '1c2733', .1, (0, .5, q*.35), e)
+        [box((x_, q*y_, z_), (.62, .05, .46), GLOSSP(), .04, (0, .42, q*a_), e) for x_, y_, z_, a_ in ((16.75, .62, 1.02, -1.05), (16.2, 1.16, .98, -.62), (15.5, 1.5, .98, -.3))]; box((-1.2, q*1.0, -1.25), (9.5, 2.2, 1.2), b, .5, parent=e, seg=4); poly([(-5.8, q*16.9, .72), (-4.6, q*16.9, .72), (-5.7, q*17.6, 2.6), (-6.5, q*17.6, 2.6)], lv, e, .1)
     poly([(-12.8, -.13, 1.6), (-17.6, -.13, 1.2), (-20.2, -.13, 8), (-17.8, -.13, 8)], lv, e, .26); return e
 def hall_shell():
     fl = TILE('c4c8cb', '9ba2a8', 1.2, .28); ob(mesh('flr', lambda bm: bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=30)), fl)

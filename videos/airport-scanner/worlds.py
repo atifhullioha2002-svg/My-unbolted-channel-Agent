@@ -1,6 +1,7 @@
 from sets import *
 from real import *
 from human import *
+from props import *
 class G: pass
 def floor(n, mt, size=30, z=0): return ob(mesh(n+str(size), lambda bm: bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=size)), mt, (0, 0, z))
 HALLF = lambda: TILE('c4c8cb', '9ba2a8', 1.2, .28)
@@ -51,15 +52,12 @@ def b_pic():
     with world('pic'): floor('pf', M('1a2438', .5), 20, -1.15); noshadow(box((0, 3.2, 1), (30, .2, 8), M('1f2c46', .8), 0)); G.pic = screen((0, 0, .08), 3.2, WIPE('x_top_gray.jpg', 'x_top.jpg', 'wipe'))
 BUILD['pic'] = b_pic
 # ---- navy diagram room with floor grid
-def navy(n):
-    floor('nf'+n, TILE('1d2a45', '2c3f63', 1, .6, .02), 30); noshadow(box((0, 11, 5), (60, .2, 16), M('1b2740', .9), 0)); [noshadow(box((q*17, 0, 5), (.2, 40, 16), M('1b2740', .9), 0)) for q in (-1, 1)]; noshadow(box((0, -17, 5), (60, .2, 16), M('1b2740', .9), 0))
-def nl(): light(d=(-.5, -.6, .8), e=3.6, amb=.55)
+navy = studio
+def nl(): light(d=(-.5, -.6, .8), e=5.4, amb=.95)
 def wave(o, x0, x1, y, z, lam, amp, ph, n=160, axis='z'):
     pts = o.data.splines[0].points
     for i, q in enumerate(pts): x = lerp(x0, x1, i/(len(pts)-1)); a = amp*math.sin(2*math.pi*x/lam-ph); q.co = (x, y+(a if axis == 'y' else 0), z+(a if axis == 'z' else 0), 1)
-def mkwave(c, r=.018, n=260): return noshadow(tube([(i*.01, 0, 0) for i in range(n)], r, M(c, .5, emi=2.6)))
-def lamp(p):
-    e = empty(p); cyl((0, 0, .02), .16, .04, '2c6fb5', parent=e); cyl((0, 0, .32), .02, .6, M(ST, .3, .8), parent=e); lathe([(.13, .16), (.24, -.1), (.232, -.1), (.122, .16)], M('f2c14a', .5), (0, 0, .72), parent=e); ball((0, 0, .66), .07, M('fff3c4', .5, emi=6), e); return e
+def mkwave(c, r=.018, n=260): n = 900 if n > 100 else 160; r *= .72; return noshadow(tube([(i*.01, 0, 0) for i in range(n)], r, M(c, .5, emi=2.6)))
 def b_wave():
     with world('wave'):
         navy('w'); G.lamp = lamp((-2.6, 0, .55)); box((-2.6, 0, .275), (.7, .7, .55), '33486f', .03); G.xsrc = box((-2.6, 0, 2.15), (.5, .4, .4), M('58626e', .35, .5), .04); box((-2.6, 0, .98), (.12, .12, 1.95), '33486f', .02).location.y = .3; box((-2.32, 0, 2.15), (.06, .12, .12), M(OR, .4, emi=.8), .01)
@@ -68,9 +66,8 @@ BUILD['wave'] = b_wave
 def b_slab():
     with world('slab'):
         navy('s'); G.sl = {}
-        for n, x, c, w, mt in [('cloth', -.9, '3f7fbf', .07, .95), ('plastic', 0, '66c2a5', .1, .3), ('skin', .9, 'e2ab85', .16, .6), ('wood', -.9, 'b98650', .22, .7), ('steel', .9, 'b9c3cd', .22, .3)]:
-            e = empty((x, 0, 1.2)); box((0, 0, 0), (w, 1.5, 1.5), M(c, mt, .8 if n == 'steel' else 0), .03, parent=e); box((0, 0, -.98), (.08, .3, .44), '33486f', .01, parent=e); box((0, 0, -1.18), (.5, .8, .04), '33486f', .01, parent=e); G.sl[n] = e
-        G.r1 = [noshadow(tube([(-1, 0, 0), (1, 0, 0)], .016, M('ff6a2a', .5, emi=2.6))) for _ in range(18)]; G.r2 = [noshadow(tube([(-1, 0, 0), (1, 0, 0)], .016, M('ffd76a', .5, emi=2.6))) for _ in range(9)]
+        for n in ('cloth', 'plastic', 'skin', 'wood', 'steel'): G.sl[n] = slab(n); G.sl[n].location.x = {'cloth': -.9, 'skin': .9, 'wood': -.9, 'steel': .9}.get(n, 0)
+        G.r1 = [noshadow(tube([(-1, 0, 0), (1, 0, 0)], .008, M('ff6a2a', .5, emi=3))) for _ in range(18)]; G.r2 = [noshadow(tube([(-1, 0, 0), (1, 0, 0)], .008, M('ffd76a', .5, emi=3))) for _ in range(9)]
         G.src = box((-2.9, 0, 1.2), (.5, .9, .9), M('58626e', .35, .5), .04); box((-2.9, 0, .4), (.2, .3, .8), '33486f', .02)
 BUILD['slab'] = b_slab
 def ray(o, a, b): p = o.data.splines[0].points; p[0].co = (*a, 1); p[-1].co = (*b, 1)
@@ -138,7 +135,7 @@ def slices(t, k, spread=0.):
 def b_pair():
     with world('pair'):
         navy('p'); G.pl = empty((-1.05, 0, .9)); G.mt = empty((1.05, 0, .9)); 
-        for i, c in enumerate(['3f7fbf', 'e8e2d4', '4c9a6a', 'e0a63a', 'c85d8a', '5c6b7f', 'f2efe8', '3b9d8f']): box((0, 0, .06+i*.1), (.95-.02*(i % 3), .8, .1), M(c, .9), .045, parent=G.pl, seg=3)
+        folded((0, 0, .42), (.95, .8, .82), ['4f6f8f', 'd9d2c4', '5f7a68', 'a9824a', '8a4a5a', '5c6b7f', 'e6e2d8', '4a7a72'], G.pl, 8, 4)
         box((0, 0, .45), (.95, .8, .05), M('b9c3cd', .25, .8), .01, parent=G.mt)
         for x in (-1.05, 1.05): box((x, 0, .84), (1.3, 1.1, .06), '33486f', .02); box((x, 0, .4), (.16, .16, .82), '33486f', .02)
         G.shd = []
@@ -149,7 +146,7 @@ def b_dual():
     with world('dual'):
         navy('d'); G.db = {}
         for n, c, me in [('light', 'e0893a', 0), ('heavy', 'b9c3cd', .8)]:
-            e = empty((0, 0, 1.3)); box((0, 0, 0), (.42, 1.5, 1.7), M(c, .4 if me else .8, me), .06, parent=e); box((0, 0, -1.05), (.12, .3, .5), '33486f', .01, parent=e); box((0, 0, -1.27), (.6, .9, .05), '33486f', .01, parent=e); G.db[n] = e
+            e = empty((0, 0, 1.3)); box((0, 0, 0), (.42, 1.5, 1.7), M(c if me else 'b98650', .3 if me else .8, .95 if me else 0), .02, parent=e); box((0, 0, -1.05), (.12, .3, .5), '33486f', .01, parent=e); box((0, 0, -1.27), (.6, .9, .05), '33486f', .01, parent=e); G.db[n] = e
         G.hi = [mkwave('ff6a2a', .02, 230) for _ in range(3)]; G.lo = [mkwave('5ad1ff', .02, 230) for _ in range(3)]
         box((-3.0, 0, 1.3), (.6, .9, 1.7), M('58626e', .35, .5), .05); box((-3.0, 0, .3), (.3, .4, .5), '33486f', .02)
 BUILD['dual'] = b_dual
@@ -159,24 +156,18 @@ def dual(t, which, hi_thru, lo_thru, k=1.):
     for i, w in enumerate(G.hi+G.lo):
         h = i < 3; y = -.45+.45*(i % 3); z = 1.82-.2*(i % 3) if h else 1.02-.2*(i % 3); th = hi_thru if h else lo_thru; end = 2.7 if (which is None or (i % 3) < th) else -.2; end = min(end, lerp(-2.6, 2.7, k)); hide(w, end <= -2.58); wave(w, -2.65, end, y, z, .16 if h else .42, .055 if h else .085, t*(9 if h else 6))
 # ---- things on a table that all look orange
-def jar(p, c, lid, par=None): e = empty(p, par); lathe([(0, 0), (.1, 0), (.11, .02), (.11, .2), (.085, .24), (0, .24)], M(c, .25), parent=e); cyl((0, 0, .265), .092, .06, M(lid, .4), parent=e, bev=.008); box((0, -.1, .11), (.13, .03, .1), 'f4f1e8', .012, parent=e); return e
 def b_tab():
     with world('tab'):
         navy('tb'); box((0, 0, .7), (3.4, 1.3, .07), 'd8dde2', .02); [box((q*1.5, r*.5, .34), (.08, .08, .68), M(ST, .35, .6), .01) for q in (-1, 1) for r in (-1, 1)]
         def grp(n, x, mk): e = empty((x, 0, .737)); mk(e); G.tb[n] = e
         G.tb = {}; G.tbo = {}
-        def blk(e): box((0, 0, .09), (.34, .2, .18), M('e9e0c8', .85), .02, parent=e); box((0, 0, .09), (.1, .206, .186), M('8b8f96', .6), .02, parent=e)
-        def chz(e): poly([(-.2, -.15, 0), (.24, 0, 0), (-.2, .15, 0)], M('f3c03d', .5), e, .19); [ball(p, .026, 'd99f22', e, (1, 1, .25)) for p in [(-.1, -.05, .19), (.05, .01, .19), (-.12, .07, .19)]]; [ball(p, .024, 'd99f22', e, (1, .3, 1)) for p in [(-.1, -.112, .1), (.06, -.058, .07)]]
-        def pnb(e): jar((0, 0, 0), 'b9772f', 'c9402f', e)
-        def cho(e):
-            for i in range(5):
-                for j in range(3): box((-.2+i*.1, -.1+j*.1, .055), (.092, .092, .05), M('5a321c', .35), .014, parent=e)
-            box((0, 0, .025), (.5, .3, .04), M('5a321c', .35), .01, parent=e)
+        def chz(e): cheese((0, 0, 0), e, 3.1)
+        def pnb(e): jar((0, 0, 0), '9a6430', 'a8322a', e)
+        blk, cho = block, choc
         for n, x, f in [('blk', -1.2, blk), ('chz', -.4, chz), ('pnb', .4, pnb), ('cho', 1.2, cho)]: grp(n, x, f)
         for n, e in G.tb.items(): G.tbo[n] = [(o, o.material_slots[0].material) for o in e.children_recursive if o.type == 'MESH']
-        G.clo = [box((-.5+.0*i, 0, .765+.05*i), (.5, .4, .05), M(c, .9), .02) for i, c in enumerate(['3f7fbf', 'e8e2d4', '4c9a6a'])]
-        G.can = [cyl((.35+.22*i, 0, .85), .066, .22, M('c3cad1', .25, .8), bev=.008) for i in range(3)]; G.fst = []
-        for i in range(3): e = empty((-.5+i*.5, 0, .85)); cyl((0, 0, 0), .13, .06, M('b9c3cd', .25, .9), parent=e, n=6); cyl((0, 0, .14), .07, .25, M('b9c3cd', .25, .9), parent=e); G.fst.append(e)
+        G.clo = [folded((-.5, 0, .81), (.5, .4, .15), ['4f6f8f', 'd9d2c4', '5f7a68'], None, 3, 2)]
+        G.can = [can((.35+.22*i, 0, .737))[1] for i in range(3)]; G.fst = [bolt((-.5+i*.5, 0, .737)) for i in range(3)]
 BUILD['tab'] = b_tab
 def tab(t, show, orange=0.):
     use('tab'); nl()
