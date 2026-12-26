@@ -26,6 +26,9 @@ TSA (CT scanner numbers, July 2026), FBI (Pan Am Flight 103), US Government Acco
 
 The 3D scenes are simplified to show the idea. Real machines differ by maker and airport. Map pins are illustrative.
 
+CREDITS
+Photo backgrounds, surfaces and props: Poly Haven (CC0). People: Microsoft Rocketbox (MIT License).
+
 #howitworks #airport #3danimation
 
 # Tags
