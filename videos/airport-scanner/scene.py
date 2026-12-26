@@ -34,6 +34,10 @@ if __name__ == '__main__':
     elif A[0] == 'meta':          # labels only, frames already rendered
         for f in range(int(A[2]), int(A[3])):
             t = f/FPS; i = max(k for k, s in enumerate(SHOTS) if s[0] <= t+1e-6); SUNRESET(); SHOTS[i][1](t, SHOTS[i][0], SHOTS[i+1][0]); json.dump(finish_overlays(), open(f'{A[1]}/f{f:05d}.json', 'w'))
+    elif A[0] == 'odd':           # chosen in-between frames, rendered for real over the made ones
+        for f in map(int, A[2:]):
+            p = f'{A[1]}/f{f:05d}'
+            if not os.path.exists(p+'.real'): draw(f/FPS, p+'.tmp.jpg'); os.rename(p+'.tmp.json', p+'.json'); os.rename(p+'.tmp.jpg', p+'.jpg'); open(p+'.real', 'w').close()
     else:                         # every second frame is rendered, the one between is made by fill.py; both sides of a cut and the ends of a part are always rendered
         sh = lambda f: max(k for k, s in enumerate(SHOTS) if s[0] <= f/FPS+1e-6)
         a, b = int(A[2]), int(A[3])
