@@ -139,6 +139,21 @@ class Belt(_Belt0):
 sets.Belt = Belt
 # ---- scanner: same machine, plus panel joints, screws, vents, stainless trim, control panel, warning plate
 _Sc0 = sets.Scanner
+def decal(f, emi=0.):
+    k = ('decal', f, emi)
+    if k in _mats: return _mats[k]
+    m = bpy.data.materials.new(f); m.use_nodes = True; t = m.node_tree; p = t.nodes['Principled BSDF']; i = _n1(t, 'TexImage'); i.image = bpy.data.images.load(HERE+'/'+f, check_existing=True); i.extension = 'CLIP'; t.links.new(i.outputs[0], p.inputs['Base Color']); t.links.new(i.outputs[1], p.inputs['Alpha']); p.inputs['Roughness'].default_value = .35; m.surface_render_method = 'BLENDED'
+    if emi: t.links.new(i.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = emi
+    _mats[k] = m; return m
+def quad(pts, mt, parent=None):
+    """picture on a patch of points (rows from the bottom up, left to right)"""
+    ny, nx = len(pts), len(pts[0]); me = bpy.data.meshes.new('q'); me.from_pydata([p for r_ in pts for p in r_], [], [(j*nx+i, j*nx+i+1, (j+1)*nx+i+1, (j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]); u = me.uv_layers.new(name='uv')
+    for l in me.loops: v_ = l.vertex_index; u.data[l.index].uv = (v_ % nx/(nx-1), v_//nx/(ny-1))
+    me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); me.materials.append(mt); return noshadow(link(bpy.data.objects.new('q', me), parent))
+def badge(p, w, y, parent, col='f2f5f8'):
+    """channel mark on a machine: dark plate with the three nuts, name beside it. p = left edge, middle height; faces -y"""
+    x, z = p; box((x+w/2, y, z), (w, .004, w), M('0d1422', .3), .0015, parent=parent); quad([[(x+w*(.04+.92*i), y-.0032, z-w*.46+w*.92*k_) for i in (0, 1)] for k_ in (0, 1)], decal('logo.png', .25), parent)
+    noshadow(text('UNBOLTED', (x+w*1.28, y, z), w*.62, M(col, .4), parent=parent, align='LEFT', ext=.0008))
 class Scanner(_Sc0):
     def __init__(s, parent=None, accent='2c6fb5'):
         _Sc0.__init__(s, parent, accent); r = s.root; gap = M('14161a', .7); al = M('b0b4b9', .3, .9); f = s.front; y = -.5025
@@ -151,7 +166,7 @@ class Scanner(_Sc0):
         box((0.0, y-.0015, .93), (.13, .003, .11), M('d9b51f', .45), .001, parent=f); lathe([(0, 0), (.006, 0)], gap, (0, y-.0035, .94), (math.pi/2, 0, 0), f)
         for i in range(3): lathe([(.0095, 0), (.03, 0)], gap, (0, y-.0035, .94), (math.pi/2, 0, 0), f, a0=math.radians(60+i*120), a1=math.radians(120+i*120), n=8)
         box((0, y-.0035, .892), (.1, .0006, .012), gap, 0, parent=f)
-        box((0, -.503, .075), (1.2, .004, .09), al, .001, parent=r)
+        box((0, -.503, .075), (1.2, .004, .09), al, .001, parent=r); badge((-.6, 1.2), .118, -.5085, f)
         for q in (-1, 1):
             for yy in (-.392, .392): box((q*1.152, yy*1.0, .95), (.008, .044, .5), al, .002, parent=s.hf if yy < 0 else s.hoods)
             box((q*1.152, 0, 1.2), (.008, .8, .044), al, .002, parent=s.ht)
@@ -180,6 +195,9 @@ def hall_shell():
 sets.hall_shell = hall_shell
 # ---------------------------------------------------------------- what is in the bag, modelled properly
 _items0 = sets.items
+def cloth(c, i):
+    from stage import pbr
+    return pbr(('cotton_jersey', 'waffle_pique_cotton', 'knitted_fleece', 'rough_linen')[i % 4], .22, c, obj=True, bump=1.3)
 def folded(p, s, c, parent, n=3, seed=0, rz=0):
     """a pile of folded garments: every layer sags, bulges at the fold and shows its stacked edges"""
     e = empty(p, parent); e.rotation_euler.z = rz; h = s[2]/n
@@ -196,7 +214,7 @@ def folded(p, s, c, parent, n=3, seed=0, rz=0):
                 if edge < r*.9 and x < .99: P.z += .0012*math.sin(z*7)
                 v_.co = P
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        ob(mesh(('fold', s, i, seed, n), f), M(cc, .9), (0, 0, -s[2]/2+h*(i+.5)), (0, 0, .03*((i*3+seed) % 3-1)), e)
+        ob(mesh(('fold', s, i, seed, n), f), cloth(cc, i+seed), (0, 0, -s[2]/2+h*(i+.5)), (0, 0, .03*((i*3+seed) % 3-1)), e)
     return e
 def sneaker(p, parent, c='d9d6cf', c2='2f4a63', rz=0, side=1):
     """trainer: lofted upper with toe cap, padded collar, laces, foam midsole and dark outsole. 27 cm, toe towards +x"""

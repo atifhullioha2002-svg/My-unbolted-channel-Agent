@@ -1,11 +1,12 @@
 from shots4 import *
 from worlds3 import *
+from night import *
 def zoomc(t, op, glow=0, lift=0):
     use('case'); light(d=(-.4, -.6, .8), e=5.0, amb=.95); G.clid.rotation_euler.x = -1.9*op; G.rad.location.z = .1+lift; hide(G.glow, not glow)
 @sh(41.95)
 def a(t, a, b): zoomc(t, sm(t, a+.4, a+2.4)); shot(t, a, b, [0, .05, .08, -28, 26, 2.0, 34], [0, 0, .1, -16, 36, 1.3, 34])
 @sh(46.0)
-def a(t, a, b): use('town'); nightl(); G.tj.location = (-110+(t-a)*30, 0, 1500); hide(G.tj, False); shot(t, a, b, [G.tj.location.x, 0, 1500, -48, 20, 92, 40], [G.tj.location.x, 0, 1500, -38, 15, 80, 40])
+def a(t, a, b): use('town'); use('air'); nightl(); G.tj.location = (-110+(t-a)*30, 0, 1500); hide(G.tj, False); shot(t, a, b, [G.tj.location.x, 0, 1500, -48, 20, 92, 40], [G.tj.location.x, 0, 1500, -38, 15, 80, 40])
 @sh(48.0)
 def a(t, a, b): use('mem'); nightl(1.); flick(t, 270); shot(t, a, b, [0, 1.6, .1, -14, 24, 9.4, 40], [0, 1.8, .1, -6, 20, 8.2, 40]); card(t, '270', 'people killed', '21 December 1988', wt('270', a)-.2, wt('changed', a)-.1)
 def flick(t, n):
@@ -37,13 +38,13 @@ def oldcase(t, a):
     COL['ocw'].hide_render = False; G.oc.rotation_euler = (math.pi/2, 0, 0); x = -2.0+(t-a)*.7; G.oc.location = (x, 0, .835)
     for i, b in enumerate(G.bs_[:11]): hide(b.root, i > 4); b.at((x+[-2.1, -1.0, 1.05, 2.0, 3.1][i % 5], 0, .86))
 @sh(462.75)
-def a(t, a, b): use('town'); nightl(); hide(G.tj, False); G.tj.location = (-150+(t-a)*32, 0, 1500); G.tj.rotation_euler.z = 0; x = G.tj.location.x; shot(t, a, b, [x+4, 0, 1497, 24, 14, 110, 40], [x+8, 0, 1495, 34, 20, 120, 40]); card(t, '31,000 ft', '(9,500 m)', 'above Lockerbie, Scotland', wt('thousand', a)-.3, b)
+def a(t, a, b): use('town'); use('air'); nightl(); hide(G.tj, False); G.tj.location = (-150+(t-a)*32, 0, 1500); G.tj.rotation_euler.z = 0; x = G.tj.location.x; shot(t, a, b, [x+4, 0, 1497, 24, 14, 110, 40], [x+8, 0, 1495, 34, 20, 120, 40]); card(t, '31,000 ft', '(9,500 m)', 'above Lockerbie, Scotland', wt('thousand', a)-.3, b)
 @sh(469.6)
-def a(t, a, b): use('town'); nightl(2.3); hide(G.tj, True); shot(t, a, b, [0, 0, 10, -20, 22, 330, 40], [0, 0, 14, -10, 14, 270, 40]); tag(t, 'LOCKERBIE, SCOTLAND', a+.1, b)
+def a(t, a, b): use('town'); nightl(1.7); shot(t, a, b, [0, 0, 8, -20, 18, 220, 40], [0, 0, 10, -10, 12, 175, 40]); tag(t, 'LOCKERBIE, SCOTLAND', a+.1, b)
 @sh(473.0)
 def a(t, a, b): use('mem'); nightl(1.); flick(t, 259); shot(t, a, b, [-2.2, .4, .2, -30, 10, 3.2, 40], [1.0, .8, .2, -22, 12, 4.0, 40]); card(t, '259', 'people on board', '', wt('all', a)+.4, b)
 @sh(477.35)
-def a(t, a, b): use('town'); nightl(2.3); hide(G.tj, True); shot(t, a, b, [20, -20, 6, 26, 9, 120, 40], [30, -10, 6, 18, 8, 100, 40]); card(t, '11', 'people on the ground', '', wt('eleven', a)-.2, b)
+def a(t, a, b): use('town'); nightl(1.7); shot(t, a, b, [20, -20, 6, 26, 9, 120, 40], [30, -10, 6, 18, 8, 100, 40]); card(t, '11', 'people on the ground', '', wt('eleven', a)-.2, b)
 @sh(481.25)
 def a(t, a, b): use('mem'); nightl(1.); flick(t, 270); shot(t, a, b, [0, 2.2, .1, 4, 34, 9.2, 40], [0, 2.2, .1, -4, 26, 10.6, 40]); card(t, '270', 'lives lost', '', wt('270', a)-.1, b)
 @sh(488.05)
@@ -80,7 +81,9 @@ def a(t, a, b): y73(t); shot(t, a, b, [-.3, 1.6, 1.0, -58, 16, 4.4, 38], [-.2, 1
 @sh(555.2)
 def a(t, a, b): y73(t); shot(t, a, b, [0, 0, 1.2, -58, 10, 6.0, 38], [0, 0, 1.2, -48, 10, 5.4, 38]); label(t, 'Metal detector', (-.1, -.55, 2.0), -200, -100, wt('metal', a)-.2, b)
 @sh(557.75)
-def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; [c.cut(False) for c in G.xs]; shot(t, a, b, [0, 1.4, .8, 44, 32, 10.5, 42], [0, 1.4, .8, 30, 26, 9.0, 42]); card(t, 'Millions', 'of bags', 'every day', wt('millions', a)-.1, b)
+def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; [c.cut(False) for c in G.xs]; shot(t, a, b, [0, 1.4, .8, 44, 32, 10.5, 42], [0, 1.4, .8, 30, 26, 9.0, 42]); card(t, 'Millions', 'of bags', 'every day', wt('millions', a)-.1, b+.4)
+@sh(560.9)
+def a(t, a, b): use('day'); dayl(); x = -40+(t-a)*26; G.uj.location = (x, 0, 900); G.uj.rotation_euler = (math.radians(-5+3*lin(t, a, b)), -.05, 0); shot(t, a, b, [x-1, 0, 901, -13, 6, 56, 40], [x-1.5, 0, 901.5, 2, 4, 51, 40]); card(t, 'Millions', 'of bags', 'every day', wt('millions', 557.75)-.1, b)
 @sh(563.55)
 def a(t, a, b): hall(t, -2.3+(t-a)*.27); shot(t, a, b, [-1.7, 0, 1.0, -30, 16, 4.0, 36], [-.9, 0, 1.0, -20, 14, 3.2, 36])
 @sh(567.35)

@@ -78,7 +78,7 @@ def phone(p, w, h, parent=None):
     for i in range(16): noshadow(box(((i % 4-1.5)*w*.215, -d*.57, h*(.16-.13*(i//4))), (w*.145, d*.02, w*.145), M(C[(i*5+i//4) % 8], .4, emi=.6), w*.004, parent=e))
     noshadow(box((0, -d*.57, h*.32), (w*.5, d*.02, h*.05), M('ffffff', .4, emi=.8), 0, parent=e)); return e
 def leather(c):
-    m = M(c, .52); k = ('leather', c)
+    r_ = [int(c[i:i+2], 16) for i in (0, 2, 4)]; g_ = sum(r_)/3; c = ''.join('%02x' % int((g_+(x-g_)*.62)*.8) for x in r_); m = M(c, .52); k = ('leather', c)
     if k in _mats: return _mats[k]
     m = m.copy(); t = m.node_tree; p = t.nodes['Principled BSDF']; L = t.links.new; tc = _n1(t, 'TexCoord'); v = _n1(t, 'TexVoronoi'); v.inputs['Scale'].default_value = 170; L(tc.outputs['Object'], v.inputs['Vector']); b = _n1(t, 'Bump'); b.inputs['Strength'].default_value = .3; b.inputs['Distance'].default_value = .002; L(v.outputs['Distance'], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal']); _mats[k] = m; return m
 def case(p, par=None, col='6b4427', s=1.):
@@ -143,6 +143,6 @@ def ctdetail(r, front):
     box((0, -.688, .88), (.16, .005, .16), M('d9a93a', .5), .004, parent=front); poly([(-.045, -.6915, .845), (.045, -.6915, .845), (0, -.6915, .925)], dk, front)
     for x in (-1.0, -.39, -.31, .31, .39, 1.0):
         for z in (.48, 1.12): cyl((x, -.687, z), .009, .006, M('7d838a', .3, .9), (math.pi/2, 0, 0), front, n=16)
-    box((0, -.652, .06), (2.02, .01, .1), dk, .003, parent=r)
+    box((0, -.652, .06), (2.02, .01, .1), dk, .003, parent=r); badge((-.93, 1.25), .09, -.698, front)
 import sets
 sets.CTD = ctdetail

@@ -27,13 +27,31 @@ def body(n):
         z = np.load(PP+n+'.npz'); I = _json.loads(str(z['info'])); mt = [_pm(n, i, x, I['tex']) for i, x in enumerate(I['mats'])]; keep = ~np.isin(z['M'], [i for i, x in enumerate(I['mats']) if 'pistol' in x]); _bodies[n] = (z['V'], z['W'], z['F'][keep], z['U'][keep], z['M'][keep], {k[2:]: z[k] for k in z.files if k[:2] == 'J_'}, mt)
     return _bodies[n]
 class _P: pass
-class Person(human.Person):
+_HP = human.Person
+class Person(_HP):
     def __init__(s, k=0, p=(0, 0, 0), yaw=0, officer=False, parent=None, dress=None, hat=False, beard=False, h=1., who=None):
         s.who = who or (GUARD[k % 2] if officer else CAST[k % len(CAST)]); V, W_, F, U, Mi, J, mt = body(s.who); s.root = empty(p, parent); s.root.rotation_euler.z = yaw; s.h = h; s.root.scale = (h,)*3; r = s.root
         s.hip = empty((0, 0, .92), r); s.sp = empty((0, 0, 0), s.hip); s.neck = empty((0, 0, .57), s.sp); s.head = empty((0, 0, .1), s.neck); s.sh = []; s.el = []; s.th = []; s.kn = []
         for q in (-1, 1): a = empty((0, q*.195, .49), s.sp); s.sh.append(a); s.el.append(empty((0, 0, -.27), a)); t = empty((0, q*.088, -.04), s.hip); s.th.append(t); s.kn.append(empty((0, 0, -.42), t))
         s.J = J; me = bpy.data.meshes.new('folk'); me.from_pydata(V.tolist(), [], F.tolist()); [me.materials.append(m) for m in mt]; me.polygons.foreach_set('use_smooth', [True]*len(F)); me.polygons.foreach_set('material_index', Mi); me.uv_layers.new(name='uv').data.foreach_set('uv', U.ravel()); me.update()
         q = _P(); q.v, q.w, q.me = V, W_, me; q.o = link(bpy.data.objects.new('folk', me), r); s.parts = [q]; s._k = None; s.pose()
+    def grab(s, R=None, L=None, k=1., look=None):
+        """put the palms on world points (right, left); k = how far along the reach. Elbows bend down and out"""
+        bpy.context.view_layer.update(); I = s.root.matrix_world.inverted(); Rs = s.sp.rotation_euler.to_matrix(); H = s.J['hip']+np.array([0, 0, s.hip.location.z-.92])
+        for i, (q, T) in enumerate((('r', R), ('l', L))):
+            if T is None: continue
+            P = Vector((H+np.array(Rs)@(s.J['sh_'+q]-s.J['hip'])).tolist()); a = float(np.linalg.norm(s.J['el_'+q]-s.J['sh_'+q])); b = float(np.linalg.norm(s.J['wr_'+q]-s.J['el_'+q])); T = I@Vector(T); d0 = (T-P).normalized(); T = T-d0*.085; d = T-P; D = min(d.length, (a+b)*.995); d = d.normalized()
+            down = Vector((-.15, -.45 if q == 'r' else .45, -1)); n = down-d*down.dot(d); n.normalize(); c = (a*a+D*D-b*b)/(2*a*D); h_ = math.sqrt(max(0, 1-c*c)); u = d*c+n*h_; E_ = P+u*a; w = (P+d*D-E_).normalized()
+            md = n.cross(d)*(1 if q == 'l' else -1)                  # thumb: up at the shoulder, turned in at the hand, so the palm lies down
+            def fr(z_, g): x = -n*math.cos(g)+md*math.sin(g); x = (x-z_*x.dot(z_)).normalized(); y_ = (-z_).cross(x).normalized(); return Matrix((x, y_, -z_)).transposed()      # arm points along -z
+            Ru, Rl = fr(u, .25), fr(w, 1.3); A = Rs.inverted()@Ru; B = Ru.inverted()@Rl; e0, e1 = s.sh[i].rotation_euler.to_quaternion(), s.el[i].rotation_euler.to_quaternion(); s.sh[i].rotation_euler = e0.slerp(A.to_quaternion(), k).to_euler(); s.el[i].rotation_euler = e1.slerp(B.to_quaternion(), k).to_euler()
+        s._k = None; s.skin(); return s
+    def pose(s, kind='stand', ph=0., look=0., k=1.):
+        _HP.pose(s, kind, ph, look, k)
+        if kind == 'up' and hasattr(s, 'parts'):
+            for i, q in ((0, -1), (1, 1)): s.sh[i].rotation_euler = (q*2.62, .1, 0); s.el[i].rotation_euler = (q*.42, 0, 0)
+            s.skin()
+        return s
     def hand(s, i):
         """where the palm is now, in the scene (0 right, 1 left)"""
         q = 'rl'[i]; f = JI['hand_'+q]; w = s.parts[0].w[:, f] > .9; v = np.empty(len(w)*3, 'f4'); s.parts[0].me.vertices.foreach_get('co', v); bpy.context.view_layer.update(); return s.root.matrix_world@Vector(v.reshape(-1, 3)[w].mean(0).tolist())

@@ -9,7 +9,7 @@ def a(t, a, b): ct(t, -2.4+(t-a)*.35, cut=False); G.ct.spin(0); shot(t, a, b, [-
 def b_hosp():
     with world('hosp'):
         stage('hosp', 'ward', h=2.6, rot=-45, at=(0, -1.8)); g = empty((0, .6, 1.15)); lathe([(.42, -.32), (1.0, -.38), (1.1, -.28), (1.1, .28), (1.0, .38), (.42, .32), (.42, -.32)], M('f3f6f8', .3), rot=(math.pi/2, 0, 0), parent=g, n=56); G.hr = empty((0, 0, 0), g); lathe([(.4, -.05), (.42, -.05), (.42, .05), (.4, .05), (.4, -.05)], M('4a5a6c', .4), rot=(math.pi/2, 0, 0), parent=G.hr, n=48)
-        box((0, .6, .12), (1.7, .7, .24), 'dfe6ea', .04); G.hb = empty((0, 0, 0)); box((0, -.6, .86), (.46, 2.2, .07), 'eef2f5', .03, parent=G.hb); box((0, -1.1, .42), (.4, .9, .8), 'c9d3da', .05); p = Person(3, (0, 0, 0), 0, parent=G.hb); p.root.rotation_euler = (0, -math.pi/2, -math.pi/2); p.root.location = (0, -1.5, 1.02); p.pose()
+        box((0, .6, .12), (1.7, .7, .24), 'dfe6ea', .04); G.hb = empty((0, 0, 0)); box((0, -.6, .86), (.46, 2.2, .07), 'eef2f5', .03, parent=G.hb); box((0, -1.1, .42), (.4, .9, .8), 'c9d3da', .05); p = Person(3, (0, 0, 0), 0, parent=G.hb, who='Male_Adult_12'); p.root.rotation_euler = (0, -math.pi/2, -math.pi/2); p.root.location = (0, -1.5, 1.02); p.pose()
 BUILD['hosp'] = b_hosp
 @sh(291.4)
 def a(t, a, b): use('hosp'); G.hb.location.y = lerp(-.35, .35, lin(t, a, b)); G.hr.rotation_euler.y = t*3; shot(t, a, b, [0, 0, 1.05, -42, 14, 5.4, 36], [0, .1, 1.05, -30, 13, 4.8, 36]); tag(t, 'HOSPITAL CT', a+.2, b)
@@ -52,7 +52,7 @@ def row(t, n):
 def a(t, a, b):
     n = 1+(t > a+1.4)+(t > a+2.9) if t > a+.3 else 0; n = min(n, 2); row(t, n); shot(t, a, b, [0, 1.7, .9, -38, 24, 9.6, 38], [0, 1.7, .9, -28, 22, 8.8, 38]); label(t, 'New', (0, -1.6, 1.75), -260, -90, a+.7, b)
 @sh(361.45)
-def a(t, a, b): use('lane'); G.p1.pose('reach', k=.9); G.p1.at((-2.6, -.8, 0)); G.p2.pose('stand'); shot(t, a, b, [-1.6, 0, .95, 14, 22, 3.9, 36], [-1.65, 0, .95, 24, 22, 3.4, 36]); label(t, 'Laptop out', (-1.75, 0, .78), 330, 160, wt('laptop', a)-.2, b)
+def a(t, a, b): use('lane'); G.p1.at((-2.08, -.6, 0), math.pi/2-.25).pose('reach', k=1.2); G.p1.grab((-1.9, -.2, .81), (-2.03, -.05, .82)); G.p2.pose('stand'); shot(t, a, b, [-1.6, 0, .95, 14, 22, 3.9, 36], [-1.65, 0, .95, 24, 22, 3.4, 36]); label(t, 'Laptop out', (-1.75, 0, .78), 330, 160, wt('laptop', a)-.2, b)
 @sh(366.3)
 def a(t, a, b): use('lane'); x = lerp(-2.0, -1.2, lin(t, a, b)); G.nb.at((x, 3.9, .835)); G.l2.bagx(x); G.p2.at((-3.1, 3.1, 0)); G.p2.pose('stand', look=-.5); shot(t, a, b, [-1.2, 3.9, 1.0, -30, 15, 4.0, 36], [-1.1, 3.9, 1.0, -22, 14, 3.5, 36]); label(t, 'Laptop in', (x, 3.8, .95), -180, -230, a+.3, b)
 def bod(t, turn=True, scr=True):

@@ -87,7 +87,7 @@ class Scanner:
             for q in (-1, 1): cyl((x, q*.4, .025), .04, .06, DK, parent=r)
         box((0, .475, .98), (1.24, .05, .92), pw, .02, parent=s.back)
         box((0, -.475, .98), (1.24, .05, .92), pw, .02, parent=s.front); box((0, -.503, 1.2), (1.24, .008, .13), M(accent, .4), 0, parent=s.front); box((0, -.503, .4), (1.24, .008, .03), M(accent, .4), 0, parent=r)
-        box((0, 0, 1.45), (1.24, 1.0, .05), pw, .02, parent=s.top); cyl((.45, -.3, 1.53), .045, .13, M('ffb12e', .3, emi=.6), parent=s.top)
+        box((0, 0, 1.45), (1.24, 1.0, .05), pw, .02, parent=s.top); cyl((.45, -.3, 1.482), .05, .02, DK, parent=s.top, bev=.004); lathe([(.038, 0), (.038, .045), (.034, .062), (.02, .074), (0, .077)], M('e8830c', .12, spec=.8), (.45, -.3, 1.492), parent=s.top, n=32); [lathe([(.0386, z_), (.0398, z_+.002), (.0386, z_+.004)], M('b9620a', .2), (.45, -.3, 1.492), parent=s.top, n=32) for z_ in (.01, .022, .034)]
         for x in (-.6, .6):                                                                   # end frames with the tunnel mouth
             box((x, 0, 1.31), (.04, .95, .26), pw, .01, parent=r)
             for q in (-1, 1): box((x, q*.405, .95), (.04, .14, .48), pw, .01, parent=r)
