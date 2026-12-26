@@ -1,7 +1,7 @@
 from shots1 import *
 def wv(t, vis=1, xr=1, k1=1., k2=1.):
     if 'wave' in COL: paint(G.w1, M('ffd76a', .5, emi=2.6)); hide(G.lamp, False)
-    use('wave'); nl(); hide(G.w1, not vis); hide(G.w2, not xr); wave(G.w1, -2.4, lerp(-2.35, 2.3, k1), 0, 1.2, 1.15, .24, t*5); wave(G.w2, -2.28, lerp(-2.25, 2.3, k2), 0, 2.15, .2, .13, t*9)
+    use('wave'); nl(); hide(G.lamp, not vis); hide(G.w1, not vis); hide(G.w2, not xr); wave(G.w1, -2.4, lerp(-2.35, 2.3, k1), 0, 1.2, 1.15, .24, t*5); wave(G.w2, -2.28, lerp(-2.25, 2.3, k2), 0, 2.15, .2, .13, t*9)
 def pp(on): hide(G.pp.root, not on)
 @sh(53.0)
 def a(t, a, b): wv(t, 0, 1, 1, sm(t, a, a+1.5)); pp(0); shot(t, a, b, [-.6, 0, 1.9, -22, 6, 5.6, 40], [-.3, 0, 1.9, -12, 5, 5.0, 40]); tag(t, 'WHAT IS AN X-RAY?', a+.2, b)
@@ -44,7 +44,7 @@ def a(t, a, b): use('hand'); nl(); shot(t, a, b, [0, 0, 1.75, -16, 3, 7.0, 34], 
 @sh(84.45)
 def a(t, a, b): use('hand'); nl(); shot(t, a, b, [-.1, 0, 2.0, 20, 4, 3.4, 34], [.05, 0, 2.2, 8, 4, 3.0, 34]); label(t, 'Bone', (-.125, 0, 2.0), -330, -150, a+.1, b); label(t, 'Skin and muscle', (.42, -.05, 1.75), 300, 170, wt('skin', a), b)
 def wl(t, sheet, book):
-    use('wall'); light(d=(-.5, -.75, .9), e=2.6, amb=.6, col='ffe2b8'); hide(G.sheet, not sheet); hide(G.bk, not book)
+    use('wall'); light(d=(-.5, -.75, .9), e=4.6, amb=1.05, col='ffe2b8'); hide(G.sheet, not sheet); hide(G.bk, not book)
     for i in range(3): hide(G.__dict__[f'sa{i}'], i > 0 or not sheet)
     hide(G.sb, not book)
 @sh(87.45)

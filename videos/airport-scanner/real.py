@@ -266,7 +266,7 @@ def items(xr=False, parent=None):
     al = M('9b9fa4', .42, .5); bk = M('1a1b1e', .4); lp = M('74787d', .36)
     e = g('laptop', (-.03, .035, .064)); box((0, 0, .0045), (.325, .225, .008), lp, .0038, parent=e, seg=4); box((0, 0, -.004), (.325, .225, .0075), lp, .0036, parent=e, seg=4); box((0, 0, .0002), (.321, .221, .002), bk, 0, parent=e); lathe([(0, 0), (.016, 0)], M('a9adb2', .15), (0, 0, .0087), parent=e, n=40)
     for x in (-.1, .1): cyl((x, .111, 0), .004, .05, bk, (0, math.pi/2, 0), e)
-    e = g('shoes', (.17, -.07, -.098), .1); sneaker((0, -.048, 0), e, side=1); sneaker((0, .05, 0), e, side=-1)
+    e = g('shoes', (.112, -.07, -.09), .05); sneaker((0, -.048, 0), e, side=1); sneaker((0, .05, 0), e, side=-1)
     e = g('clothes', (-.14, .075, -.045)); folded((0, 0, 0), (.205, .155, .118), ['31506e', 'c9c2b4', '55655a', '8d9aa6'], e, 5, 1)
     e = g('bottle', (-.135, -.112, -.02)); r = (0, math.pi/2, 0); pr = [(0, -.1), (.024, -.1), (.031, -.094), (.033, -.085), (.033, -.06), (.0315, -.055), (.033, -.05), (.033, .02), (.0315, .025), (.033, .03), (.031, .048), (.022, .066), (.0135, .076), (.0125, .09)]
     lathe(pr, GLASSY('cfe6f2', .30), rot=r, parent=e, n=48); lathe([(0, -.097), (.030, -.092), (.0315, -.06), (.0315, .03), (.0295, .046), (.012, .07), (0, .07)], GLASSY('9fc6dc', .35), rot=r, parent=e, n=48); lathe([(.0336, -.045), (.0336, .015)], M('2f6f9f', .45), rot=r, parent=e, n=48); lathe([(.0338, -.02), (.0338, -.006)], M('e9ecee', .45), rot=r, parent=e, n=48)
@@ -295,14 +295,20 @@ class Bag(_BagR):
         s.root = empty((0, 0, 0), parent); s.c = col; s.rb = []; s.base = b = empty((0, 0, 0), s.root); s.lid = l = empty((0, .185, 0), s.root); mt = SHELL({'c9402f': '7d1512'}.get(col, col)); ln = M('2b2d32', .92); zp = M('121315', .8); bl = M('17181b', .45); al = M('b4b8bd', .28, .9)
         s.sh = [ob(shellmesh(.55, .37, .103, -1), mt, (0, 0, -.004), parent=b), ob(shellmesh(.55, .37, .103, 1), mt, (0, -.185, .004), parent=l)]
         for par, oy, q in ((b, 0, -1), (l, -.185, 1)):
-            box((0, oy, q*.1), (.53, .35, .004), ln, .001, parent=par)
-            for k in (-1, 1): box((k*.264, oy, q*.052), (.006, .35, .1), ln, .002, parent=par); box((0, oy+k*.174, q*.052), (.53, .006, .1), ln, .002, parent=par)
+            ob(shellmesh(.55, .37, .103, int(q)), ln, (0, oy, q*.003), parent=par, s=(.972, .96, .95))
             tube([(sx*(.224)+.047*math.cos(a), oy+sy*(.134)+.047*math.sin(a), q*.003) for sx, sy, a0_ in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in [math.radians(a0_+15*i) for i in range(7)]], .0058, zp, par, True)
-        for x in (-.12, .12): box((x, -.185, .0955), (.03, .34, .002), M('1c1d20', .85), 0, parent=l)
+        for x in (-.12, .12): box((x, -.185, .0955), (.03, .28, .002), M('1c1d20', .85), 0, parent=l)
         box((0, -.185, .0955), (.27, .026, .003), M('1c1d20', .85), 0, parent=l); box((0, -.185, .094), (.045, .034, .008), bl, .003, parent=l)
         tube([(.27, -.07, -.03), (.302, -.07, -.03), (.31, -.055, -.03), (.31, .055, -.03), (.302, .07, -.03), (.27, .07, -.03)], .0085, bl, b)
         for q in (-1, 1):
             box((-.277, q*.135, -.062), (.02, .05, .046), bl, .008, parent=b, seg=3); box((-.277, -.185+q*.135, .062), (.02, .05, .046), bl, .008, parent=l, seg=3)
             for d in (-.011, .011): cyl((-.302, q*.135+d, -.062), .022, .012, M('24262a', .55), (math.pi/2, 0, 0), b, bev=.003); cyl((-.302, -.185+q*.135+d, .062), .022, .012, M('24262a', .55), (math.pi/2, 0, 0), l, bev=.003)
         s.it = items(False, s.root)
+    def open(s, k):
+        r = _BagR.open(s, k)
+        if hasattr(s, 'it'):          # every frame sets its own state, so any frame can be rendered alone
+            for n_, v_ in s.it.items():
+                if k < .14: hide(v_, True)
+                elif n_ in ('clothes', 'shoes', 'bottle', 'cheese', 'phone'): hide(v_, False)
+        return r
 sets.Bag = Bag

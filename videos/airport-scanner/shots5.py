@@ -67,7 +67,7 @@ def a(t, a, b): g = sm(t, wt('glowing', a)-.4, wt('glowing', a)+.3) > .5; lab(t,
 @sh(537.45)
 def a(t, a, b): lab(t, 1, 1, 1, sm(t, a, a+1.2)); G.ro_.at((-2.4, .2, 0), 0).pose('stand'); shot(t, a, b, [.8, 0, 1.25, -8, 9, 4.8, 40], [.9, 0, 1.25, 4, 8, 4.4, 40]); label(t, 'Invisible rays', (1.0, 0, 1.36), 80, -260, wt('invisible', a)-.1, b)
 @sh(541.05)
-def a(t, a, b): lab(t, 1, 1, 1, 0, 2 if t > wt('unknown', a)-.5 else 1); G.ro_.at((-2.4, .2, 0), 0).pose('think'); shot(t, a, b, [.9, .3, 1.45, -10, 4, 4.0, 40], [1.0, .4, 1.5, 2, 4, 3.4, 40])
+def a(t, a, b): lab(t, 1, 1, 1, 0, 2 if t > wt('unknown', a)-.5 else 1); G.ro_.at((-2.4, .2, 0), 0).pose('think'); shot(t, a, b, [.9, .3, 1.45, -10, 4, 4.0, 40], [1.0, .4, 1.5, 2, 4, 3.4, 40]); tag(t, 'X = UNKNOWN', wt('unknown', a)-.4, b)
 def y73(t):
     use('y73')
     for i, p in enumerate(G.w73): hide(p.root, False); x = -4.2+((t*.75+i*2.1) % 8.4); p.at((x, 0, 0), 0).pose('walk', t*5.2+i); hide(G.b73, False)

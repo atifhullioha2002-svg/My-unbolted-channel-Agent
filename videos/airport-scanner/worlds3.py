@@ -32,7 +32,7 @@ def b_hold():
     with world('hold'):
         box((0, 0, -.05), (9, 3.2, .1), M('7f8a96', .4, .5), 0); [box((x*.8, 0, .006), (.05, 3.2, .01), M('5b6672', .4, .6), 0) for x in range(-5, 6)]
         for i in range(-5, 6): tube([(i*.8, 1.7*math.cos(a*math.pi/12), .35+1.6*math.sin(a*math.pi/12)) for a in range(0, 10)], .035, M('97a3af', .4, .5)); 
-        lathe([(1.76, -4.4), (1.76, 4.4)], M('6d7884', .5, .3), (0, 0, .35), (0, math.pi/2, 0), a0=math.pi/2, a1=math.pi*1.02); G.hc = case((0, -.55, .24)); rnd = random.Random(9); C = ['3f5570', '27303c', '4a5a4a', '5c4a5e', '7a2f35', '44505c', '39536b']
+        lathe([(1.76, -4.4), (1.76, 4.4)], M('6d7884', .5, .3), (0, 0, .35), (0, math.pi/2, 0), a0=math.pi/2, a1=math.pi*1.02); noshadow(box((0, 1.0, 1), (9, .05, 3), M('24272b', .8), 0)); G.hc = case((0, -.55, .24)); rnd = random.Random(9); C = ['3f5570', '27303c', '4a5a4a', '5c4a5e', '7a2f35', '44505c', '39536b']
         for i in range(-4, 5):
             for j, (y, z) in enumerate([(-.55, .24), (.0, .24), (.0, .72), (.55, .24), (.55, .72), (.55, 1.2)]):
                 if i == 0 and j == 0: continue
@@ -98,10 +98,10 @@ def b_lab():
         G.lr = [noshadow(tube([(-.5, 0, 0), (2.55, 0, 0)], .008, M('ff6a2a', .5, emi=2))) for _ in range(9)]; G.ro_ = Person(3, (-1.0, -1.0, 0), math.pi/2, dress='2a2c33', beard=True)
         for i in range(5): box((.3+i*.32, 3.0, 1.75), (.22, .1, .3+.05*(i % 3)), ['8d3b52', '2f4a6d', '7a5a2a', '3f5a44', '5c3a5e'][i], .01); 
         box((.95, 2.98, 1.55), (1.9, .25, .05), '5a3a22', .01)
-        G.Xt = empty((1.0, .6, 1.58)); [noshadow(box((0, q*.002, 0), (.16, .11, .84), M('ff6a2a', .5, emi=.95), .006, (0, q*.62, 0), G.Xt)) for q in (-1, 1)]; G.Xq = noshadow(text('X = unknown', (1.0, .6, 1.08), .2, M('ffffff', .5, emi=.9), ext=.01))
+        G.Xt = empty((1.0, .6, 1.58)); [noshadow(box((0, q*.002, 0), (.16, .11, .84), M('ff6a2a', .5, emi=.95), .006, (0, q*.62, 0), G.Xt)) for q in (-1, 1)]
 BUILD['lab'] = b_lab
 def lab(t, cover=1, glow=1, scr=0, rays=0, X=0):
-    use('lab'); light(d=(-.5, -.75, .8), e=6.0, col='ffe0b0', amb=1.5, sky=('b5b0a0', '9a9688', '7a776c')); hide(G.cov, not cover); hide(G.gl, not glow); hide(G.scg, not scr); hide(G.scd, bool(scr)); hide(G.Xt, not X); hide(G.Xq, X < 2)
+    use('lab'); light(d=(-.5, -.75, .8), e=6.0, col='ffe0b0', amb=1.5, sky=('b5b0a0', '9a9688', '7a776c')); hide(G.cov, not cover); hide(G.gl, not glow); hide(G.scg, not scr); hide(G.scd, bool(scr)); hide(G.Xt, not X)
     for i, o in enumerate(G.lr): y, z = (i % 3-1), (i//3-1); hide(o, rays <= 0); ray(o, (-.5, y*.08, 1.3+z*.08), (lerp(-.5, 2.56, rays), lerp(y*.08, y*.27, rays), lerp(1.3+z*.08, 1.32+z*.28, rays)))
 def b_73():
     with world('y73'):

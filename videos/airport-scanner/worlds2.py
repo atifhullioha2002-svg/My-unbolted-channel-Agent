@@ -52,7 +52,7 @@ def b_body():
             e = empty((0, 0, 1.2)); G.bp.append(e); lathe([(.92, -1.1), (.98, -1.1), (.98, 1.1), (.92, 1.1), (.92, -1.1)], M('3d4b60', .35), parent=e, n=10, a0=-.42+q*math.pi, a1=.42+q*math.pi); x = 1-2*q
             box((x*.91, 0, 0), (.02, .1, 2.0), M(OR, .4), .005, parent=e)
         for a in (45, 135, 225, 315): cyl((1.0*math.cos(math.radians(a)), 1.0*math.sin(math.radians(a)), 1.22), .035, 2.3, M(ST, .3, .7))
-        for q in (0, 1): lathe([(1.03, -1.1), (1.035, -1.1), (1.035, 1.1), (1.03, 1.1), (1.03, -1.1)], M('bfe0f2', .1, a=.16), (0, 0, 1.2), n=14, a0=math.radians(45+q*180), a1=math.radians(135+q*180))
+        for q in (0, 1): lathe([(1.03, -1.1), (1.035, -1.1), (1.035, 1.1), (1.03, 1.1), (1.03, -1.1)], M('bfe0f2', .1, a=.06), (0, 0, 1.2), n=14, a0=math.radians(45+q*180), a1=math.radians(135+q*180))
         G.bper = Person(0, (0, 0, .08), 0); G.bper.pose('up'); G.bph = box((.086, -.112, .82), (.014, .075, .15), M('16181d', .2), .006); G.arc = [noshadow(tube([(0, 0, 0)]*17, .007, M('5ad1ff', .5, emi=2))) for _ in range(12)]
         # screen with the plain outline
         G.bs = empty((2.0, -1.0, 1.35)); G.bs.rotation_euler.z = math.radians(38); box((0, .03, 0), (.62, .05, .82), '15181d', .02, parent=G.bs); noshadow(box((0, 0, 0), (.56, .01, .76), M('eef3f7', .6, emi=.8), 0, parent=G.bs)); cyl((2.0, -.96, .45), .03, .95, M(ST, .3, .7)); cyl((2.0, -.96, .02), .2, .04, M(ST, .3, .7)); g = M('9aa7b6', .8, emi=.35)
@@ -64,7 +64,7 @@ def fig(e, g):
 BUILD['body'] = b_body
 def b_rad():
     with world('rad'):
-        navy('r'); G.rph = phone((-1.7, 0, 1.02), .62, 1.25); box((-1.7, 0, .2), (.5, .4, .4), M('34383e', .4), .02); G.rcar = car((1.7, .2, 0), math.pi-.5)
+        navy('r'); G.rph = phone((-1.7, 0, 1.02), .62, 1.25); box((-1.7, 0, .2), (.5, .4, .4), M('34383e', .4), .02); G.rcar = car((1.7, .2, 0), math.pi+.5)
         G.ra = [noshadow(tube([(0, 0, 0)]*17, .012, M('5ad1ff', .5, emi=2))) for _ in range(8)]
 BUILD['rad'] = b_rad
 def arc(o, c, r, a0, a1, z):

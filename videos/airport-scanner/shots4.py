@@ -36,7 +36,7 @@ def a(t, a, b): use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'
 def a(t, a, b):
     use('us'); nl(); k = lin(t, a+.6, wt('296', a)+1.0) if 0 else lin(t, a+.4, b-2.2)
     for i, p in enumerate(G.pin): e = clamp(k*296-i); hide(p, e <= 0); p.location.z = .17+.5*(1-e)
-    shot(t, a, b, [.75, .25, 0, -8, 52, 8.4, 40], [.75, .25, 0, 4, 60, 7.9, 40]); card(t, '1,162', 'CT scanners', 'at 296 airports, July 2026 (TSA)', wt('installed', a), b); note(t, 'Pins are illustrative', a+.6, b)
+    shot(t, a, b, [.4, .25, 0, -8, 52, 9.4, 40], [.4, .25, 0, 4, 60, 9.0, 40]); card(t, '1,162', 'CT scanners', 'at 296 airports, July 2026 (TSA)', wt('installed', a), b); note(t, 'Pins are illustrative', a+.6, b)
 @sh(342.2)
 def a(t, a, b): ct(t, lerp(-1.9, -1.45, sm(t, a, a+3)), cut=False); big(1.0); shot(t, a, b, [-1.15, 0, 1.0, -66, 13, 3.4, 36], [-1.1, 0, 1.0, -56, 12, 2.9, 36]); label(t, 'CT tunnel: smaller opening', (-1.09, -.33, 1.12), 330, -260, wt('smaller', a)-.2, b)
 def big(k): G.cb.root.scale = (1, 1, 1)
@@ -59,7 +59,7 @@ def bod(t, turn=True, scr=True):
     use('body'); hide(G.cap, False); hide(G.bof.root, False); hide(G.bbx, True); G.bper.pose('up'); s = .95*math.sin((t % 100)*1.5) if turn else 0
     for e in G.bp: e.rotation_euler.z = s
     for o in G.arc: hide(o, True)
-    hide(G.bs, not scr); hide(G.bph, False); G.bof.pose('stand'); return s
+    hide(G.bs, not scr); hide(G.bbx, True); hide(G.bph, False); G.bof.pose('stand'); return s
 def bwaves(t, s, on=1):
     for i, o in enumerate(G.arc):
         q = i % 2; j = i//2; p = (t*1.1+(j % 3)/3) % 1; ang = s+q*math.pi; c = (.9*math.cos(ang), .9*math.sin(ang)); hide(o, not on); r = .08+.55*p; arc(o, c, r, ang+math.pi-.55, ang+math.pi+.55, 1.55 if j < 3 else .95)
@@ -72,7 +72,7 @@ def a(t, a, b):
     use('rad'); nl()
     for i, o in enumerate(G.ra):
         p = (t*.8+(i % 4)/4) % 1; c, ang = ((-1.7, 0), -.25) if i < 4 else ((.86, -.28), math.pi+.45); arc(o, c, .45+.75*p, ang-.5, ang+.5, 1.1 if i < 4 else .42)
-    shot(t, a, b, [.1, 0, .85, -12, 15, 7.6, 38], [.1, 0, .85, 4, 13, 7.0, 38]); label(t, 'Some phones', (-1.7, -.05, 1.6), -120, -120, wt('phones', a)-.2, b); label(t, 'Car radar', (.9, -.3, .42), 100, 210, wt('car', a)-.1, b)
+    shot(t, a, b, [.25, 0, .85, -12, 15, 7.8, 38], [.35, 0, .85, 4, 13, 7.6, 38]); label(t, 'Some phones', (-1.7, -.05, 1.6), -120, -120, wt('phones', a)-.2, b); label(t, 'Car radar', (.9, -.3, .42), 100, 210, wt('car', a)-.1, b)
 @sh(382.75)
 def a(t, a, b): s = bod(t, scr=False); hide(G.cap, True); bwaves(t, s); shot(t, a, b, [0, 0, 1.2, -20, 50, 5.4, 38], [0, 0, 1.2, -8, 38, 5.0, 38]); label(t, 'Sweeping panels', (.95*math.cos(G.bp[0].rotation_euler.z), .95*math.sin(G.bp[0].rotation_euler.z), 1.9), 260, -140, a+.3, b)
 @sh(387.6)
@@ -83,7 +83,7 @@ def a(t, a, b):
 @sh(392.4)
 def a(t, a, b): bod(t, False); shot(t, a, b, [2.3, -1.3, 1.35, 96, 10, 2.4, 38], [2.2, -1.2, 1.4, 84, 8, 2.1, 38])
 @sh(397.8)
-def a(t, a, b): bod(t, False); hide(G.bof.root, True); on = t > wt('box', a)-.2 and (int(t*4) % 2 or t > wt('box', a)+1.2); hide(G.bbx, not on); shot(t, a, b, [2.0, -1.0, 1.35, 44, 4, 1.75, 38], [2.0, -1.0, 1.35, 36, 3, 1.5, 38]); tag(t, 'SAME OUTLINE FOR EVERYONE', wt('same', a)-.2, b); label(t, 'Look here', (2.0-.08*.788, -1.0-.08*.616-.02, 1.31), -330, 130, wt('spot', a)-.1, b)
+def a(t, a, b): bod(t, False); hide(G.bof.root, True); on = t > wt('box', a)-.2 and (int(t*4) % 2 or t > wt('box', a)+1.2); hide(G.bbx, not on); shot(t, a, b, [2.0, -1.0, 1.35, 44, 4, 1.75, 38], [2.0, -1.0, 1.35, 36, 3, 1.5, 38]); label(t, 'Same outline for everyone', (2.0+.17*.788, -1.0+.17*.616-.03, 1.12), 520, 190, wt('same', a)-.2, b); label(t, 'Look here', (2.0-.08*.788, -1.0-.08*.616-.02, 1.31), -330, 130, wt('spot', a)-.1, b)
 @sh(404.2)
 def a(t, a, b): mach(t, 0, False, False, beam=0); hide(G.mb.root, False); G.mb.at((-1.7+(t-a)*.2, 0, .835)); shot(t, a, b, [0, 0, .9, 26, 14, 5.4, 38], [0, 0, .9, 14, 13, 4.8, 38]); tag(t, 'ARE THEY SAFE?', a+.2, b)
 @sh(407.6)
