@@ -168,8 +168,8 @@ class Scanner(_Sc0):
         box((0, y-.0035, .892), (.1, .0006, .012), gap, 0, parent=f)
         box((0, -.503, .075), (1.2, .004, .09), al, .001, parent=r); badge((-.6, 1.2), .118, -.5085, f)
         for q in (-1, 1):
-            for yy in (-.392, .392): box((q*1.152, yy*1.0, .95), (.008, .044, .5), al, .002, parent=s.hf if yy < 0 else s.hoods)
-            box((q*1.152, 0, 1.2), (.008, .8, .044), al, .002, parent=s.ht)
+            for yy in (-.392, .392): box((q*1.152, yy*1.0, .939), (.008, .044, .478), al, .002, parent=s.hf if yy < 0 else s.hoods)
+            box((q*1.152, 0, 1.2), (.008, .828, .044), al, .002, parent=s.ht)
             for x in (.7, 1.06):
                 for z in (.74, 1.15): cyl((q*x, -.391, z), .006, .004, al, (math.pi/2, 0, 0), s.hf, n=16)
         tube([(-.62, -.42, .1), (-.62, .42, .1)], .006, gap, r)
