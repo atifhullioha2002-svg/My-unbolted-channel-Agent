@@ -70,17 +70,18 @@ def a(t, a, b): g = sm(t, wt('glowing', a)-.4, wt('glowing', a)+.3) > .5; lab(t,
 def a(t, a, b): lab(t, 1, 1, 1, sm(t, a, a+1.2)); G.ro_.at((-2.4, .2, 0), 0).pose('stand'); shot(t, a, b, [.8, 0, 1.25, -8, 9, 4.8, 40], [.9, 0, 1.25, 4, 8, 4.4, 40]); label(t, 'Invisible rays', (1.0, 0, 1.36), 80, -260, wt('invisible', a)-.1, b)
 @sh(541.05)
 def a(t, a, b): lab(t, 1, 1, 1, 0, 2 if t > wt('unknown', a)-.5 else 1); G.ro_.at((-2.4, .2, 0), 0).pose('think'); shot(t, a, b, [.9, .3, 1.45, -10, 4, 4.0, 40], [1.0, .4, 1.5, 2, 4, 3.4, 40]); tag(t, 'X = UNKNOWN', wt('unknown', a)-.4, b)
-def y73(t):
+def y73(t, t0=549.9, x0=-2.3, rev=False):
+    # nobody may reach the glass wall (x 2.0): the first walker starts at x0 when the shot starts, the others follow 2 m behind each other
     use('y73')
-    for i, p in enumerate(G.w73): hide(p.root, False); x = -4.2+((t*.75+i*2.1) % 8.4); p.at((x, 0, 0), 0).pose('walk', t*5.2+i); hide(G.b73, False)
+    for i, p in enumerate(G.w73): hide(p.root, False); x = x0+(t-t0)*.75-(3-i if rev else i)*2.0; p.at((x, 0, 0), 0).pose('walk', t*5.2+i); hide(G.b73, False)
     G.o73.roll(t*.5)
     for i, c in enumerate(G.c73): x = -2.1+((t*.5+i*1.4) % 4.2); c.rotation_euler = (math.pi/2, 0, 0); c.location = (x, 1.75, .81); hide(c, abs(x) > 1.7)
 @sh(545.05)
-def a(t, a, b): y73(t); shot(t, a, b, [0, .8, 1.1, -40, 14, 7.6, 40], [0, .8, 1.1, -32, 13, 6.4, 40]); tag(t, 'ALMOST 80 YEARS LATER', a+.2, wt('january', a)-.2)
+def a(t, a, b): y73(t, a); shot(t, a, b, [0, .8, 1.1, -40, 14, 7.6, 40], [0, .8, 1.1, -32, 13, 6.4, 40]); tag(t, 'ALMOST 80 YEARS LATER', a+.2, wt('january', a)-.2)
 @sh(549.9)
 def a(t, a, b): y73(t); shot(t, a, b, [-.3, 1.6, 1.0, -58, 16, 4.4, 38], [-.2, 1.7, 1.0, -50, 15, 3.8, 38]); tag(t, '5 JANUARY 1973', a+.1, b); [hide(p.root, True) for p in G.w73]
 @sh(555.2)
-def a(t, a, b): y73(t); shot(t, a, b, [0, 0, 1.2, -58, 10, 6.0, 38], [0, 0, 1.2, -48, 10, 5.4, 38]); label(t, 'Metal detector', (-.1, -.55, 2.0), -200, -100, wt('metal', a)-.2, b)
+def a(t, a, b): y73(t, a, -1.2, True); shot(t, a, b, [0, 0, 1.2, -58, 10, 6.0, 38], [0, 0, 1.2, -48, 10, 5.4, 38]); label(t, 'Metal detector', (-.1, -.55, 2.0), -200, -100, wt('metal', a)-.2, b)
 @sh(557.75)
 def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; [c.cut(False) for c in G.xs]; shot(t, a, b, [0, 1.4, .8, 44, 32, 10.5, 42], [0, 1.4, .8, 30, 26, 9.0, 42])
 @sh(560.9)
