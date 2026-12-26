@@ -65,7 +65,7 @@ _hs.inputs['Saturation'].default_value = .85
 _em = _n1(W.node_tree, 'Mapping'); _tc0 = _n1(W.node_tree, 'TexCoord'); W.node_tree.links.new(_tc0.outputs['Generated'], _em.inputs[0]); W.node_tree.links.new(_em.outputs[0], ENV.inputs[0])
 def stage(world, name, h=1.6, R=60., rot=0., at=(0, 0), k=1., rough=.24, sun=1., floor=None, z=0., tone=1., blur=0, exp=0.):
     """rot: degrees; which way of the photo faces +y (0 = photo centre). at: where the photo camera stood. h: its height (bigger = bigger room)"""
-    f = f'{PHA}/st/{PL[name]}'; im = bpy.data.images.load(f+'.jpg', check_existing=True); im.colorspace_settings.name = 'Non-Color'; lt = bpy.data.images.load(f+'_l.hdr', check_existing=True)
+    f = f'{PHA}/st/{PL[name]}'; im = bpy.data.images.load(f+('_c' if name == 'ware' else '')+'.jpg', check_existing=True); im.colorspace_settings.name = 'Non-Color'; lt = bpy.data.images.load(f+'_l.hdr', check_existing=True)
     a = math.radians(90+rot)                                       # photo centre looks along +x
     def photo(t):
         L = t.links.new; g = _n1(t, 'NewGeometry'); s = _n1(t, 'VectorMath', operation='SUBTRACT'); L(g.outputs['Position'], s.inputs[0]); s.inputs[1].default_value = (at[0], at[1], z+h)
