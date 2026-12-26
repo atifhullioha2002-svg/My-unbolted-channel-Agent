@@ -5,6 +5,8 @@ from kit import *
 import kit
 importlib.import_module(os.environ.get('SHOTS', 'shots')); SHOTS.sort(key=lambda s: s[0])
 from kit import SHOTS
+from real import ENV
+from stage import WHSE
 _near = {}
 def hairlod(i):
     """fine hair only for people who come close to the camera in this shot; decided once per shot so it never pops"""
@@ -22,7 +24,7 @@ def draw(t, path):
 def lod(D, vis):
     from human import HAIRS
     for n, ((a, b, p), v) in enumerate(zip(HAIRS, vis)): near = D.get(n, 99) < 3.4; a.hide_render = not (v and near); b.hide_render = not v or near
-def SUNRESET(): kit.light(); cd.dof.use_dof = False
+def SUNRESET(): ENV.image = WHSE; kit.light(); cd.dof.use_dof = False   # night and day shots change the reflection photo; every frame starts from the same one
 if __name__ == '__main__':
     os.makedirs(A[1], exist_ok=True)
     if A[0] == 'still':
