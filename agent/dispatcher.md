@@ -1,6 +1,6 @@
 # A calendar button was pressed
 
-**HOLD since 25 Dec 2026:** the owner said no video may be generated until they say so in chat. One video is released: `airport-scanner` (26 Dec, the owner sent their own voiceover and said to go on). Every other video stays on hold: never start or continue it (no session, script, voice or render), whatever the database or a button says; tell the owner the hold is on and ask. Uploads after a Go ahead still work. Remove this block only when the owner lifts the hold.
+The hold of 25 Dec 2026 was lifted by the owner on 27 Dec 2026: videos the owner starts may be made again.
 
 Read `common.md` first, then all documents in `videos` fresh. Handle every video that matches, not only the one in the message.
 
