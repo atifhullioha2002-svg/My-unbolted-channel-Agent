@@ -135,9 +135,9 @@ def slices(t, k, spread=0.):
 # ---- same shadow, different stuff; and two energies
 def b_pair():
     with world('pair'):
-        navy('p'); G.pl = empty((-1.05, 0, .9)); G.mt = empty((1.05, 0, .9)); 
+        navy('p'); G.pl = empty((-1.05, 0, .862)); G.mt = empty((1.05, 0, .897)); 
         folded((0, 0, .42), (.95, .8, .82), ['4f6f8f', 'd9d2c4', '5f7a68', 'a9824a', '8a4a5a', '5c6b7f', 'e6e2d8', '4a7a72'], G.pl, 8, 4)
-        box((0, 0, .45), (.95, .8, .05), M('b9c3cd', .25, .8), .01, parent=G.mt)
+        box((0, 0, 0), (.95, .8, .05), M('b9c3cd', .25, .8), .01, parent=G.mt)
         for x in (-1.05, 1.05): box((x, 0, .84), (1.3, 1.1, .06), '33486f', .02); box((x, 0, .4), (.16, .16, .82), '33486f', .02)
         G.shd = []
         for x in (-1.05, 1.05): noshadow(box((x, 1.6, 2.5), (1.5, .06, 1.2), M('e8ecf1', .9, emi=.35), .02)); G.shd.append(noshadow(box((x, 1.56, 2.5), (.95, .02, .7), M('6f7884', .9), .02)))
@@ -184,7 +184,7 @@ def b_insp():
         stage('insp', 'airport', h=2.0, rot=-150, at=(0, -3)); box((0, 0, .86), (2.6, .95, .06), M('c9d0d7', .3, .5), .02); [box((q*1.15, r*.36, .42), (.07, .07, .84), M(ST, .35, .6), .01) for q in (-1, 1) for r in (-1, 1)]
         G.ib = Bag(); G.ib.at((-.35, 0, 1.0)); G.io = Person(1, (-.3, .78, 0), -math.pi/2, officer=True); G.ip = Person(2, (-.6, -1.35, 0), math.pi/2)
         G.sw = box((0, 0, 0), (.075, .05, .006), 'fbfbf8', .002); G.td = empty((.75, .05, .89)); box((0, .05, .17), (.42, .4, .34), WH, .05, parent=G.td, seg=4); box((0, -.156, .24), (.3, .01, .14), M('123a5c', .2, emi=.3), .01, parent=G.td); box((0, -.17, .07), (.16, .04, .03), DK, .005, parent=G.td); G.tl = ball((.16, -.155, .12), .014, M('35d07f', .5, emi=2), G.td)
-        text('CLEAR', (0, -.163, .24), .06, M('8dffb8', .5, emi=2), parent=G.td); s = Scanner(); s.root.location = (-4.2, 4.6, 0); s.bagx(9); G.pt = [ball((0, 0, 0), .0035, M('ffcf4a', .5, emi=2), n=8) for _ in range(26)]
+        G.tx = [text(w_, (0, -.163, .24), z_, M(c_, .5, emi=2), parent=G.td) for w_, z_, c_ in (('READY', .052, 'cfe6ff'), ('TEST', .055, 'ffcf4a'), ('CLEAR', .06, '8dffb8'))]; s = Scanner(); s.root.location = (-4.2, 4.6, 0); s.bagx(9); G.pt = [ball((0, 0, 0), .0035, M('ffcf4a', .5, emi=2), n=8) for _ in range(26)]
 BUILD['insp'] = b_insp
 def b_desk():
     with world('desk'):

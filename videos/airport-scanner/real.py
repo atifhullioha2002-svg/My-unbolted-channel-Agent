@@ -172,8 +172,6 @@ class Scanner(_Sc0):
             box((q*1.152, 0, 1.2), (.008, .8, .044), al, .002, parent=s.ht)
             for x in (.7, 1.06):
                 for z in (.74, 1.15): cyl((q*x, -.391, z), .006, .004, al, (math.pi/2, 0, 0), s.hf, n=16)
-        for x, e in s.cur:
-            for c in e.children: paint(c, M('202327', .6))
         tube([(-.62, -.42, .1), (-.62, .42, .1)], .006, gap, r)
 sets.Scanner = Scanner
 # ---- hall: daylight glass wall, slatted ceiling with light lines, wall panels, signs

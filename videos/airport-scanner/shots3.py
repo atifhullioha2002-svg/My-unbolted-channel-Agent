@@ -11,7 +11,7 @@ def a(t, a, b): use('desk'); hide(G.ds.root, True); [hide(o, True) for o in G.rb
 @sh(177.0)
 def a(t, a, b): use('pic'); nl(); G.wipe(0); shot(t, a, b, [0, 0, .1, -14, 4, 4.8, 42], [0, 0, .1, -4, 3, 4.2, 42]); tag(t, 'HOW IT READS MATERIAL', a+.1, b)
 @sh(181.65)
-def a(t, a, b): use('pair'); nl(); shot(t, a, b, [0, .6, 1.75, -14, 8, 8.0, 38], [0, .6, 1.8, 2, 7, 7.4, 38]); label(t, 'Pile of clothes', (-1.05, -.4, 1.3), -330, 40, wt('clothes', a)-.2, wt('look', a)); label(t, 'Thin metal', (1.05, -.4, 1.36), 300, 60, wt('metal', a), wt('look', a)); label(t, 'Same shadow', (-.6, 1.55, 2.5), 330, -260, wt('look', a)+.1, b)
+def a(t, a, b): use('pair'); nl(); shot(t, a, b, [0, .6, 1.75, -14, 8, 8.0, 38], [0, .6, 1.8, 2, 7, 7.4, 38]); label(t, 'Pile of clothes', (-1.05, -.4, 1.3), -330, 40, wt('clothes', a)-.2, wt('look', a)); label(t, 'Thin metal', (1.05, -.4, .92), 300, 60, wt('metal', a), wt('look', a)); label(t, 'Same shadow', (-.6, 1.55, 2.5), 330, -260, wt('look', a)+.1, b)
 @sh(188.1)
 def a(t, a, b): dual(t, None, 3, 3, sm(t, a, a+2)); shot(t, a, b, [-.4, 0, 1.35, -26, 8, 6.4, 38], [0, 0, 1.35, -14, 7, 6.0, 38]); label(t, 'High energy', (.4, -.45, 1.86), 260, -190, wt('high', a), b); label(t, 'Low energy', (.4, -.45, 1.0), 260, 190, wt('low', a), b)
 @sh(193.0)
@@ -39,9 +39,11 @@ def a(t, a, b):
     tab(t, ('fst',)); [paint(c, M('3f82f0', .4) if t > a+.7 else M('b9c3cd', .25, .9)) for e in G.fst for c in e.children]; shot(t, a, b, [0, 0, .92, 14, 16, 2.3, 36], [0, 0, .92, 0, 14, 2.0, 36]); tag(t, 'BLUE = HEAVY METALS', a+.2, b); label(t, 'Steel', (.5, -.06, 1.05), 230, -130, wt('steel', a), b)
 @sh(235.15)
 def a(t, a, b): use('pic'); nl(); G.wipe(1.1); shot(t, a, b, [.4, 0, .5, 4, 0, 2.8, 42], [.9, 0, .72, 0, 0, 1.2, 42]); label(t, 'Keys', (.93, -.01, .72), -230, 150, wt('keys', a)-.15, b)
+def scrn(i):
+    for j, o in enumerate(G.tx): hide(o, j != i)
 @sh(239.05)
 def a(t, a, b):
-    use('insp'); G.io.pose('stand', look=0); G.ip.pose(look=.2*math.sin(t)); hide(G.sw, True); [hide(p, True) for p in G.pt]; G.io.at((-.33, .7, 0), -math.pi/2).pose('reach', k=.5); G.ib.at((-.35, .05, 1.0)); G.io.grab((-.54, .2, 1.1), (-.16, .2, 1.1)); shot(t, a, b, [-.2, 0, 1.15, 34, 14, 4.6, 38], [-.2, 0, 1.2, 22, 12, 3.8, 38]); tag(t, 'WHY BAGS GET CHECKED', a+.2, b)
+    use('insp'); scrn(0); G.io.pose('stand', look=0); G.ip.pose(look=.2*math.sin(t)); hide(G.sw, True); [hide(p, True) for p in G.pt]; G.io.at((-.33, .7, 0), -math.pi/2).pose('reach', k=.5); G.ib.at((-.35, .05, 1.0)); G.io.grab((-.54, .2, 1.1), (-.16, .2, 1.1)); shot(t, a, b, [-.2, 0, 1.15, 34, 14, 4.6, 38], [-.2, 0, 1.2, 22, 12, 3.8, 38]); tag(t, 'WHY BAGS GET CHECKED', a+.2, b)
 def tb0(): 
     for n, x in [('blk', -1.2), ('chz', -.4), ('pnb', .4), ('cho', 1.2)]: G.tb[n].location.x = x
 @sh(246.15)
@@ -57,12 +59,12 @@ def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit'); on = t > 
 @sh(267.55)
 def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit', look=.12*math.sin(t)); [hide(o, True) for o in G.rb]; shot(t, a, b, [.1, -.3, 1.17, 114, 9, 2.1, 38], [.1, -.32, 1.17, 104, 9, 1.85, 38])
 def swab(t, close=0):
-    use('insp'); [hide(p, True) for p in G.pt]; ph = t*5; G.io.pose('wipe', ph); hide(G.sw, False); G.io.at((-.34, .6, 0), -math.pi/2); G.io.pose('reach', k=.5); G.ip.pose(); hx, hy = -.2+.07*math.sin(ph), .07+.03*math.cos(ph*.5); G.ib.at((-.3, .0, 1.0)); G.io.grab((-.5, .17, 1.11), (hx, hy, 1.14)); G.sw.location = (hx, hy-.02, 1.118)
+    use('insp'); scrn(0); [hide(p, True) for p in G.pt]; ph = t*5; G.io.pose('wipe', ph); hide(G.sw, False); G.io.at((-.34, .6, 0), -math.pi/2); G.io.pose('reach', k=.5); G.ip.pose(); hx, hy = -.2+.07*math.sin(ph), .07+.03*math.cos(ph*.5); G.ib.at((-.3, .0, 1.0)); G.io.grab((-.5, .17, 1.11), (hx, hy, 1.14)); G.sw.location = (hx, hy-.02, 1.118)
 @sh(269.6)
 def a(t, a, b): swab(t); shot(t, a, b, [-.15, .15, 1.15, 26, 20, 2.5, 38], [-.15, .1, 1.12, 14, 24, 1.7, 38]); label(t, 'Test cloth', G.sw.location, 330, 120, wt('small', a)-.2, b)
 @sh(274.05)
 def a(t, a, b):
-    use('insp'); G.io.pose('reach', k=.5); G.io.at((.4, .8, 0)); hide(G.sw, False); G.sw.location = (.75, -.13, .965); [hide(p, True) for p in G.pt]
+    use('insp'); scrn(0 if t < 275.8 else 1 if t < 279.3 else 2); G.io.pose('reach', k=.5); G.io.at((.4, .8, 0)); hide(G.sw, False); G.sw.location = (.75, -.13, .965); [hide(p, True) for p in G.pt]
     for i, p in enumerate(G.pt): q = (t*.6+i*.137) % 1; hide(p, t < wt('tiny', a)-.4); p.location = (.75+.05*math.sin(i*2.4)*(1+q), -.17-.02*math.cos(i), .985+q*.16)
     shot(t, a, b, [.75, 0, 1.05, -26, 16, 1.7, 36], [.75, -.05, 1.03, -14, 14, 1.1, 36]); label(t, 'Tiny chemical traces', (.75, -.17, 1.0), -420, 150, wt('tiny', a), b)
 def lerpv(a, b, k): return Vector(a).lerp(Vector(b), k)

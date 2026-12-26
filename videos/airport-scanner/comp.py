@@ -1,6 +1,6 @@
 """overlays. python3 comp.py sheet DIR COLS OUT | python3 comp.py part RAWDIR A B OUT.mp4"""
 import sys, os, json, glob, subprocess
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 D0 = os.path.dirname(os.path.abspath(__file__)); FB, FM = f'{D0}/PJS800.ttf', f'{D0}/PJS700.ttf'; NAVY = (22, 35, 59); OR = (255, 106, 31); OR2 = (255, 138, 69); PE = (255, 210, 181)
 _f = {}
 def F(p, s): return _f.setdefault((p, s), ImageFont.truetype(p, s))
@@ -9,8 +9,9 @@ TITLE = ('HOW IT ACTUALLY WORKS', 'Airport Scanners'); END = 571.4; DUR = 576.6;
 def title():
     if _tc: return _tc[0]
     im = Image.composite(Image.new('RGB', (1920, 1080), (11, 18, 34)), Image.new('RGB', (1920, 1080), (34, 50, 90)), Image.radial_gradient('L').resize((1920, 1080))); d = ImageDraw.Draw(im); cx, cy = 960, 400
-    for dx, dy in [(0, -60), (0, 60), (-60, 0), (60, 0)]: x, y = cx+dx, cy+dy; d.polygon([(x, y-21), (x+21, y), (x, y+21), (x-21, y)], outline=(233, 238, 248), width=5)
-    d.polygon([(cx, cy-14), (cx+14, cy), (cx, cy+14), (cx-14, cy)], fill=OR); d.text((960, 520), TITLE[0], font=F(FM, 36), fill=(223, 230, 245), anchor='mm'); d.text((960, 610), TITLE[1], font=F(FB, 104), fill='white', anchor='mm'); d.rectangle([860, 690, 1060, 696], fill=OR)
+    H = os.path.dirname(os.path.abspath(__file__)); lg = Image.open(H+'/logo.png').convert('RGBA'); lg = lg.crop(lg.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()); lg.thumbnail((330, 330)); y_ = Image.linear_gradient('L').resize(lg.size).point(lambda v: 255 if v < 205 else max(0, 255-(v-205)*6)); lg.putalpha(ImageChops.multiply(lg.getchannel('A'), y_)); im.paste(lg, (cx-lg.width//2, 285-lg.height//2+20), lg)
+    w = Image.open(H+'/logo_word_w.png'); w.thumbnail((300, 70)); im.paste(w, (cx-w.width//2, 768), w)
+    d.text((960, 520), TITLE[0], font=F(FM, 36), fill=(223, 230, 245), anchor='mm'); d.text((960, 610), TITLE[1], font=F(FB, 104), fill='white', anchor='mm'); d.rectangle([860, 690, 1060, 696], fill=OR)
     _tc.append(im); return im
 def boxes(d, ds, x, y, w, h, A, r=12):
     ds.rounded_rectangle([x+3, y+7, x+w+3, y+h+7], r, fill=(0, 0, 0, int(.4*A))); d.rounded_rectangle([x, y, x+w, y+h], r, fill=NAVY+(A,))

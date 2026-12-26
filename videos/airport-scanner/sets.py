@@ -79,6 +79,15 @@ def tray(p, parent=None):
     for q in (-1, 1): box((0, q*.205, .05), (.56, .015, .085), '7c8794', .006, parent=e); box((q*.275, 0, .05), (.015, .42, .085), '7c8794', .006, parent=e)
     return e
 # ---------------------------------------------------------------- the classic scanner. centre at origin, belt along x, front = -y
+CURL = {}
+def strip(p, r, L):
+    """one lead-rubber strip: five jointed pieces, so it can drape over a bag"""
+    e = empty(p, r); par = e; CURL[e.name] = []; n = 6
+    for i in range(n): j = empty((0, 0, -L/n if i else 0), par); box((0, 0, -L/n/2), (.009, .0735, L/n+.006), M('202327', .6), 0, parent=j); CURL[e.name].append(j); par = j
+    return e
+def curl(e, k):
+    pv = 0
+    for j, A in zip(CURL[e.name], (14, 28, 46, 66, 82, 88)): a = -math.radians(A)*k; j.rotation_euler.y = a-pv; pv = a
 class Scanner:
     def __init__(s, parent=None, accent='2c6fb5'):
         s.root = empty((0, 0, 0), parent); r = s.root; pw = M(WH, .35); s.front = empty((0, 0, 0), r); s.top = empty((0, 0, 0), r); s.back = empty((0, 0, 0), r); s.guts = empty((0, 0, 0), r)
@@ -96,10 +105,11 @@ class Scanner:
             box((q*.88, 0, 1.2), (.54, .78, .04), pw, .015, parent=s.ht); box((q*.88, .37, .95), (.54, .04, .5), pw, .015, parent=s.hoods); box((q*.88, -.37, .95), (.54, .04, .5), pw, .015, parent=s.hf)
         s.cur = []
         for x in (-1.13, -.64, .64, 1.13):
-            for i in range(9): e = empty((x, -.3+i*.075, 1.18), r); box((0, 0, -.225), (.012, .073, .45), M('3b4149', .75), .002, parent=e); s.cur.append((x, e))
+            box((x, 0, 1.18+.008), (.02, .69, .022), M('6b7278', .4, .8), .002, parent=r)
+            for i in range(9): s.cur.append((x, strip((x, -.3+i*.075, 1.18), r, .45)))
         s.belt = Belt(-2.7, 2.7, .72, .6, r)
         # inside: x-ray source low at the front, L of detectors along the back and the top
-        g = s.guts; s.src = empty((0, -.33, .56), g); s.srcb = box((0, 0, -.02), (.3, .17, .17), M('58626e', .35, .5), .02, parent=s.src); s.slit = box((0, .045, .068), (.016, .1, .012), M(OR, .4, emi=.5), 0, parent=s.src)
+        g = s.guts; s.src = empty((0, -.33, .56), g); s.srcb = box((0, 0, -.02), (.3, .17, .17), M('58626e', .35, .5), .02, parent=s.src); s.slit = box((0, .02, .065), (.016, .1, .003), M(OR, .4, emi=.5), 0, parent=s.src)
         s.det = [box((0, .375, .74+i*.04), (.05, .03, .034), M('2a8f74', .4), .003, parent=g) for i in range(15)]+[box((0, .36-i*.04, 1.34), (.05, .034, .03), M('2a8f74', .4), .003, parent=g) for i in range(18)]
         box((0, .405, 1.03), (.09, .03, .64), M('3a4452', .4, .5), .005, parent=g); box((0, .02, 1.372), (.09, .8, .03), M('3a4452', .4, .5), .005, parent=g)
         s.fan = None; s.S = Vector((0, -.29, .62)); s.beam(0)
@@ -111,7 +121,7 @@ class Scanner:
         h, L, hb = .22, .45, .275; top = math.acos(h/L); tip = L*math.sin(top)              # strip hangs L below its hinge, bag top is h below it
         for cx, e in s.cur:
             p = x+hb-cx; q = x-hb-cx; a = 0 if p < 0 else min(math.atan(p/h), top) if q < tip else top*max(0, 1-(q-tip)/.06)
-            e.rotation_euler.y = -a*(1 if abs(e.location.y) < .23 else .12); e.location.z = 1.18
+            curl(e, a/top*(1 if abs(e.location.y) < .23 else .1))
     def beam(s, on=.3, n=None):
         """fan sheet from the slit to the detector L"""
         if not s.fan:
@@ -142,7 +152,8 @@ class CT:
         for y in (-.5, .5): box((0, y, .55), (.2, .1, .3), M('77828f', .4, .5), .01, parent=r)
         s.cur = []
         for x in (-1.0, 1.0):
-            for i in range(9): e = empty((x, -.3+i*.075, 1.2), r); box((0, 0, -.23), (.012, .073, .46), M('3b4149', .75), .002, parent=e); s.cur.append((x, e))
+            box((x, 0, 1.2+.008), (.02, .69, .022), M('6b7278', .4, .8), .002, parent=r)
+            for i in range(9): s.cur.append((x, strip((x, -.3+i*.075, 1.2), r, .46)))
     def cut(s, on=True): hide(s.front, on)
     def spin(s, a): s.ring.rotation_euler.x = a
     bagx = Scanner.bagx

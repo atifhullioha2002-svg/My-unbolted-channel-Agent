@@ -83,7 +83,7 @@ def a(t, a, b): y73(t); shot(t, a, b, [0, 0, 1.2, -58, 10, 6.0, 38], [0, 0, 1.2,
 @sh(557.75)
 def a(t, a, b): bhs(t); light(d=(-.4, -.6, .8), e=5.4, amb=.95); [hide(c.root, False) for c in G.xs]; [c.cut(False) for c in G.xs]; shot(t, a, b, [0, 1.4, .8, 44, 32, 10.5, 42], [0, 1.4, .8, 30, 26, 9.0, 42]); card(t, 'Millions', 'of bags', 'every day', wt('millions', a)-.1, b+.4)
 @sh(560.9)
-def a(t, a, b): use('day'); dayl(); x = -40+(t-a)*26; G.uj.location = (x, 0, 900); G.uj.rotation_euler = (math.radians(-5+3*lin(t, a, b)), -.05, 0); shot(t, a, b, [x-1, 0, 901, -13, 6, 56, 40], [x-1.5, 0, 901.5, 2, 4, 51, 40]); card(t, 'Millions', 'of bags', 'every day', wt('millions', 557.75)-.1, b)
+def a(t, a, b): use('day'); dayl(); x = -40+(t-a)*26; G.uj.location = (x, 0, 900); G.uj.rotation_euler = (math.radians(-5+3*lin(t, a, b)), -.05, 0); shot(t, a, b, [x-.5, 0, 901, -13, 6, 62, 40], [x-.2, 0, 901.5, 1, 4, 59, 40]); card(t, 'Millions', 'of bags', 'every day', wt('millions', 557.75)-.1, b)
 @sh(563.55)
 def a(t, a, b): hall(t, -2.3+(t-a)*.27); shot(t, a, b, [-1.7, 0, 1.0, -30, 16, 4.0, 36], [-.9, 0, 1.0, -20, 14, 3.2, 36])
 @sh(567.35)

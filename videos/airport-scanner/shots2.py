@@ -64,7 +64,7 @@ def mach(t, x, cf=True, ct_=True, gb=False, beam=0):
     paint(m.srcb, M('58626e', .35, .5))
 @sh(101.6)
 def a(t, a, b):
-    mach(t, -1.7, False, False); k = sm(t, a, a+1.5); m = G.m; m.front.location = m.hf.location = (0, -1.1*k, 0); m.top.location = m.ht.location = (0, 0, .75*k); m.back.location = (0, .7*k, 0); shot(t, a, b, [0, 0, 1.0, -44, 18, 6.0, 38], [0, 0, 1.1, -34, 18, 6.6, 38])
+    mach(t, -1.7, False, False); k = sm(t, a, a+1.5); m = G.m; m.front.location = m.hf.location = (0, -1.1*k, 0); m.top.location = m.ht.location = (0, 0, .75*k); m.back.location = (0, .7*k, 0); shot(t, a, b, [0, 0, 1.0, -64, 18, 6.0, 38], [0, 0, 1.1, -54, 18, 6.6, 38])
 @sh(103.4)
 def a(t, a, b): x = lerp(-1.8, -.75, lin(t, a, b)); mach(t, x, True, True); shot(t, a, b, [-1.1, 0, .95, -42, 17, 3.6, 36], [-.7, 0, .95, -30, 16, 3.2, 36]); tag(t, 'STEP 1: THE BELT', a+.1, b)
 @sh(107.0)

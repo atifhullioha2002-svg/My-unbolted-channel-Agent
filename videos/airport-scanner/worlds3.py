@@ -85,7 +85,7 @@ def bhs(t):
         xs = []
         for i in range(11): x = -9+((t*.7+i*1.63+j*.8) % 17.93); hide(G.bs_[j*11+i].root, x > 8.6 or x < -8.7); G.bs_[j*11+i].at((x, j*2.9, .86)); xs.append(x)
         G.xs[j].spin(t*4); 
-        for cx, e in G.xs[j].cur: d = min(abs(x-cx) if x > cx-.36 else 9 for x in xs); e.rotation_euler.y = -1.15*max(0, 1-d/.36)
+        for cx, e in G.xs[j].cur: d = min(abs(x-cx) if x > cx-.36 else 9 for x in xs); curl(e, max(0, 1-d/.36))
 def b_lab():
     with world('lab'):
         stage('lab', 'old', h=2.5, rot=30, at=(0, -3))
