@@ -1,7 +1,7 @@
 from worlds import *
 def hall(t, x=None, roll=None, bag=True):
     use('hall'); s = G.s; hide(s.front, False); hide(s.top, False); hide(s.hoods, False); hide(G.gate, False); hide(G.of2.root, False)
-    x = -2.3+(t % 40)*.25 if x is None else x; hide(G.b.root, not bag); G.b.at((x, 0, .835)); s.bagx(x if bag else 9); s.belt.roll(x if roll is None else roll); G.s2.belt.roll(0); G.op.pose('sit'); G.op.pose('reach', k=.75); hide(G.pax.root, True)
+    hide(G.op.root, False); x = -2.3+(t % 40)*.25 if x is None else x; hide(G.b.root, not bag); G.b.at((x, 0, .835)); s.bagx(x if bag else 9); s.belt.roll(x if roll is None else roll); G.s2.belt.roll(0); G.op.pose('sit'); G.op.pose('reach', k=.75); hide(G.pax.root, True)
     for i, p in enumerate(G.q): hide(p.root, False); p.pose(look=.25*math.sin(t*.7+i*2))
     G.of2.pose(look=.2*math.sin(t*.5))
 @sh(0)

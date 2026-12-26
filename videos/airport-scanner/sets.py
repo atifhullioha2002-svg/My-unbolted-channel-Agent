@@ -108,7 +108,10 @@ class Scanner:
         hide(s.front, front); hide(s.hf, front); hide(s.top, top); hide(s.ht, top)
     def bagx(s, x):
         """curtains swing where the bag passes"""
-        for cx, e in s.cur: d = abs(x-cx); e.rotation_euler.y = -1.15*max(0, 1-d/.36) if x > cx-.36 else 0; e.location.z = 1.18
+        h, L, hb = .22, .45, .275; top = math.acos(h/L); tip = L*math.sin(top)              # strip hangs L below its hinge, bag top is h below it
+        for cx, e in s.cur:
+            p = x+hb-cx; q = x-hb-cx; a = 0 if p < 0 else min(math.atan(p/h), top) if q < tip else top*max(0, 1-(q-tip)/.06)
+            e.rotation_euler.y = -a*(1 if abs(e.location.y) < .23 else .12); e.location.z = 1.18
     def beam(s, on=.3, n=None):
         """fan sheet from the slit to the detector L"""
         if not s.fan:

@@ -57,7 +57,7 @@ def a(t, a, b): ghost(t); G.m.beam(1); G.gb.at((lerp(-.6, .3, lin(t, a, b)), 0, 
 def a(t, a, b): use('pic'); nl(); G.wipe(0); shot(t, a, b, [0, 0, .1, -8, 0, 4.0, 42], [0, 0, .1, 2, 0, 3.4, 42]); label(t, 'Laptop', (-.45, -.01, .55), -330, -170, a+.2, b-.1); label(t, 'Shoes', (.75, -.01, -.1), 330, 150, a+.6, b-.1)
 # ---- the machine, step by step
 @sh(100.1)
-def a(t, a, b): hall(t, -2.4+(t-a)*.3); shot(t, a, b, [-1.5, 0, 1, -34, 14, 3.6, 38], [-1.3, 0, 1, -26, 14, 3.3, 38])
+def a(t, a, b): hall(t, -2.4+(t-a)*.3); hide(G.op.root, True); hide(G.of2.root, True); shot(t, a, b, [-1.5, 0, 1, -34, 14, 3.6, 38], [-1.3, 0, 1, -26, 14, 3.3, 38])
 def mach(t, x, cf=True, ct_=True, gb=False, beam=0):
     ghost(t); m = G.m; m.cut(cf, ct_); hide(G.gb.root, not gb); hide(G.mb.root, gb); (G.gb if gb else G.mb).at((x, 0, .835)); m.bagx(x); m.belt.roll(x); m.beam(beam)
     for g in (m.front, m.hf, m.top, m.ht, m.back): g.location = (0, 0, 0)
@@ -74,11 +74,11 @@ def a(t, a, b): mach(t, 0, True, True, True, 1); G.m.bagx(9); shot(t, a, b, [0, 
 @sh(112.15)
 def a(t, a, b): mach(t, -1.9); paint(G.m.srcb, M(OR, .4, emi=.7)); hide(G.m.front, True); shot(t, a, b, [0, -.2, .8, -30, 12, 3.2, 36], [0, -.3, .62, -22, 10, 1.7, 36]); tag(t, 'STEP 2: THE X-RAY TUBE', a+.1, b+.0); label(t, 'X-ray tube', (.05, -.41, .55), 280, 130, a+.9, b)
 @sh(115.15)
-def a(t, a, b): tubeset(t, sm(t, wt('throws', a)-.2, b-.2), 0); shot(t, a, b, [-.55, 0, 1.47, 40, 9, 2.3, 38], [-.4, 0, 1.47, 26, 7, 2.0, 38]); label(t, 'Heated wire', (-.62, -.05, 1.58), -190, -210, wt('heated', a), b); label(t, 'Electrons', (-.25, -.06, 1.5), 250, -230, wt('electrons', a), b)
+def a(t, a, b): tubeset(t, sm(t, wt('throws', a)-.2, b-.2), 0); shot(t, a, b, [-.55, 0, 1.47, 40, 9, 2.3, 38], [-.4, 0, 1.47, 26, 7, 2.0, 38]); label(t, 'Heated wire', (-.62, -.05, 1.58), -190, -210, wt('heated', a), b); label(t, 'Electrons', (-.25, -.06, 1.5), 250, -230, wt('electrons', a)-.6, b)
 @sh(118.75)
-def a(t, a, b): tubeset(t, 1, 0); electrons(t, 1, 1.7); shot(t, a, b, [-.2, 0, 1.45, -8, 5, 3.0, 38], [.15, 0, 1.45, 4, 5, 2.4, 38]); label(t, 'Metal target', (.56, -.2, 1.62), 260, -220, wt('metal', a)-.2, b)
+def a(t, a, b): tubeset(t, 1, 0); electrons(t, 1, 1.7); shot(t, a, b, [-.2, 0, 1.45, -8, 5, 3.0, 38], [.15, 0, 1.45, 4, 5, 2.4, 38]); label(t, 'Metal target', (.6, -.2, 1.6), 260, -220, wt('metal', a)-.7, b)
 @sh(122.15)
-def a(t, a, b): k = sm(t, wt('bursts', a)-.5, wt('bursts', a)+.6); tubeset(t, 1, k); electrons(t, 1, 1.7); shot(t, a, b, [.4, 0, 1.4, 12, 4, 2.0, 38], [.4, 0, 1.1, 0, 5, 3.4, 38]); label(t, 'X-rays', (.55, -.1, .55), 330, 60, wt('rays', a), b)
+def a(t, a, b): k = sm(t, wt('bursts', a)-.5, wt('bursts', a)+.6); tubeset(t, 1, k); electrons(t, 1, 1.7); shot(t, a, b, [.4, 0, 1.4, 12, 4, 2.0, 38], [.4, 0, 1.1, 0, 5, 3.4, 38]); label(t, 'X-rays', (.55, -.1, .55), 330, 60, wt('bursts', a)+.6, b)
 @sh(129.1)
 def a(t, a, b):
     mach(t, -1.9, beam=0); hide(G.m.belt.root, True); k = sm(t, wt('thin', a)-.2, wt('thin', a)+.5); G.m.beam(1 if k > .3 else 0); paint(G.m.slit, M(OR, .4, emi=2)); shot(t, a, b, [0, -.28, .6, -34, 30, 1.0, 36], [0, -.2, .75, -26, 20, 1.35, 36]); tag(t, 'STEP 3: THE FAN BEAM', a+.1, b); label(t, 'Narrow slot', (0, -.285, .63), 300, -150, wt('slot', a)-.3, b)

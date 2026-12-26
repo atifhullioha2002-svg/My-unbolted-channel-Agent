@@ -107,7 +107,7 @@ def b_tube():
         for q in (-1, 1): cyl((q*1.95, 0, 0), .3, .22, M('58626e', .35, .5), ax, e); box((q*1.95, 0, -.85), (.2, .5, 1.3), '33486f', .02, parent=e)
         cyl((-1.3, 0, 0), .1, 1.1, M(ST, .3, .8), ax, e); lathe([(.1, -.1), (.24, -.02), (.26, .16), (.2, .16), (.16, .0), (0, 0)], M('8d97a3', .3, .8), (-.72, 0, 0), ax, e)
         G.fil = tube([(-.62+.0*i, .11*math.cos(i*.9)*.35, -.12+.24*i/30) for i in range(31)], .014, M('ff9a3c', .5, emi=6), e); G.filc = tube([(-.62, .11*math.cos(i*.9)*.35, -.12+.24*i/30) for i in range(31)], .0135, M('6b5a50', .5), e)
-        cyl((1.25, 0, 0), .16, 1.2, M('b5703a', .3, .9), ax, e); poly([(.42, -.26, -.26), (.42, .26, -.26), (.72, .26, .26), (.72, -.26, .26)], M('aeb6bf', .3, .8), e, .12); G.tgt = noshadow(ball((.52, 0, -.02), .09, M('ffb060', .5, emi=8), e, (.5, 1, 1)))
+        cyl((1.262, 0, 0), .16, 1.176, M('b5703a', .3, .9), ax, e); poly([(.42, -.26, -.26), (.42, .26, -.26), (.72, .26, .26), (.72, -.26, .26)], M('aeb6bf', .3, .8), e, .12); G.tgt = noshadow(ball((.52, 0, -.02), .09, M('ffb060', .5, emi=8), e, (.5, 1, 1)))
         G.el = [noshadow(ball((0, 0, 0), .026, M('5ad1ff', .5, emi=5), e, n=8)) for _ in range(46)]; rnd = random.Random(4); G.eo = [(rnd.random(), rnd.uniform(-1, 1), rnd.uniform(-1, 1)) for _ in range(46)]
         G.xr = [mkwave('ff6a2a', .014, 70) for _ in range(7)]; G.tc = e
 BUILD['tube'] = b_tube

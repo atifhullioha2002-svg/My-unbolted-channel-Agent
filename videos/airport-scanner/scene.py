@@ -17,6 +17,9 @@ if __name__ == '__main__':
         for t in ts:
             try: draw(t, f'{A[1]}/{t:07.2f}.jpg')
             except Exception as e: import traceback; print('ERROR at', t); traceback.print_exc(limit=-3)
+    elif A[0] == 'meta':          # labels only, frames already rendered
+        for f in range(int(A[2]), int(A[3])):
+            t = f/FPS; i = max(k for k, s in enumerate(SHOTS) if s[0] <= t+1e-6); SUNRESET(); SHOTS[i][1](t, SHOTS[i][0], SHOTS[i+1][0]); json.dump(finish_overlays(), open(f'{A[1]}/f{f:05d}.json', 'w'))
     else:
         for f in range(int(A[2]), int(A[3])):
             p = f'{A[1]}/f{f:05d}.jpg'
