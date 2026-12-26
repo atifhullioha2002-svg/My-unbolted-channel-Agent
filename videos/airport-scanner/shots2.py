@@ -35,6 +35,7 @@ def a(t, a, b):
     st = wt('soak', a); m = t > st-.4; hide(G.sl['wood'], m); G.sl['steel'].location = (0, 0 if m else 6, 1.2); hide(G.sl['steel'], not m)
     slabs_r(t, (lambda i: i % 9 == 4) if m else (lambda i: i % 6 != 2), 0); shot(t, a, b, [-.1, 0, 1.2, -40, 14, 5.4, 38], [.2, 0, 1.2, -56, 12, 4.8, 38]); label(t, 'Dense steel', (0, 0, 1.92), 180, -120, st, b)
 def slabs_r(t, thru, x):
+    for r in G.r2: hide(r, True)
     for i, r in enumerate(G.r1): y, z = -.5+.2*(i % 6), .8+.38*(i//6); hide(r, False); ray(r, (-2.65, y, z), (2.3 if thru(i) else x-.05, y, z))
 @sh(79.0)
 def a(t, a, b):

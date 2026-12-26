@@ -51,10 +51,11 @@ def row(t, n):
 @sh(356.75)
 def a(t, a, b):
     n = 1+(t > a+1.4)+(t > a+2.9) if t > a+.3 else 0; n = min(n, 2); row(t, n); shot(t, a, b, [0, 1.7, .9, -38, 24, 9.6, 38], [0, 1.7, .9, -28, 22, 8.8, 38]); label(t, 'New', (0, -1.6, 1.75), -260, -90, a+.7, b)
+def lane(): use('lane'); G.nb.at((-2.0, 3.9, .835)); G.l2.bagx(-2.0); G.p2.at((-3.1, 3.1, 0)); G.p2.pose('stand', look=-.5); G.p1.at((-2.08, -.6, 0), math.pi/2-.25).pose('reach', k=1.2); G.p1.grab((-1.9, -.2, .81), (-2.03, -.05, .82))
 @sh(361.45)
-def a(t, a, b): use('lane'); G.p1.at((-2.08, -.6, 0), math.pi/2-.25).pose('reach', k=1.2); G.p1.grab((-1.9, -.2, .81), (-2.03, -.05, .82)); G.p2.pose('stand'); shot(t, a, b, [-1.6, 0, .95, 14, 22, 3.9, 36], [-1.65, 0, .95, 24, 22, 3.4, 36]); label(t, 'Laptop out', (-1.75, 0, .78), 330, 160, wt('laptop', a)-.2, b)
+def a(t, a, b): lane(); shot(t, a, b, [-1.6, 0, .95, 14, 22, 3.9, 36], [-1.65, 0, .95, 24, 22, 3.4, 36]); label(t, 'Laptop out', (-1.75, 0, .78), 330, 160, wt('laptop', a)-.2, b)
 @sh(366.3)
-def a(t, a, b): use('lane'); x = lerp(-2.0, -1.2, lin(t, a, b)); G.nb.at((x, 3.9, .835)); G.l2.bagx(x); G.p2.at((-3.1, 3.1, 0)); G.p2.pose('stand', look=-.5); shot(t, a, b, [-1.2, 3.9, 1.0, -30, 15, 4.0, 36], [-1.1, 3.9, 1.0, -22, 14, 3.5, 36]); label(t, 'Laptop in', (x, 3.8, .95), -180, -230, a+.3, b)
+def a(t, a, b): lane(); x = lerp(-2.0, -1.2, lin(t, a, b)); G.nb.at((x, 3.9, .835)); G.l2.bagx(x); G.p2.at((-3.1, 3.1, 0)); G.p2.pose('stand', look=-.5); shot(t, a, b, [-1.2, 3.9, 1.0, -30, 15, 4.0, 36], [-1.1, 3.9, 1.0, -22, 14, 3.5, 36]); label(t, 'Laptop in', (x, 3.8, .95), -180, -230, a+.3, b)
 def bod(t, turn=True, scr=True):
     use('body'); hide(G.cap, False); hide(G.bof.root, False); hide(G.bbx, True); G.bper.pose('up'); s = .95*math.sin((t % 100)*1.5) if turn else 0
     for e in G.bp: e.rotation_euler.z = s

@@ -64,7 +64,7 @@ def swab(t, close=0):
 def a(t, a, b): swab(t); shot(t, a, b, [-.15, .15, 1.15, 26, 20, 2.5, 38], [-.15, .1, 1.12, 14, 24, 1.7, 38]); label(t, 'Test cloth', G.sw.location, 330, 120, wt('small', a)-.2, b)
 @sh(274.05)
 def a(t, a, b):
-    use('insp'); scrn(0 if t < 275.8 else 1 if t < 279.3 else 2); G.io.pose('reach', k=.5); G.io.at((.4, .8, 0)); hide(G.sw, False); G.sw.location = (.75, -.13, .965); [hide(p, True) for p in G.pt]
+    use('insp'); scrn(0 if t < 275.8 else 1 if t < 279.3 else 2); G.ib.at((-.35, 0, 1.0)); G.io.pose('reach', k=.5); G.io.at((.4, .8, 0)); hide(G.sw, False); G.sw.location = (.75, -.13, .965); [hide(p, True) for p in G.pt]
     for i, p in enumerate(G.pt): q = (t*.6+i*.137) % 1; hide(p, t < wt('tiny', a)-.4); p.location = (.75+.05*math.sin(i*2.4)*(1+q), -.17-.02*math.cos(i), .985+q*.16)
     shot(t, a, b, [.75, 0, 1.05, -26, 16, 1.7, 36], [.75, -.05, 1.03, -14, 14, 1.1, 36]); label(t, 'Tiny chemical traces', (.75, -.17, 1.0), -420, 150, wt('tiny', a), b)
 def lerpv(a, b, k): return Vector(a).lerp(Vector(b), k)

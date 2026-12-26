@@ -3,6 +3,7 @@ from worlds3 import *
 from night import *
 def zoomc(t, op, glow=0, lift=0):
     use('case'); light(d=(-.4, -.6, .8), e=5.0, amb=.95); G.clid.rotation_euler.x = -1.9*op; G.rad.location.z = .1+lift; hide(G.glow, not glow)
+    c = G.rad.children[0]; G.rad0 = getattr(G, 'rad0', None) or c.material_slots[0].material; c.material_slots[0].material = G.rad0
 @sh(41.95)
 def a(t, a, b): zoomc(t, sm(t, a+.4, a+2.4)); shot(t, a, b, [0, .05, .08, -28, 26, 2.0, 34], [0, 0, .1, -16, 36, 1.3, 34])
 @sh(46.0)

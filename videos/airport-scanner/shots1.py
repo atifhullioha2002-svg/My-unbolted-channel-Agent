@@ -16,7 +16,9 @@ def a(t, a, b):
 def ghost(t, cut=True):
     use('mach'); G.m.cut(cut, cut); hide(G.m.belt.root, False); hide(G.mb.root, True); hide(G.gb.root, False); G.m.bagx(9); G.m.belt.roll(0); hide(G.m.back, False); G.m.root.location = (0, 0, 0)
     for r in G.ray: hide(r, True)
-    G.m.lit(lambda k: False)
+    G.m.lit(lambda k: False); m = G.m
+    for g in (m.front, m.hf, m.top, m.ht, m.back): g.location = (0, 0, 0)          # nothing stays from an earlier shot
+    m.__dict__.setdefault('slit0', m.slit.material_slots[0].material); paint(m.slit, m.slit0)
 @sh(14.9)
 def a(t, a, b):
     ghost(t); G.m.beam(1); G.gb.at((0, 0, .835)); shot(t, a, b, [0, 0, .9, -16, 24, 1.5, 36], [0, .03, .95, 8, 16, 1.25, 36])
@@ -41,7 +43,7 @@ def b_ct():
         stage('ct', 'airport', h=2.0, rot=-30, at=(0, -3)); G.ct = CT(); G.cb = Bag(col='c9402f'); G.cg = Bag(ghostly=True); G.cgi = items(False, G.cg.root)
 BUILD['ct'] = b_ct
 def ct(t, x=None, cut=True, g=False):
-    use('ct'); x = -.25+.1*math.sin(t) if x is None else x; hide(G.ct.ends, False); [hide(e, False) for _, e in G.ct.cur]; G.cb.root.scale = (1, 1, 1); G.ct.cut(cut); hide(G.cb.root, g); hide(G.cg.root, not g); (G.cg if g else G.cb).at((x, 0, .835)); G.ct.bagx(x); G.ct.belt.roll(x)
+    use('ct'); x = -.25+.1*math.sin(t) if x is None else x; hide(G.ct.ends, False); [hide(e, False) for _, e in G.ct.cur]; G.cb.root.scale = (1, 1, 1); G.ct.cut(cut); G.ct.spin(0); hide(G.cb.root, g); hide(G.cg.root, not g); (G.cg if g else G.cb).at((x, 0, .835)); G.ct.bagx(x); G.ct.belt.roll(x)
 @sh(39.35)
 def a(t, a, b):
     use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'], False); [hide(G.ob.it[n], True) for n in ('keys', 'cable')]; G.ob.open(1-sm(t, a+.5, b)); shot(t, a, b, [0, .04, .02, -30, 34, 1.35, 34], [0, .02, .02, -20, 30, 1.25, 34]); label(t, 'Laptop stays in', G.ob.it['laptop'].matrix_world @ Vector((.05, -.03, .01)), 330, -170, a+.1, b-.7)
