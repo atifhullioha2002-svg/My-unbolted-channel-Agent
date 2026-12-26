@@ -33,7 +33,7 @@ def a(t, a, b): use('pic'); nl(); G.wipe(lin(t, a+.1, b-.2)); look(0, 0, .1, ler
 def a(t, a, b): tab(t, ('chz', 'pnb', 'cho'), 0); G.tb['chz'].location.x = -.75; G.tb['pnb'].location.x = 0; G.tb['cho'].location.x = .75; [tab(t, ('chz', 'pnb', 'cho'), 1) for _ in [0] if t > wt('organic', a)-.1]; shot(t, a, b, [0, 0, .85, -18, 20, 3.7, 36], [0, 0, .85, -4, 17, 3.3, 36]); tag(t, 'ORANGE = ORGANIC', wt('organic', a)-.2, b)
 @sh(225.7)
 def a(t, a, b):
-    tab(t, ('can',)); [paint(o, M('6fd98a', .45) if t > a+.7 else M('c3cad1', .25, .8)) for o in G.can]; shot(t, a, b, [.57, 0, .87, -24, 14, 1.7, 36], [.57, 0, .87, -8, 12, 1.5, 36]); tag(t, 'GREEN = MIXED, LIGHT METALS', a+.2, b); label(t, 'Aluminum', (.57, -.066, .9), 330, -150, wt('aluminum', a)-.2, b)
+    tab(t, ('can',)); [paint(o, M('6fd98a', .45) if t > a+.7 else M('c3cad1', .25, .8)) for o in G.can]; shot(t, a, b, [.57, 0, .87, -24, 14, 1.7, 36], [.57, 0, .87, -8, 12, 1.5, 36]); tag(t, 'GREEN = MIXED, LIGHT METALS', a+.2, b); label(t, 'Aluminum', (.57, -.066, .9), 250, -270, wt('aluminum', a)-.2, b)
 @sh(231.4)
 def a(t, a, b):
     tab(t, ('fst',)); [paint(c, M('3f82f0', .4) if t > a+.7 else M('b9c3cd', .25, .9)) for e in G.fst for c in e.children]; shot(t, a, b, [0, 0, .92, 14, 16, 2.3, 36], [0, 0, .92, 0, 14, 2.0, 36]); tag(t, 'BLUE = HEAVY METALS', a+.2, b); label(t, 'Steel', (.5, -.06, 1.05), 230, -130, wt('steel', a), b)
