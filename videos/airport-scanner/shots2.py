@@ -77,7 +77,7 @@ def a(t, a, b): mach(t, 0, True, True, True, 1); G.m.bagx(9); shot(t, a, b, [0, 
 @sh(112.15)
 def a(t, a, b): mach(t, -1.9); paint(G.m.srcb, M(OR, .4, emi=.7)); hide(G.m.front, True); shot(t, a, b, [0, -.2, .8, -30, 12, 3.2, 36], [0, -.3, .62, -22, 10, 1.7, 36]); tag(t, 'STEP 2: THE X-RAY TUBE', a+.1, b+.0); label(t, 'X-ray tube', (.05, -.41, .55), 280, 130, a+.9, b)
 @sh(115.15)
-def a(t, a, b): tubeset(t, sm(t, wt('throws', a)-.2, b-.2), 0); shot(t, a, b, [-.55, 0, 1.47, 40, 9, 2.3, 38], [-.4, 0, 1.47, 26, 7, 2.0, 38]); label(t, 'Heated wire', (-.62, -.05, 1.58), -190, -210, wt('heated', a), b); label(t, 'Electrons', (-.25, -.06, 1.5), 250, -230, wt('electrons', a)-.6, b)
+def a(t, a, b): k = sm(t, wt('throws', a)-.2, b-.2); tubeset(t, k, 0); shot(t, a, b, [-.55, 0, 1.47, 40, 9, 2.3, 38], [-.4, 0, 1.47, 26, 7, 2.0, 38]); label(t, 'Heated wire', (-.62, -.05, 1.58), -190, -210, wt('heated', a), b); label(t, 'Electrons', (min(-.25, 1.14*k-.62), -.06, 1.43), 250, -230, wt('electrons', a)-.6, b, hold=(-.25, -.06, 1.5))
 @sh(118.75)
 def a(t, a, b): tubeset(t, 1, 0); electrons(t, 1, 1.7); shot(t, a, b, [-.2, 0, 1.45, -8, 5, 3.0, 38], [.15, 0, 1.45, 4, 5, 2.4, 38]); label(t, 'Metal target', (.6, -.2, 1.6), 260, -220, wt('metal', a)-.7, b)
 @sh(122.15)
