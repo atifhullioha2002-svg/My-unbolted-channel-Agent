@@ -60,7 +60,7 @@ def bod(t, turn=True, scr=True):
     use('body'); hide(G.cap, False); hide(G.bof.root, False); hide(G.bbx, True); G.bper.pose('up'); s = .95*math.sin((t % 100)*1.5) if turn else 0
     for e in G.bp: e.rotation_euler.z = s
     for o in G.arc: hide(o, True)
-    hide(G.bs, not scr); hide(G.bbx, True); hide(G.bph, False); G.bof.pose('stand'); return s
+    hide(G.bs, not scr); hide(G.bbx, True); hide(G.bph, True); G.bof.pose('stand'); return s
 def bwaves(t, s, on=1):
     for i, o in enumerate(G.arc):
         q = i % 2; j = i//2; p = (t*1.1+(j % 3)/3) % 1; ang = s+q*math.pi; c = (.9*math.cos(ang), .9*math.sin(ang)); hide(o, not on); r = .08+.55*p; arc(o, c, r, ang+math.pi-.55, ang+math.pi+.55, 1.55 if j < 3 else .95)
@@ -78,9 +78,9 @@ def a(t, a, b):
 def a(t, a, b): s = bod(t, scr=False); hide(G.cap, True); bwaves(t, s); shot(t, a, b, [0, 0, 1.25, -20, 44, 7.4, 38], [0, 0, 1.25, -8, 34, 6.8, 38]); label(t, 'Sweeping panels', (.95*math.cos(G.bp[0].rotation_euler.z), .95*math.sin(G.bp[0].rotation_euler.z), 1.9), 260, -60, a+.3, b)
 @sh(387.6)
 def a(t, a, b):
-    bod(t, False, False); [hide(o, i > 3) for i, o in enumerate(G.arc)]
-    for i, o in enumerate(G.arc[:4]): p = (t*1.3+i/4) % 1; arc(o, (.13, -.1), .03+.4*p, -.5, .5, .78)
-    G.bp[0].rotation_euler.z = 1.35; G.bp[1].rotation_euler.z = 1.35; shot(t, a, b, [.08, -.05, .95, 70, 20, 2.3, 34], [.08, -.08, .88, 58, 22, 1.8, 34]); label(t, 'Phone in a pocket', (.105, -.1, .8), -330, 130, wt('phone', a)-.1, b)
+    bod(t, False, False); hide(G.bph, False); [hide(o, i > 3) for i, o in enumerate(G.arc)]
+    for i, o in enumerate(G.arc[:4]): p = (t*1.3+i/4) % 1; arc(o, (.1, -.14), .05+.4*p, -.95, .0, .79)
+    G.bp[0].rotation_euler.z = 1.35; G.bp[1].rotation_euler.z = 1.35; shot(t, a, b, [.08, -.05, .95, 70, 20, 2.3, 34], [.08, -.08, .88, 58, 22, 1.8, 34]); label(t, 'Phone in a pocket', (.099, -.141, .8), -330, 130, wt('phone', a)-.1, b)
 @sh(392.4)
 def a(t, a, b): bod(t, False); shot(t, a, b, [2.3, -1.3, 1.35, 96, 10, 2.4, 38], [2.2, -1.2, 1.4, 84, 8, 2.1, 38])
 @sh(397.8)
