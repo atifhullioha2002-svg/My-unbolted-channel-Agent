@@ -105,8 +105,8 @@ class Scanner:
             box((q*.88, 0, 1.2), (.54, .78, .04), pw, .015, parent=s.ht); box((q*.88, .37, .95), (.54, .04, .5), pw, .015, parent=s.hoods); box((q*.88, -.37, .95), (.54, .04, .5), pw, .015, parent=s.hf)
         s.cur = []
         for x in (-1.13, -.64, .64, 1.13):
-            box((x, 0, 1.18+.008), (.02, .69, .022), M('6b7278', .4, .8), .002, parent=r)
             for i in range(9): s.cur.append((x, strip((x, -.3+i*.075, 1.18), r, .45)))
+            box((0, -.0, .008), (.02, .69, .022), M('6b7278', .4, .8), .002, parent=s.cur[-5][1])
         s.belt = Belt(-2.7, 2.7, .72, .6, r)
         # inside: x-ray source low at the front, L of detectors along the back and the top
         g = s.guts; s.src = empty((0, -.33, .56), g); s.srcb = box((0, 0, -.02), (.3, .17, .17), M('58626e', .35, .5), .02, parent=s.src); s.slit = box((0, .02, .065), (.016, .1, .003), M(OR, .4, emi=.5), 0, parent=s.src)
@@ -152,8 +152,8 @@ class CT:
         for y in (-.5, .5): box((0, y, .55), (.2, .1, .3), M('77828f', .4, .5), .01, parent=r)
         s.cur = []
         for x in (-1.0, 1.0):
-            box((x, 0, 1.2+.008), (.02, .69, .022), M('6b7278', .4, .8), .002, parent=r)
             for i in range(9): s.cur.append((x, strip((x, -.3+i*.075, 1.2), r, .46)))
+            box((0, -.0, .008), (.02, .69, .022), M('6b7278', .4, .8), .002, parent=s.cur[-5][1])
     def cut(s, on=True): hide(s.front, on)
     def spin(s, a): s.ring.rotation_euler.x = a
     bagx = Scanner.bagx

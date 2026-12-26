@@ -57,7 +57,7 @@ FL = dict(
 def edge(name, h, N=240):
     """distance from the photo camera to the wall foot for N directions, measured from the photo centre, anticlockwise"""
     P = sorted(FL[name]); P = [(P[-1][0]-2000, P[-1][1])]+P+[(P[0][0]+2000, P[0][1])]; o = []
-    for i in range(N): x = (1000-2000*i/N) % 2000; y = float(np_i(x, [p[0] for p in P], [p[1] for p in P])); o.append(h/math.tan(math.radians((y-500)*.18)))
+    for i in range(N): x = (1000-2000*i/N) % 2000; y = max(537., float(np_i(x, [p[0] for p in P], [p[1] for p in P]))); o.append(h/math.tan(math.radians((y-500)*.18)))
     return o
 from real import np_interp as np_i
 sc.eevee.shadow_pool_size = '256'; sc.eevee.fast_gi_method = 'GLOBAL_ILLUMINATION'; sc.eevee.fast_gi_resolution = '4'; sc.eevee.fast_gi_distance = 8; sc.eevee.fast_gi_thickness_near = .25
