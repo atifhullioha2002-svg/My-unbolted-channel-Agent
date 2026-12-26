@@ -21,10 +21,10 @@ def ghost(t, cut=True):
 def a(t, a, b):
     ghost(t); G.m.beam(1); G.gb.at((0, 0, .835)); shot(t, a, b, [0, 0, .9, -16, 24, 1.5, 36], [0, .03, .95, 8, 16, 1.25, 36])
 @sh(19.25)
-def a(t, a, b): use('pic'); nl(); G.wipe(sm(t, wt('made', a)-1.3, wt('made', a)+.5)); shot(t, a, b, [0, 0, .1, 6, 3, 4.6, 42], [.1, 0, .15, -4, 3, 3.6, 42]); label(t, 'Metal', (.62, -.01, .75), 190, -10, wt('made', a)+.2, b)
+def a(t, a, b): use('pic'); nl(); G.wipe(sm(t, wt('made', a)-1.3, wt('made', a)+.5)); shot(t, a, b, [0, 0, .1, 6, 3, 4.6, 42], [.1, 0, .15, -4, 3, 3.6, 42])
 @sh(25.0)
 def a(t, a, b):
-    k = sm(t, a, a+1.6); hall(t, -1.9, 0); G.b.at((-1.9, lerp(-.28, 0, k), lerp(1.02, .835, k))); hide(G.q[0].root, True); hide(G.pax.root, False); G.pax.at((-1.9, lerp(-.95, -.88, k), 0), math.pi/2).pose('reach', k=.95); shot(t, a, b, [-1.7, -.1, 1.05, -58, 14, 3.1, 36], [-1.6, 0, 1.0, -34, 14, 2.9, 36])
+    k = sm(t, a, a+1.6); hall(t, -1.9, 0); G.b.at((-1.9, lerp(-.28, 0, k), lerp(1.02, .835, k))); hide(G.q[0].root, True); hide(G.pax.root, False); G.pax.at((-1.9, lerp(-.95, -.88, k), 0), math.pi/2).pose('reach', k=.95-.8*sm(t, a+1.5, a+2.5)); shot(t, a, b, [-1.65, -.2, 1.12, -60, 13, 4.3, 36], [-1.6, -.2, 1.12, -38, 13, 4.0, 36])
 @sh(28.1)
 def a(t, a, b): tubeset(t, 1, 1); shot(t, a, b, [0, 0, 1.35, -14, 6, 4.6, 40], [.2, 0, 1.3, 8, 6, 3.8, 40])
 def tubeset(t, e, x, hot=1):
