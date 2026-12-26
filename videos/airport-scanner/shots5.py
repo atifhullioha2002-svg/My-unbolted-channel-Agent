@@ -65,7 +65,7 @@ def a(t, a, b): lab(t, 0, 0); G.ro_.at((-.9, -.9, 0), math.pi/2).pose('reach', k
 @sh(525.3)
 def a(t, a, b): lab(t, 0, t > wt('glowed', a)-.3); G.ro_.at((-2.25, .0, 0), 0).pose('stand'); shot(t, a, b, [-1.1, 0, 1.3, -26, 10, 2.5, 38], [-1.0, 0, 1.3, -12, 9, 2.0, 38]); label(t, 'Glass tube', (-.8, -.1, 1.38), 300, -190, wt('glass', a)-.1, b); label(t, 'Wilhelm Röntgen', (-2.2, -.1, 1.62), -60, -190, a+.4, wt('experimenting', a)+.4) if 0 else None
 @sh(532.0)
-def a(t, a, b): g = sm(t, wt('glowing', a)-.4, wt('glowing', a)+.3) > .5; lab(t, 1, 1, g); G.ro_.at((-.2, -1.0, 0), .5).pose('stand', look=.1); shot(t, a, b, [.7, 0, 1.2, -22, 12, 5.4, 40], [.8, 0, 1.2, -26, 11, 5.8, 40]); label(t, 'Glowing screen', (2.57, -.2, 1.5), -120, -230, wt('screen', a)-.1, wt('even', a)); label(t, 'Covered tube', (-.6, -.2, 1.4), 120, -260, wt('tube', a)-.1, b)
+def a(t, a, b): g = sm(t, wt('glowing', a)-.4, wt('glowing', a)+.3) > .5; lab(t, 1, 1, g); G.ro_.at((-.2, -1.0, 0), .5).pose('stand', look=.1); shot(t, a, b, [.7, 0, 1.2, -22, 12, 5.4, 40], [.8, 0, 1.2, -26, 11, 5.8, 40]); label(t, 'Fluorescent screen', (2.57, -.2, 1.5), -120, -230, wt('screen', a)-.1, wt('even', a)); label(t, 'Covered tube', (-.6, -.2, 1.4), 120, -260, wt('tube', a)-.1, b)
 @sh(537.45)
 def a(t, a, b): lab(t, 1, 1, 1, sm(t, a, a+1.2)); G.ro_.at((-2.4, .2, 0), 0).pose('stand'); shot(t, a, b, [.8, 0, 1.25, -8, 9, 4.8, 40], [.9, 0, 1.25, 4, 8, 4.4, 40]); label(t, 'Invisible rays', (1.0, 0, 1.36), 80, -260, wt('invisible', a)-.1, b)
 @sh(541.05)
