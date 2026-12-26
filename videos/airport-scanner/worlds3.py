@@ -73,11 +73,10 @@ def b_law():
 BUILD['law'] = b_law
 def b_bhs():
     with world('bhs'):
-        floor('bf', M('8b939c', .6)); noshadow(box((0, 6, 3), (50, .2, 7), 'a9b3bc', 0)); [box((x*4, 5.7, 3), (.3, .3, 6), '7a8794', .02) for x in range(-5, 6)]; G.xs = []; G.bl = []
+        stage('bhs', 'ware', h=3.2, rot=-112, at=(0, -3)); G.xs = []; G.bl = []
         for i, y in enumerate((0, 2.9)): c = CT(); c.root.location = (0, y, 0); G.xs.append(c); b = Belt(-9, 9, .72, .6); b.root.location.y = y; G.bl.append(b)
         G.bs_ = []; rnd = random.Random(3); C = ['c9402f', '3b9d8f', '4a4f59', '2f6fb5', 'e0a63a', '7a5bb0', '27303c', 'c85d8a']
         for i in range(22): b = Bag(col=C[i % 8]); b.root.scale = (1, 1, 1.25); G.bs_.append(b)
-        for x in range(-4, 5): box((x*4, 1.45, 5.6), (.2, 9, .2), '7a8794', .01); noshadow(box((x*4+2, 1.45, 5.4), (.3, 6, .06), WG('fff4dc', .9), 0))
 BUILD['bhs'] = b_bhs
 def bhs(t):
     use('bhs'); [(hide(c.root, False), c.cut(False)) for c in G.xs]
@@ -89,15 +88,13 @@ def bhs(t):
         for cx, e in G.xs[j].cur: d = min(abs(x-cx) if x > cx-.36 else 9 for x in xs); e.rotation_euler.y = -1.15*max(0, 1-d/.36)
 def b_lab():
     with world('lab'):
-        box((0, 0, -.05), (12, 9, .1), M('6b4327', .6), 0); [box((0, -4+i*.4, .001), (12, .012, .004), '4a2d19', 0) for i in range(21)]; noshadow(box((0, 3.2, 2), (14, .2, 4.4), '6f7f6b', 0)); box((0, 3.08, .5), (14, .06, 1.0), '5a3a22', .01); noshadow(box((-5, 0, 2), (.2, 9, 4.4), '6f7f6b', 0)); noshadow(box((5.6, 0, 2), (.2, 9, 4.4), '6f7f6b', 0))
+        stage('lab', 'old', h=2.5, rot=30, at=(0, -3))
         def table(x, w): box((x, 0, .82), (w, .85, .06), '7a4b2a', .01); [box((x+q*(w/2-.08), r*.35, .4), (.07, .07, .8), '5e3a20', .01) for q in (-1, 1) for r in (-1, 1)]
         table(-1.0, 1.9); table(2.6, .9); ax = (0, math.pi/2, 0); g = empty((-1.0, 0, 1.28)); G.gt = g
         noshadow(lathe([(0, -.42), (.045, -.41), (.05, -.3), (.1, -.05), (.16, .25), (.15, .36), (.07, .43), (0, .44)], GLASSY('d8efe8', .16), rot=ax, parent=g)); G.gl = noshadow(lathe([(0, -.3), (.04, -.28), (.08, -.05), (.13, .25), (.11, .34), (0, .39)], M('7dffb0', .5, emi=.9, a=.35), rot=ax, parent=g)); [cyl((q*.3, 0, -.24), .016, .42, '3a2a1c', parent=g) for q in (-1, 1)]; box((0, 0, -.42), (.8, .2, .03), '3a2a1c', .005, parent=g)
         G.cov = box((0, 0, .0), (1.0, .4, .42), M('15171c', .9), .01, parent=g); box((-1.65, .18, .99), (.4, .3, .28), M('7a4b2a', .5), .008); [cyl((-1.75+q*.18, .18, 1.2), .03, .12, M('c99a3f', .3, .9)) for q in (0, 1)]; [tube([(-1.75+.18*q, .18, 1.26), (-1.6+.18*q, .1, 1.42-.1*q), (-1.42, .05*q, 1.35), (-1.42+q*.8, 0, 1.29)], .008, 'b5652e') for q in (0, 1)]
         G.sc_ = empty((2.6, 0, 1.32)); box((0, 0, 0), (.04, .7, .75), '3a2a1c', .01, parent=G.sc_); G.scg = noshadow(box((-.025, 0, 0), (.01, .62, .67), M('8dffb0', .6, emi=.9), 0, parent=G.sc_)); G.scd = noshadow(box((-.025, 0, 0), (.01, .62, .67), M('7f8f80', .8), 0, parent=G.sc_)); box((0, 0, -.42), (.3, .4, .1), '3a2a1c', .01, parent=G.sc_)
         G.lr = [noshadow(tube([(-.5, 0, 0), (2.55, 0, 0)], .008, M('ff6a2a', .5, emi=2))) for _ in range(9)]; G.ro_ = Person(3, (-1.0, -1.0, 0), math.pi/2, dress='2a2c33', beard=True)
-        for i in range(5): box((.3+i*.32, 3.0, 1.75), (.22, .1, .3+.05*(i % 3)), ['8d3b52', '2f4a6d', '7a5a2a', '3f5a44', '5c3a5e'][i], .01); 
-        box((.95, 2.98, 1.55), (1.9, .25, .05), '5a3a22', .01)
         G.Xt = empty((1.0, .6, 1.58)); [noshadow(box((0, q*.002, 0), (.16, .11, .84), M('ff6a2a', .5, emi=.95), .006, (0, q*.62, 0), G.Xt)) for q in (-1, 1)]
 BUILD['lab'] = b_lab
 def lab(t, cover=1, glow=1, scr=0, rays=0, X=0):
@@ -105,7 +102,7 @@ def lab(t, cover=1, glow=1, scr=0, rays=0, X=0):
     for i, o in enumerate(G.lr): y, z = (i % 3-1), (i//3-1); hide(o, rays <= 0); ray(o, (-.5, y*.08, 1.3+z*.08), (lerp(-.5, 2.56, rays), lerp(y*.08, y*.27, rays), lerp(1.3+z*.08, 1.32+z*.28, rays)))
 def b_73():
     with world('y73'):
-        floor('f73', TILE('d9b98a', 'b08a5a', .8, .4)); noshadow(box((4, 4.5, 2), (60, .2, 4.6), 'd8c49a', 0)); [noshadow(box((4, 4.38, .7+i*.22), (60, .03, .2), ['c8643a', 'e0a63a', '7a4b2a'][i], 0)) for i in range(3)]
+        stage('y73', 'subway', h=2.4, rot=-79, at=(0, -1))
         for q in (-1, 1): box((.0, q*.48, 1.08), (.55, .16, 2.16), 'b7a98a', .03); box((-.28, q*.48, 1.3), (.012, .1, 1.3), 'c8643a', .01)
         box((0, 0, 2.2), (.55, 1.12, .2), 'b7a98a', .03); G.b73 = noshadow(box((0, 0, 2.2), (.565, .3, .07), WG('48d08a', .9), .01)); s = G.o73 = Belt(-1.9, 1.9, .72, .6); s.root.location.y = 1.75
         G.x73 = empty((0, 1.75, 0)); m = 'c9bd9f'; box((0, .4, 1.0), (1.3, .08, 1.0), m, .03, parent=G.x73); box((0, -.4, 1.0), (1.3, .08, 1.0), m, .03, parent=G.x73); box((0, 0, 1.45), (1.34, .9, .14), m, .03, parent=G.x73); box((0, 0, .32), (1.3, .86, .6), m, .03, parent=G.x73); box((0, -.445, 1.2), (1.3, .012, .1), 'c8643a', 0, parent=G.x73); [box((0+q*.5, -.44, 1.0), (.1, .02, .1), '3a3228', .02, parent=G.x73) for q in (0,)]

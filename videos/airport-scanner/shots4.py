@@ -8,7 +8,7 @@ def a(t, a, b): ct(t, lerp(-.5, .1, lin(t, a, b)), g=True); G.ct.spin(t*3.2); sh
 def a(t, a, b): ct(t, -2.4+(t-a)*.35, cut=False); G.ct.spin(0); shot(t, a, b, [-.4, 0, 1, -34, 13, 6.0, 36], [-.4, 0, 1, -22, 12, 5.2, 36]); card(t, 'CT', 'Computed Tomography', 'scans from every direction', wt('computed', a)-.5, b)
 def b_hosp():
     with world('hosp'):
-        floor('hf', TILE('d5dee0', 'b9c6c9', .8, .3)); noshadow(box((0, 4, 2), (24, .2, 5), 'cfe0df', 0)); noshadow(box((0, 3.88, 1.1), (24, .05, .1), '8fb9b6', 0)); g = empty((0, .6, 1.15)); lathe([(.42, -.32), (1.0, -.38), (1.1, -.28), (1.1, .28), (1.0, .38), (.42, .32), (.42, -.32)], M('f3f6f8', .3), rot=(math.pi/2, 0, 0), parent=g, n=56); G.hr = empty((0, 0, 0), g); lathe([(.4, -.05), (.42, -.05), (.42, .05), (.4, .05), (.4, -.05)], M('4a5a6c', .4), rot=(math.pi/2, 0, 0), parent=G.hr, n=48)
+        stage('hosp', 'ward', h=2.6, rot=-45, at=(0, -1.8)); g = empty((0, .6, 1.15)); lathe([(.42, -.32), (1.0, -.38), (1.1, -.28), (1.1, .28), (1.0, .38), (.42, .32), (.42, -.32)], M('f3f6f8', .3), rot=(math.pi/2, 0, 0), parent=g, n=56); G.hr = empty((0, 0, 0), g); lathe([(.4, -.05), (.42, -.05), (.42, .05), (.4, .05), (.4, -.05)], M('4a5a6c', .4), rot=(math.pi/2, 0, 0), parent=G.hr, n=48)
         box((0, .6, .12), (1.7, .7, .24), 'dfe6ea', .04); G.hb = empty((0, 0, 0)); box((0, -.6, .86), (.46, 2.2, .07), 'eef2f5', .03, parent=G.hb); box((0, -1.1, .42), (.4, .9, .8), 'c9d3da', .05); p = Person(3, (0, 0, 0), 0, parent=G.hb); p.root.rotation_euler = (0, -math.pi/2, -math.pi/2); p.root.location = (0, -1.5, 1.02); p.pose()
 BUILD['hosp'] = b_hosp
 @sh(291.4)

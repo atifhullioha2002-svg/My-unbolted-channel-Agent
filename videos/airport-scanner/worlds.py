@@ -2,6 +2,8 @@ from sets import *
 from real import *
 from human import *
 from props import *
+from stage import *
+from folk import *
 class G: pass
 def floor(n, mt, size=30, z=0): return ob(mesh(n+str(size), lambda bm: bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=size)), mt, (0, 0, z))
 HALLF = lambda: TILE('c4c8cb', '9ba2a8', 1.2, .28)
@@ -20,7 +22,7 @@ import sets; _scr_ = sets._scr
 # ---- main hall: two classic lanes, officers, queue
 def b_hall():
     with world('hall'):
-        hall_shell(); s = G.s = Scanner(); G.s2 = Scanner(accent='1ea0a8'); G.s2.root.location = (0, 3.7, 0); G.s2.bagx(9)
+        stage('hall', 'airport', h=2.0, rot=0, at=(1, -3)); s = G.s = Scanner(); G.s2 = Scanner(accent='1ea0a8'); G.s2.root.location = (0, 3.7, 0); G.s2.bagx(9)
         G.b = Bag(); G.b2 = Bag(col='3b9d8f').at((1.95, 3.7, .835)); G.q = [Person(i, (-3.6-i*.85, -1.25+.12*(i % 2), 0), 0) for i in range(6)]
         for i, c in enumerate(['2f6fb5', 'e0a63a', '4a4f59', '7a5bb0', '3b9d8f', '27303c']): b = Bag(col=c); b.root.location = (-4.0-i*.85, -1.7, .3); b.root.rotation_euler = (0, -math.pi/2, 0)
         for i in range(5): Person(i+2, (-3.7-i*.9, 2.4+.1*(i % 2), 0), 0)
@@ -40,16 +42,15 @@ BUILD['hall'] = b_hall
 # ---- machine alone on the hall floor, all cut views
 def b_mach():
     with world('mach'):
-        floor('mf', HALLF()); G.m = Scanner(); G.mb = Bag(); G.gb = Bag(ghostly=True); G.gi = items(False, G.gb.root); G.ray = []
+        stage('mach', 'airport', h=2.0, rot=70, at=(0, -3)); G.m = Scanner(); G.mb = Bag(); G.gb = Bag(ghostly=True); G.gi = items(False, G.gb.root); G.ray = []
         for i in range(12): G.ray.append(noshadow(tube([(0, 0, 0), (0, 0, 1)], .004, M('ff8a3c', .5, emi=3))))
-        for y in (7,): noshadow(box((0, y+4, 3), (60, .3, 6), 'dfe3e6', 0))
 BUILD['mach'] = b_mach
 def b_open():
-    with world('open'): box((0, 0, -.14), (7, 7, .06), M('6f7479', .4), 0); G.ob = Bag(full=True)
+    with world('open'): stage('open', 'airport', h=2.0, rot=-100, at=(0, -2), z=-1.03); box((0, 0, -.14), (2.6, 1.3, .06), M('b9bec3', .34, .9), .012); [box((q*1.2, r*.55, -.6), (.05, .05, .86), M('8f959b', .35, .9), .006) for q in (-1, 1) for r in (-1, 1)]; G.ob = Bag(full=True)
 BUILD['open'] = b_open
 # ---- big picture wall
 def b_pic():
-    with world('pic'): floor('pf', M('1a2438', .5), 20, -1.15); noshadow(box((0, 3.2, 1), (30, .2, 8), M('1f2c46', .8), 0)); G.pic = screen((0, 0, .08), 3.2, WIPE('x_top_gray.jpg', 'x_top.jpg', 'wipe'))
+    with world('pic'): stage('pic', 'dance', h=1.8, rot=-60, at=(0, -3), z=-1.45); [box((q*.9, .1, -1.1), (.07, .05, .8), M('2a2d31', .4, .8), .01) for q in (-1, 1)]; [box((q*.9, .1, -1.43), (.1, .7, .04), M('2a2d31', .4, .8), .01) for q in (-1, 1)]; G.pic = screen((0, 0, .08), 3.2, WIPE('x_top_gray.jpg', 'x_top.jpg', 'wipe'))
 BUILD['pic'] = b_pic
 # ---- navy diagram room with floor grid
 navy = studio
@@ -180,14 +181,14 @@ def tab(t, show, orange=0.):
 # ---- inspection table in the hall, swab and trace machine
 def b_insp():
     with world('insp'):
-        hall_shell(); box((0, 0, .86), (2.6, .95, .06), M('c9d0d7', .3, .5), .02); [box((q*1.15, r*.36, .42), (.07, .07, .84), M(ST, .35, .6), .01) for q in (-1, 1) for r in (-1, 1)]
+        stage('insp', 'airport', h=2.0, rot=-150, at=(0, -3)); box((0, 0, .86), (2.6, .95, .06), M('c9d0d7', .3, .5), .02); [box((q*1.15, r*.36, .42), (.07, .07, .84), M(ST, .35, .6), .01) for q in (-1, 1) for r in (-1, 1)]
         G.ib = Bag(); G.ib.at((-.35, 0, 1.0)); G.io = Person(1, (-.3, .78, 0), -math.pi/2, officer=True); G.ip = Person(2, (-.6, -1.35, 0), math.pi/2)
         G.sw = box((0, 0, 0), (.075, .05, .006), 'fbfbf8', .002); G.td = empty((.75, .05, .89)); box((0, .05, .17), (.42, .4, .34), WH, .05, parent=G.td, seg=4); box((0, -.156, .24), (.3, .01, .14), M('123a5c', .2, emi=.3), .01, parent=G.td); box((0, -.17, .07), (.16, .04, .03), DK, .005, parent=G.td); G.tl = ball((.16, -.155, .12), .014, M('35d07f', .5, emi=2), G.td)
         text('CLEAR', (0, -.163, .24), .06, M('8dffb8', .5, emi=2), parent=G.td); s = Scanner(); s.root.location = (-4.2, 4.6, 0); s.bagx(9); G.pt = [ball((0, 0, 0), .0035, M('ffcf4a', .5, emi=2), n=8) for _ in range(26)]
 BUILD['insp'] = b_insp
 def b_desk():
     with world('desk'):
-        hall_shell(); box((0, 0, .76), (1.9, .8, .05), 'e4e7ea', .015); [box((q*.88, 0, .37), (.05, .7, .74), 'c4cad0', .01) for q in (-1, 1)]; G.ds = Person(3, (0, -.72, 0), math.pi/2, officer=True); cyl((0, -.76, .42), .24, .07, DK, bev=.02); cyl((0, -.76, .2), .03, .4, DK); cyl((0, -.76, .02), .26, .04, DK)
+        stage('desk', 'airport', h=2.0, rot=-40, at=(0, -3)); box((0, 0, .76), (1.9, .8, .05), 'e4e7ea', .015); [box((q*.88, 0, .37), (.05, .7, .74), 'c4cad0', .01) for q in (-1, 1)]; G.ds = Person(3, (0, -.72, 0), math.pi/2, officer=True); cyl((0, -.76, .42), .24, .07, DK, bev=.02); cyl((0, -.76, .2), .03, .4, DK); cyl((0, -.76, .02), .26, .04, DK)
         monitor((-.36, .12, 1.12), 'x_top.jpg', w=.66, h=.371); monitor((.36, .12, 1.12), 'x_side.jpg', w=.66, h=.371); box((0, -.22, .795), (.46, .16, .02), DK, .006); s = Scanner(accent='1ea0a8'); s.root.location = (.6, 3.2, 0); s.bagx(9)
         G.rb = [noshadow(box(p, z, M('ff2b1f', .5, emi=1), 0)) for p, z in [((-.266, .098, 1.288), (.156, .004, .006)), ((-.266, .098, 1.168), (.156, .004, .006)), ((-.341, .098, 1.228), (.006, .004, .126)), ((-.191, .098, 1.228), (.006, .004, .126))]]
 BUILD['desk'] = b_desk

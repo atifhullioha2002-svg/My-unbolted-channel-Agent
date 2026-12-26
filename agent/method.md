@@ -10,3 +10,9 @@ Known from its post:
 - One subject followed around one ride, about 8 to 9 minutes, 10 chapters of 30 to 90 seconds.
 - Order: a question that surprises (No engine?), the basic physics, the machine part by part along the ride, how it stays safe, one real accident (The Smiler, 2015) near three quarters, then the history (first roller coasters).
 - Description: two-line hook as a question, one paragraph on what is followed, CHAPTERS, a line saying the 3D scenes are simplified, like and subscribe, 3 hashtags. 12 tags. Category 27 (Education), public, not made for kids.
+
+## Quality rule (owner, 26 Dec 2026)
+
+The aim is the best possible visuals. For every video, before building: search the internet for better tools, models, textures and 360 photos, install what helps and use it, without waiting for the owner to name one. Check the licence (free for commercial use), take it from its official source, test it on one frame against the current look, and keep it only if it is better. Never paid services, never keys in files.
+
+Quality standard: the owner's "World Largest Telescope" video: real 360 photo light (Poly Haven HDRI), scanned surfaces and props, soft shadows. Built further in `videos/airport-scanner/`: `prep_stage.py` + `stage.py` stand a real 360 photo of a place around the scene, `fetch.py` gets the free files, RIFE makes the in-between frames.

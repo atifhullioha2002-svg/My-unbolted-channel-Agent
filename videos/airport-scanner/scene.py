@@ -22,7 +22,7 @@ def draw(t, path):
 def lod(D, vis):
     from human import HAIRS
     for n, ((a, b, p), v) in enumerate(zip(HAIRS, vis)): near = D.get(n, 99) < 3.4; a.hide_render = not (v and near); b.hide_render = not v or near
-def SUNRESET(): light(); cd.dof.use_dof = False
+def SUNRESET(): kit.light(); cd.dof.use_dof = False
 if __name__ == '__main__':
     os.makedirs(A[1], exist_ok=True)
     if A[0] == 'still':

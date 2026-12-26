@@ -21,12 +21,12 @@ def ct3(t, rz, tilt=0, shell=1, lift=0, solo=None):
 # old lane next to a new lane
 def b_lane():
     with world('lane'):
-        hall_shell(); G.l1 = Scanner(); G.l2 = CT(); G.l2.root.location = (0, 3.9, 0); G.l1.bagx(9); G.l2.bagx(9); G.lt = tray((-1.75, 0, .72)); lp = empty((-1.75, 0, .785)); box((0, 0, 0), (.36, .25, .022), M('262a31', .35), .008, parent=lp); box((0, 0, .011), (.07, .045, .002), 'dfe5ea', 0, parent=lp)
+        stage('lane', 'airport', h=2.0, rot=36, at=(0, -2)); G.l1 = Scanner(); G.l2 = CT(); G.l2.root.location = (0, 3.9, 0); G.l1.bagx(9); G.l2.bagx(9); G.lt = tray((-1.75, 0, .72)); lp = empty((-1.75, 0, .785)); box((0, 0, 0), (.36, .25, .022), M('262a31', .35), .008, parent=lp); box((0, 0, .011), (.07, .045, .002), 'dfe5ea', 0, parent=lp)
         Bag().at((-2.4, 0, .835)); G.nb = Bag(col='3b9d8f').at((-1.9, 3.9, .835)); G.p1 = Person(2, (-1.9, -.85, 0), math.pi/2); G.p2 = Person(0, (-2.0, 3.0, 0), math.pi/2); Person(4, (.6, .95, 0), -math.pi/2, officer=True)
 BUILD['lane'] = b_lane
 def b_row():
     with world('row'):
-        hall_shell(); G.ro = []; G.rn = []
+        stage('row', 'airport', h=2.4, rot=-115, at=(0, -2)); G.ro = []; G.rn = []
         for i in range(3): s = Scanner(); s.root.location = (0, i*2.9-1, 0); s.bagx(9); G.ro.append(s); c = CT(); c.root.location = (0, i*2.9-1, 0); c.bagx(9); G.rn.append(c)
         G.cmpb = Bag(col='4a4f59'); hide(G.cmpb.root, True)
 BUILD['row'] = b_row
@@ -47,7 +47,7 @@ def b_us():
 BUILD['us'] = b_us
 def b_body():
     with world('body'):
-        hall_shell(); cyl((0, 0, .04), 1.05, .08, 'dfe4e8', bev=.02, n=48); G.cap = cyl((0, 0, 2.42), 1.05, .16, 'eef1f4', bev=.03, n=48); G.bp = []
+        stage('body', 'airport', h=2.0, rot=175, at=(0, -2)); cyl((0, 0, .04), 1.05, .08, 'dfe4e8', bev=.02, n=48); G.cap = cyl((0, 0, 2.42), 1.05, .16, 'eef1f4', bev=.03, n=48); G.bp = []
         for q in (0, 1):
             e = empty((0, 0, 1.2)); G.bp.append(e); lathe([(.92, -1.1), (.98, -1.1), (.98, 1.1), (.92, 1.1), (.92, -1.1)], M('3d4b60', .35), parent=e, n=10, a0=-.42+q*math.pi, a1=.42+q*math.pi); x = 1-2*q
             box((x*.91, 0, 0), (.02, .1, 2.0), M(OR, .4), .005, parent=e)

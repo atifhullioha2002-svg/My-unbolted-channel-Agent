@@ -38,7 +38,7 @@ def a(t, a, b):
 def a(t, a, b): ct(t); G.ct.spin(t*2.6); shot(t, a, b, [0, 0, 1, -46, 14, 5.2, 34], [0, 0, 1, -30, 12, 4.2, 34])
 def b_ct():
     with world('ct'):
-        floor('cf', HALLF()); noshadow(box((0, 11, 3), (60, .3, 6), 'dfe3e6', 0)); G.ct = CT(); G.cb = Bag(col='c9402f'); G.cg = Bag(ghostly=True); G.cgi = items(False, G.cg.root)
+        stage('ct', 'airport', h=2.0, rot=-30, at=(0, -3)); G.ct = CT(); G.cb = Bag(col='c9402f'); G.cg = Bag(ghostly=True); G.cgi = items(False, G.cg.root)
 BUILD['ct'] = b_ct
 def ct(t, x=None, cut=True, g=False):
     use('ct'); x = -.25+.1*math.sin(t) if x is None else x; hide(G.ct.ends, False); [hide(e, False) for _, e in G.ct.cur]; G.cb.root.scale = (1, 1, 1); G.ct.cut(cut); hide(G.cb.root, g); hide(G.cg.root, not g); (G.cg if g else G.cb).at((x, 0, .835)); G.ct.bagx(x); G.ct.belt.roll(x)
