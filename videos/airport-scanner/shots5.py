@@ -6,7 +6,7 @@ def zoomc(t, op, glow=0, lift=0):
 @sh(41.95)
 def a(t, a, b): zoomc(t, sm(t, a+.4, a+2.4)); shot(t, a, b, [0, .05, .08, -28, 26, 2.0, 34], [0, 0, .1, -16, 36, 1.3, 34])
 @sh(46.0)
-def a(t, a, b): use('town'); use('air'); nightl(); G.tj.location = (-110+(t-a)*30, 0, 1500); hide(G.tj, False); shot(t, a, b, [G.tj.location.x, 0, 1500, -48, 20, 92, 40], [G.tj.location.x, 0, 1500, -38, 15, 80, 40])
+def a(t, a, b): use('town'); use('air'); nightl(); G.tj.location = (-110+(t-a)*30, 0, 1500); hide(G.tj, False); shot(t, a, b, [G.tj.location.x-1, 0, 1500, -48, 20, 98, 40], [G.tj.location.x-3, 0, 1500, -38, 15, 92, 40])
 @sh(48.0)
 def a(t, a, b): use('mem'); nightl(1.); flick(t, 270); shot(t, a, b, [0, 1.6, .1, -14, 24, 9.4, 40], [0, 1.8, .1, -6, 20, 8.2, 40]); card(t, '270', 'people killed', '21 December 1988', wt('270', a)-.2, wt('changed', a)-.1)
 def flick(t, n):

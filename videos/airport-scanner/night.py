@@ -128,7 +128,7 @@ def clouds(z, S=2600, n=420):
     return noshadow(ob(mesh('cldm', grid(n, S, h)), m, (0, 0, z)))
 def b_town():
     with world('air'):
-        G.tj = plane((0, 0, 1500), 1.6); lights_(G.tj); clouds(1130); _sky(3400).location.z = 1500
+        G.tj = plane((0, 0, 1500), 1.6, livery='0b1220'); brand(G.tj); lights_(G.tj); clouds(1130); _sky(3400).location.z = 1500
     with world('town'):
         _sky(3400); rnd = random.Random(5); gr = pbr('sparse_grass', 5., '3c4a30', dark=.55); asp = pbr('asphalt_02', 5., rough=.75); pav = pbr('concrete_floor_01', 2.5, dark=.7); wl = [pbr('grey_plaster', 3.), pbr('painted_plaster_wall', 3.), pbr('brick_wall_006', 2.4), pbr('beige_wall_001', 3.)]; rf = [pbr('grey_roof_tiles_02', 2.2, dark=.8), pbr('clay_roof_tiles_02', 2.4, dark=.6)]
         hill = lambda x, y: max(0, (math.hypot(x*.8, y)-260)/900)**1.35*420*(1+.5*noise.fractal(Vector((x*.0016, y*.0016, 2)), 1, 2, 4))
@@ -185,8 +185,8 @@ def b_rwy():
         for x, w, h in ((-330, 90, 17), (-215, 90, 17), (240, 110, 19)): box((x, 330, h/2), (w, 60, h), cg, .3); box((x, 299.5, h*.42), (w*.72, .4, h*.8), M('394049', .5), .1); [noshadow(box((x-w*.3+j*w*.15, 299.0, h*.9), (3, .5, .5), M('ffe7bd', .5, emi=14), 0)) for j in range(5)]
         box((0, 330, 6), (300, 40, 12), cn, .3); noshadow(box((0, 309.6, 4.4), (290, .3, 3.0), gl, 0)); noshadow(box((0, 309.6, 9.0), (290, .3, 1.7), gl, 0)); [box((-145+j*5, 309.2, 6), (.35, .5, 11), M('4b5157', .5), 0) for j in range(59)]; box((120, 345, 20), (8, 8, 40), cn, .3); lathe([(5, 0), (7.5, 3), (7.5, 6.4), (6.6, 7.6), (0, 7.8)], M('3b424a', .3), (120, 345, 38), n=24); noshadow(lathe([(7.0, 3.1), (7.0, 6.0)], M('bfe6d8', .5, emi=.9), (120, 345, 38.1), n=24, s=(1.08, 1.08, 1)))
         for x in range(-320, 361, 85): cyl((x, 285, 11), .22, 22, M('6d747b', .4, .8)); [noshadow(box((x-1.5+j, 284.6, 22), (.8, .3, .6), M('fff0d2', .5, emi=60), 0)) for j in range(4)]; lamp_((x, 278, 21), 26000, 'ffe2b8', 1, 130)
-        for i in range(3): e = plane((-120+i*105, 262, 4.05), 1., livery=['5a2a2a', '2b4a3a', '3a3f55'][i], gear=True); e.rotation_euler.z = math.pi/2+.0
-        G.jet = plane((0, 0, 4), 1., gear=True); lights_(G.jet); s = bpy.data.lights.new('ld', 'SPOT'); s.energy = 90000; s.color = srgb('fff1d8'); s.spot_size = .55; s.spot_blend = .8; s.shadow_soft_size = .3; o = link(bpy.data.objects.new('ld', s), G.jet); o.location = (4, 0, -1.6); o.rotation_euler = (0, -math.pi/2+.16, 0)
+        for i in range(3): e = plane((-120+i*105, 262, 4.05), 1., livery='0b1220', gear=True); brand(e); e.rotation_euler.z = math.pi/2+.0
+        G.jet = plane((0, 0, 4), 1., livery='0b1220', gear=True); brand(G.jet); lights_(G.jet); s = bpy.data.lights.new('ld', 'SPOT'); s.energy = 90000; s.color = srgb('fff1d8'); s.spot_size = .55; s.spot_blend = .8; s.shadow_soft_size = .3; o = link(bpy.data.objects.new('ld', s), G.jet); o.location = (4, 0, -1.6); o.rotation_euler = (0, -math.pi/2+.16, 0)
         for q in (-1, 1): noshadow(ball((4.7, q*2.0, -1.0), .16, M('fff6e6', .5, emi=80), G.jet, n=10))
 BUILD['rwy'] = b_rwy
 def b_mem():
