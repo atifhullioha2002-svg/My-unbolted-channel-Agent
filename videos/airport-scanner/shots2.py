@@ -95,4 +95,4 @@ def ldet(on):
 def a(t, a, b): mach(t, -1.9, beam=1); ldet(t > a+1.0); shot(t, a, b, [0, .1, 1.05, -34, 11, 2.4, 36], [0, .15, 1.08, -20, 9, 2.0, 36]); tag(t, 'STEP 4: THE DETECTORS', a+.1, a+5.2); label(t, 'L-shaped detector strip', (0, .36, 1.3), 330, -110, wt('strip', a), b)
 @sh(149.1)
 def a(t, a, b):
-    mach(t, .02, gb=True, beam=1); G.m.bagx(9); G.m.lit(lambda k: (k*32+t*14) % 7 < 1.4); shot(t, a, b, [0, .1, 1.05, -24, 8, 1.7, 38], [0, .12, 1.07, -12, 7, 1.55, 38]); label(t, 'Many X-rays: easy path', (0, .1, 1.33), 330, -20, wt('lot', a), b); label(t, 'Few: something dense', (0, .36, .92), 330, 210, wt('few', a)-.1, b)
+    mach(t, .02, gb=True, beam=1); G.m.bagx(9); G.m.lit(lambda k: (round(k*32)+int(t*7.5+1e-4)) % 7 < 2); shot(t, a, b, [0, .1, 1.05, -24, 8, 1.7, 38], [0, .12, 1.07, -12, 7, 1.55, 38]); label(t, 'Many X-rays: easy path', (0, .1, 1.33), 330, -20, wt('lot', a), b); label(t, 'Few: something dense', (0, .36, .92), 330, 210, wt('few', a)-.1, b)
