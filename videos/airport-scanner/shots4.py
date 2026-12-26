@@ -31,7 +31,7 @@ def a(t, a, b): ct3(t, .1+.15*(t-a), 0, shell=False, solo=('cheese', 'bottle'));
 @sh(322.9)
 def a(t, a, b): ct3(t, .9+.2*(t-a), 0, shell=True); on = int((t-a)*3) % 2 or t > a+1.6; hide(G.cgC, not on); hide(G.cgB, t < wt('liquids', a)-.2); shot(t, a, b, [0, 0, 0, -10, 28, 1.25, 36], [0, 0, 0, 4, 24, 1.1, 36]); tag(t, 'AUTOMATIC CHECK', a+.2, b)
 @sh(326.7)
-def a(t, a, b): use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'], False); [hide(G.ob.it[n], True) for n in ('keys', 'cable')]; G.ob.open(1); shot(t, a, b, [0, .05, .03, 26, 38, 1.4, 34], [0, .03, .0, 14, 40, 1.15, 34]); label(t, 'Laptop: stays in', G.ob.it['laptop'].matrix_world @ Vector((.05, -.03, .01)), 330, -170, wt('laptop', a)-.1, b); label(t, 'Small liquids: stay in', G.ob.it['bottle'].matrix_world @ Vector((-.02, 0, .034)), -330, 100, wt('liquids', a)-.1, b)
+def a(t, a, b): use('open'); hide(G.ob.it['laptop'], False); hide(G.ob.it['book'], False); [hide(G.ob.it[n], True) for n in ('keys', 'cable')]; G.ob.open(1); shot(t, a, b, [0, .05, .03, 26, 38, 1.4, 34], [0, .03, .0, 14, 40, 1.15, 34]); label(t, 'Laptop: stays in', G.ob.it['laptop'].matrix_world @ Vector((.05, -.03, .01)), 330, -170, wt('laptop', a)-.1, b); label(t, 'Small liquids: stay in', G.ob.it['bottle'].matrix_world @ Vector((-.02, 0, .034)), -330, 265, wt('liquids', a)-.1, b)
 @sh(332.75)
 def a(t, a, b):
     use('us'); nl(); k = lin(t, a+.6, wt('296', a)+1.0) if 0 else lin(t, a+.4, b-2.2)
