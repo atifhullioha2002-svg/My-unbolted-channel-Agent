@@ -31,7 +31,6 @@ BUILD['town'] = b_town
 def b_hold():
     with world('hold'):
         box((0, 0, -.05), (9, 3.2, .1), M('7f8a96', .4, .5), 0); [box((x*.8, 0, .006), (.05, 3.2, .01), M('5b6672', .4, .6), 0) for x in range(-5, 6)]
-        for i in range(-5, 6): tube([(i*.8, 1.7*math.cos(a*math.pi/12), .35+1.6*math.sin(a*math.pi/12)) for a in range(0, 10)], .035, M('97a3af', .4, .5)); 
         lathe([(1.76, -4.4), (1.76, 4.4)], M('6d7884', .5, .3), (0, 0, .35), (0, math.pi/2, 0), a0=math.pi/2, a1=math.pi*1.02); noshadow(box((0, 1.0, 1), (9, .05, 3), M('24272b', .8), 0)); G.hc = case((0, -.55, .24)); rnd = random.Random(9); C = ['2a2c30', '3a2a20', '4a3a2a', '2b3440', '3c3f36', '542a28', '23262b']
         for i in range(-4, 5):
             for j, (y, z) in enumerate([(-.55, .24), (.0, .24), (.0, .72), (.55, .24), (.55, .72), (.55, 1.2)]):
