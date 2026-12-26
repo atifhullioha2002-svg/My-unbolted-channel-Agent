@@ -132,7 +132,7 @@ def b_slice():
         G.slf = empty((0, .03, 1.5)); box((0, 0, 0), (W_+.08, .05, H_+.08), '15181d', .015, parent=G.slf); box((0, 0, -H_/2-.3), (.12, .1, .55), '33486f', .01, parent=G.slf); box((0, 0, -1.47), (1.1, .5, .05), '33486f', .01, parent=G.slf); G.slW = W_; G.slN = N
 BUILD['slice'] = b_slice
 def slices(t, k, spread=0.):
-    for i, o in enumerate(G.slm): e = clamp(k*G.slN-i); hide(o, e <= 0); o.location = (-G.slW/2+(i+.5)*G.slW/G.slN*(1+spread), -.002-1.2*(1-e)**2, 1.5); o.rotation_euler.z = .9*(1-e)
+    for i, o in enumerate(G.slm): e = clamp(k*G.slN-i); hide(o, e <= 0); o.location = (-G.slW/2+(i+.5)*G.slW/G.slN*(1+spread), -.002-.16*(1-e)**2, 1.5); o.rotation_euler.z = 0       # settles from just in front of the screen, never outside its frame
 # ---- same shadow, different stuff; and two energies
 def b_pair():
     with world('pair'):

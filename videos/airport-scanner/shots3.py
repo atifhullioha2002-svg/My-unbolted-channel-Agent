@@ -3,7 +3,7 @@ from shots2 import *
 def a(t, a, b): mach(t, lerp(-.5, -.2, lin(t, a, b)), gb=True, beam=1); G.m.bagx(9); shot(t, a, b, [0, .05, .95, -18, 14, 2.6, 36], [0, .05, .95, -6, 13, 2.3, 36]); tag(t, 'NOT ONE PICTURE', a+.1, b)
 @sh(159.45)
 def a(t, a, b):
-    use('slice'); nl(); slices(t, lin(t, a-.3, wt('hundreds', a)+1.6)); shot(t, a, b, [-.5, 0, 1.5, -30, 8, 5.4, 40], [.1, 0, 1.5, -16, 6, 5.2, 40]); label(t, 'One thin slice', (-1.2, -.02, 2.2), -160, -120, wt('slice', a), wt('hundreds', a))
+    use('slice'); nl(); k = lin(t, a-.3, wt('hundreds', a)+1.6); slices(t, k); shot(t, a, b, [-.5, 0, 1.5, -30, 8, 5.4, 40], [.1, 0, 1.5, -16, 6, 5.2, 40]); label(t, 'One thin slice', ((k-.5)*G.slW+.02, -.03, 2.1), 330, 60, wt('slice', a), wt('hundreds', a))
 @sh(167.1)
 def a(t, a, b): use('desk'); hide(G.ds.root, False); G.ds.pose('sit'); G.ds.root.location.z = 0; G.ds.pose('sit'); [hide(o, True) for o in G.rb]; shot(t, a, b, [0, 0, 1.1, -26, 14, 2.6, 38], [-.1, .1, 1.12, -14, 12, 1.9, 38])
 @sh(171.55)
