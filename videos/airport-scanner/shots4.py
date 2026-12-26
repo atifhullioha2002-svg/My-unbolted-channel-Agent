@@ -97,6 +97,6 @@ def a(t, a, b):
 def a(t, a, b):
     use('safe'); nl(); hide(G.sf, True); hide(G.fl, False); k = sm(t, wt('fog', a)-1.6, wt('fog', a)+.3)
     for i, o in enumerate(G.fpx): paint(o, M('f0e3cf' if k > (i+1)/10 else 'a87a4a', .4))
-    shot(t, a, b, [.1, 0, .88, -16, 12, 1.9, 36], [.12, 0, .88, -4, 10, 1.7, 36]); label(t, 'Undeveloped film', (-.3, -.1, 1.0), -160, -240, wt('undeveloped', a)-.1, b); label(t, 'Fogged', (.43, -.055, .95), 200, -220, wt('fog', a), b)
+    shot(t, a, b, [.1, 0, .88, -16, 12, 1.9, 36], [.12, 0, .88, -4, 10, 1.7, 36]); label(t, 'Undeveloped film', (-.3, -.1, 1.0), -160, -240, wt('undeveloped', a)-.1, b); label(t, 'Fogged', (.43, -.055, .9), 200, -220, wt('fog', a), b)
 @sh(422.45)
-def a(t, a, b): use('wave'); nl(); hide(G.w1, False); hide(G.w2, True); pp(1); G.pp.at((1.9, 0, 0), math.pi).pose(); wave(G.w1, -2.4, 1.75, 0, 1.2, 2.2, .16, t*4); paint(G.w1, M('5ad1ff', .5, emi=2)); hide(G.lamp, True); shot(t, a, b, [.2, 0, 1.05, -20, 7, 5.4, 38], [.6, 0, 1.05, -10, 6, 4.8, 38]); label(t, 'Weak radio waves', (.2, 0, 1.25), -100, -230, wt('radio', a)-.1, b)
+def a(t, a, b): use('wave'); nl(); hide(G.w1, False); hide(G.w2, True); pp(1); G.pp.at((1.9, 0, 0), math.pi).pose(); wave(G.w1, -2.4, 1.75, 0, 1.2, 2.2, .16, t*4); paint(G.w1, M('5ad1ff', .5, emi=2)); hide(G.lamp, True); shot(t, a, b, [.2, 0, 1.05, -20, 7, 5.4, 38], [.6, 0, 1.05, -10, 6, 4.8, 38]); w = .16*math.sin(2*math.pi*.2/2.2-t*4); label(t, 'Weak radio waves', (.2, 0, 1.2+w), -100, -250+547*w, wt('radio', a)-.1, b)

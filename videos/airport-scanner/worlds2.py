@@ -73,9 +73,9 @@ def b_safe():
         navy('sf'); box((0, 0, .7), (3.4, 1.3, .07), 'd8dde2', .02); [box((q*1.5, r*.5, .34), (.08, .08, .68), M(ST, .35, .6), .01) for q in (-1, 1) for r in (-1, 1)]
         G.sf = empty((0, 0, .737)); e = empty((-.55, 0, 0), G.sf); cheese((0, 0, 0), e, 2.5); apple((.06, -.2, .055), .06, e)
         pills(empty((0, 0, 0), G.sf)); e = empty((.55, 0, 0), G.sf); phone((0, 0, .175), .17, .345, e).rotation_euler.x = -.14; box((0, .055, .05), (.1, .1, .1), M('3a3d42', .4), .01, parent=e)
-        G.fl = empty((0, 0, .737)); cyl((-.3, 0, .16), .1, .3, M('f2b632', .35), parent=G.fl, bev=.01); [cyl((-.3, 0, z), .105, .02, M('23262b', .4), parent=G.fl) for z in (.005, .315)]; cyl((-.3, 0, .345), .035, .05, M('23262b', .4), parent=G.fl); G.fst2 = [box((-.12+.1*i+.05, -.05, .16), (.1, .004, .26), M('6b4a2c', .3), 0, parent=G.fl) for i in range(9)]
-        for i in range(9):
-            for z in (.045, .275):
-                for j in (-1, 1): box((-.07+.1*i+j*.025, -.0525, z), (.022, .002, .016), 'e9edf2', 0, parent=G.fl)
-        G.fpx = [box((-.07+.1*i, -.0525, .16), (.084, .002, .17), M('a87a4a', .4), 0, parent=G.fl) for i in range(9)]
+        G.fl = empty((0, 0, .737)); cyl((-.3, 0, .16), .1, .3, M('f2b632', .35), parent=G.fl, bev=.01); [cyl((-.3, 0, z), .105, .02, M('23262b', .4), parent=G.fl) for z in (.005, .315)]; cyl((-.3, 0, .345), .035, .05, M('23262b', .4), parent=G.fl); G.fst2 = [box((-.12+.1*i+.05, -.05, .131), (.1, .004, .26), M('6b4a2c', .3), 0, parent=G.fl) for i in range(-1, 9)]
+        for i in range(-1, 9):
+            for z in (.016, .246):
+                for j in ((-1, 1) if i >= 0 else (1,)): box((-.07+.1*i+j*.025, -.0525, z), (.022, .002, .016), 'e9edf2', 0, parent=G.fl)
+        G.fpx = [box((-.07+.1*i, -.0525, .131), (.084, .002, .17), M('a87a4a', .4), 0, parent=G.fl) for i in range(9)]
 BUILD['safe'] = b_safe
