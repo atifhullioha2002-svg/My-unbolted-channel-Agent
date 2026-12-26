@@ -34,8 +34,12 @@ if __name__ == '__main__':
     elif A[0] == 'meta':          # labels only, frames already rendered
         for f in range(int(A[2]), int(A[3])):
             t = f/FPS; i = max(k for k, s in enumerate(SHOTS) if s[0] <= t+1e-6); SUNRESET(); SHOTS[i][1](t, SHOTS[i][0], SHOTS[i+1][0]); json.dump(finish_overlays(), open(f'{A[1]}/f{f:05d}.json', 'w'))
-    else:
-        for f in range(int(A[2]), int(A[3])):
-            p = f'{A[1]}/f{f:05d}.jpg'
-            if not os.path.exists(p): draw(f/FPS, p[:-4]+'.tmp.jpg'); os.rename(p[:-4]+'.tmp.json', p[:-4]+'.json'); os.rename(p[:-4]+'.tmp.jpg', p)
+    else:                         # every second frame is rendered, the one between is made by fill.py; both sides of a cut and the ends of a part are always rendered
+        sh = lambda f: max(k for k, s in enumerate(SHOTS) if s[0] <= f/FPS+1e-6)
+        a, b = int(A[2]), int(A[3])
+        for f in range(a, b):
+            p = f'{A[1]}/f{f:05d}.jpg'; mid = f % 2 and f+1 < b and (f+1) % 300 and sh(f-1) == sh(f) == sh(f+1)
+            if mid:
+                if not os.path.exists(p[:-4]+'.json'): t = f/FPS; i = sh(f); SUNRESET(); SHOTS[i][1](t, SHOTS[i][0], SHOTS[i+1][0] if i+1 < len(SHOTS) else 1e9); json.dump(finish_overlays(), open(p[:-4]+'.json', 'w'))
+            elif not os.path.exists(p): draw(f/FPS, p[:-4]+'.tmp.jpg'); os.rename(p[:-4]+'.tmp.json', p[:-4]+'.json'); os.rename(p[:-4]+'.tmp.jpg', p)
     sys.stdout.flush(); os._exit(0)

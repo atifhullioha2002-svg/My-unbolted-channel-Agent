@@ -30,7 +30,7 @@ def run(n):
     a = np.clip(np.nan_to_num(cv2.imread(p, -1), nan=0, posinf=300, neginf=0), 0, 300); s = cv2.resize(a, (1024, 512), interpolation=cv2.INTER_AREA); th = (np.arange(512)+.5)/512*np.pi; up = th < np.pi/2
     E = (s[up]*(np.cos(th[up])*np.sin(th[up]))[:, None, None]).sum((0, 1))*(np.pi/512)*(2*np.pi/1024); g = float(E.mean()/np.pi); wb = (E/E.mean())**.65; a = a/g/wb[None, None]
     if n == 'rostock_laage_airport': a = airport(a)
-    v = (a/(a+1))**(1/2.2); cv2.imwrite(out, np.clip(v*255+.5, 0, 255).astype('u1'), [1, 93]); cv2.imwrite(out[:-4]+'_l.hdr', cv2.resize(a, (1024, 512), interpolation=cv2.INTER_AREA).astype('f4')); json.dump({'g': g}, open(out[:-4]+'.json', 'w')); return n+' made'
+    a = np.clip(np.nan_to_num(a), 0, 300); v = (a/(a+1))**(1/2.2); cv2.imwrite(out, np.clip(v*255+.5, 0, 255).astype('u1'), [1, 93]); cv2.imwrite(out[:-4]+'_l.hdr', cv2.resize(a, (1024, 512), interpolation=cv2.INTER_AREA).astype('f4')); json.dump({'g': g}, open(out[:-4]+'.json', 'w')); return n+' made'
 if __name__ == '__main__':
     with cf.ThreadPoolExecutor(2) as ex:
         for r in ex.map(run, sys.argv[1:] or S): print(r, flush=True)
