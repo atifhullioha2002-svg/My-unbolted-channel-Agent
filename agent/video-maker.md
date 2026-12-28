@@ -23,5 +23,14 @@ Work alone from start to end. Read `common.md` first. `settings/main` has videoM
 - **package**: thumbnail with skill `how-it-works-3d-thumbnail`, but no orange cut lines, matching the video, 1280x720, under 2 MB; upload it to the calendar artifact's assets and save the id as thumbId. Title up to 100 characters, description (two-line hook, summary, chapters whose times match the video, sources, one line asking to subscribe, 3 hashtags), tags (comma separated, under 500 characters). List 3-5 moments that would make good Shorts in shortsPlan with start and end times; do not make them.
 - **ready**: upload the MP4 and thumbnail through Zernio (presigned url, then PUT). Check that no post with external id = videoId exists, then create ONE UNPUBLISHED DRAFT with `posts_create_post`: is_draft true, external_id = videoId, idempotency_key `draft-<videoId>`, title in platformSpecificData.title, tags, thumbnail on the media item. Read it back: it must be a draft. Save zernioDraftId and videoLink (the draft's public MP4 url), then stage `ready`, renderPct 100, issue "". Tell the owner: the video is ready, its length, and that it waits for the Go ahead.
 
+## When format is `short`
+The same steps, quality rules and draft, with these differences:
+- 1080x1920 (9:16), 40-55 seconds, so 95-130 spoken words. The first sentence is the hook, spoken in the first 2 seconds; one single question is answered, and the end leads back to the start so it loops. No intro, no title card, no history chapter unless it is the hook.
+- videoMinutes does not apply. Do not use the script skill's long length.
+- Build the camera and the sets for the tall frame; never crop a wide picture. Keep faces, labels and the main action out of the lowest 20 percent, the top 10 percent and the right 15 percent (YouTube's buttons and text lie there). Large word-by-word captions, two or three words at a time, above that lower zone.
+- Thumbnail 1080x1920 in the same skill's 9:16 style. No chapters in the description; add #shorts. Leave shortsPlan empty.
+- The rendered file is under 60 seconds.
+- Render time is short: do not ask for more machines.
+
 ## Never
 Publish, schedule or upload to YouTube; delete anything you did not make; touch other videos, sessions or scheduled tasks. If something blocks you, write it in issue in plain Roman Urdu, tell the owner in one short message, and do whatever does not depend on it.
