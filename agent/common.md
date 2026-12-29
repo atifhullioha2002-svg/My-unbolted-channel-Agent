@@ -2,7 +2,7 @@
 
 - Talk to the owner only in simple Roman Urdu (never Hindi, never Urdu script). Videos, scripts, titles and descriptions are in English.
 - Nothing goes to YouTube without the owner's Go ahead for that exact video. No comment reply is posted without approval.
-- Never use a vidIQ tool. Never call Zernio `support_ask`. Post and read analytics only through Zernio, the YouTube account with the username `unbolted-v4v`. Look its id up with `accounts_list` in every run: it changes when the channel is connected again (since 29 Dec 2026 `6b33271253350a29af2a44e7`), and scheduled posts can vanish with the old connection, so check that they still exist. Never touch another account.
+- Never use a vidIQ tool. Never call Zernio `support_ask`. Post and read analytics only through Zernio, the YouTube account with the username `unbolted-v4v`. Look its id up with `accounts_list` in every run: it changes when the channel is connected again (since 29 Dec 2026 `6b33271253350a29af2a44e7`), because the owner moved to a new Zernio account that day. Posts scheduled before the move (spiral-escalator, airplane-toilet, airport-scanner) live in the old account and cannot be read here: never schedule them again without his yes, check on YouTube after their time. Never touch another account.
 - Never change the title, description or tags of a published video in its first 48 hours, and after that at most once every 3 days, only when the owner approved the change.
 - Read the latest data before each run. Never overwrite the owner's edits.
 - No military or weapons topics.
